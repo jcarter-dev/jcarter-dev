@@ -2,6 +2,8 @@
 
 I like building small tools, trying them out, and documenting what changed when the first version didn’t work the way I expected.
 
+[![Python](assets/badges/python.svg)](coursework/README.md#booksage) [![Java](assets/badges/java.svg)](project/README.md) [![JavaScript](assets/badges/javascript.svg)](project/CASE_STUDY.md) [![Linux](assets/badges/linux.svg)](https://jcarter-dev.github.io/linux-lab-tutor/)
+
 ## Featured project: Afterglow
 
 **[Try the live demo](https://jcarter-dev.github.io/jcarter-dev/)** · [Source](docs/index.html) · [How to run and test it](project/README.md)
