@@ -16,7 +16,7 @@ My team built a Java desktop app for keeping track of farm-store inventory and s
 
 ### NetworkTools
 
-I wrote Python and Flask exercises for IPv4 arithmetic and binary conversion. The [wildcard-mask exercise](https://github.com/carterj7383/networktools/blob/029f8d9/templates/wildcard_mask.html) shows how I turned one topic into a browser form. I didn’t finish the solver or answer checking.
+I used Python and Flask to turn IPv4 arithmetic and binary conversion into browser exercises. The [wildcard-mask form](https://github.com/carterj7383/networktools/blob/029f8d9/templates/wildcard_mask.html) is one example.
 
 ### Java grade calculator
 
