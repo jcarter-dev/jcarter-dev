@@ -1,5 +1,11 @@
 # Iteration Log – AI UI Theme Generator (MVP)
 
+> Entries 1–5 describe the original coursework prototype.
+
+## December 15, 2026: current live release
+
+The old generator picked a preset based on keywords. The new version accepts named or hex colors for the background, panels and accent, chooses contrasting text, and exports a runnable Swing demo instead of only a constants snippet. It still runs entirely in the browser. The [live version was verified](PROTOTYPE_TESTING.md#current-release-verification-december-15-2026); no runtime model was added.
+
 This log documents the changes I made while refining the prototype after choosing the ChatGPT version as my base.  
 I'm noting what broke, what I tried, and what actually fixed things.
 

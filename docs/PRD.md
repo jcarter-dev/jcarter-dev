@@ -1,5 +1,7 @@
 # PRD: AI UI Theme Generator for Java Swing
 
+> **Original coursework brief.** This describes the first MVP, not the current release. See the [current feature and usage guide](../project/README.md) and [live demo](https://jcarter-dev.github.io/jcarter-dev/).
+
 ## 1. Project Overview
 This project is a simple web-based tool that helps users generate UI themes for Java Swing applications. The user types a short description of the look they want (for example: “teal glass theme,” “dark mode with cyan accents,” or “retro terminal green”), and the page outputs a set of color values and UI constants they can drop into their Java code.  
 

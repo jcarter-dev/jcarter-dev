@@ -1,0 +1,55 @@
+const {test}=require("node:test"), assert=require("node:assert/strict"), fs=require("node:fs"), vm=require("node:vm");
+const html=fs.readFileSync(require("node:path").join(__dirname,"../docs/index.html"),"utf8");
+const [engine, ui]=[...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
+function setup(){
+ const elements={}, files=[], copies=[], urls=[], examples=[{dataset:{example:"accent violet"}}];
+ function element(){
+   const node={children:[],events:{},style:{setProperty(k,v){this[k]=v;}},parentElement:{},textContent:"",value:"",
+    append(...x){this.children.push(...x);},replaceChildren(){this.children=[];},remove(){this.removed=true;},click(){this.clicked=true;},addEventListener(k,f){this.events[k]=f;}};
+   return node;
+ }
+ const document={getElementById:id=>(elements[id]??=element()),createElement:()=>element(),createTextNode:x=>x,body:element(),querySelectorAll:()=>examples.map(x=>Object.assign(x,{addEventListener(k,f){this[k]=f;}}))};
+ const navigator={clipboard:{writeText:async txt=>{copies.push(txt);}}};
+ const context=vm.createContext({document,navigator, Blob,URL:{createObjectURL:b=>{files.push(b);return "blob:test";},revokeObjectURL:url=>urls.push(url)},setTimeout:fn=>fn()});
+ vm.runInContext(engine+"\n"+ui,context);
+ return {context,e:elements,files,copies,urls,document,navigator,examples,theme:s=>vm.runInContext("themeFrom("+JSON.stringify(s)+")",context)};
+}
+test("recognizes named colors in either order and maps exact distinct roles",()=>{
+ const a=setup().theme("navy background, amber buttons, panels slate");
+ assert.equal(a.bg,"#14213d");assert.equal(a.accent,"#fca311");assert.equal(a.panel,"#334155");
+});
+test("supports exact hex, short hex, and flags invalid hex",()=>{
+ const a=setup().theme("background #abc, accent #123456, panel #12345");
+ assert.equal(a.bg,"#aabbcc");assert.equal(a.accent,"#123456");assert.equal(a.invalid,true);
+});
+test("auto text contrast on light, dark and midtone surfaces",()=>{
+ const {context}=setup();
+ for(const s of ["background #777777, panel #ffffff, button #000000","light theme with teal accents","dark theme with cream panels"]){
+  assert.equal(vm.runInContext("(()=>{const t=themeFrom("+JSON.stringify(s)+"); return ratio(t.ink,t.bg)>=4.5&&ratio(t.panelInk,t.panel)>=4.5&&ratio(t.accentInk,t.accent)>=4.5})()",context),true);
+ }
+});
+test("changing the request updates preview and generated Java from the same palette",()=>{
+ const {e}=setup();
+ e.prompt.value="background navy, accent amber";e.prompt.events.input();assert.match(e.status.textContent,/Draft changed/);
+ e.form.events.submit({preventDefault(){}});
+ assert.equal(e.preview.style["--accent"],"#fca311");
+ assert.match(e.code.textContent,/public class ThemePreview/);assert.match(e.code.textContent,/new Color\(0xFCA311\)/);
+ assert.equal(e.swatches.children.length,4);assert.match(e.status.textContent,/2 color cues/);
+});
+test("custom prompts do not become Java source; examples work",()=>{
+ const {e,examples}=setup();
+ e.prompt.value="<script>UNTRUSTED_MARKER</script>";e.form.events.submit({preventDefault(){}});
+ assert.doesNotMatch(e.code.textContent,/UNTRUSTED_MARKER/);
+ assert.match(e.status.textContent,/No named colors found/);
+ examples[0].click();assert.equal(e.preview.style["--accent"],"#8b5cf6");
+});
+test("download and copy use current generated content; blocked clipboard reveals source",async()=>{
+ const {e,files,copies,urls,document,navigator}=setup();
+ e.prompt.value="accent mint";e.form.events.submit({preventDefault(){}});
+ e.download.events.click();
+ assert.equal(document.body.children[0].download,"ThemePreview.java");
+ assert.equal(await files[0].text(),e.code.textContent);assert.deepEqual(urls,["blob:test"]);
+ await e.copy.events.click();assert.equal(copies[0],e.code.textContent);
+ navigator.clipboard.writeText=async()=>{throw Error("blocked")};await e.copy.events.click();
+ assert.match(e["export-status"].textContent,/Clipboard unavailable/);assert.equal(e.code.parentElement.open,true);
+});

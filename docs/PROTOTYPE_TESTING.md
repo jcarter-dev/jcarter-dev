@@ -1,5 +1,15 @@
 # Prototype Testing & Comparison
 
+> **Historical comparison:** the two classroom prototypes below predate the current release.
+
+## Current release verification (December 15, 2026)
+
+- Six regression checks cover role/color parsing, short and full hex input, invalid hex handling, contrast, preview updates, and Java download/copy behavior with a simulated DOM. Run `node --test project/theme-generator.test.cjs` from the repository root.
+- The deployed page was checked in Chrome using three exact hex colors; the on-page swatches matched and the Java download completed.
+- One generated `ThemePreview.java` example compiled and ran its headless `--check` with Java 21. The native Swing window and other browsers were not independently tested.
+
+## Original classroom comparison
+
 I generated two different prototypes based on the same PRD: one using ChatGPT and one using Gemini.  
 Originally, I tried to test them inside GitHub Codespaces, but the preview kept redirecting me to `index.html`, so I downloaded each file and tested them locally in my browser.
 

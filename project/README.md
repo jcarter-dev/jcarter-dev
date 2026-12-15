@@ -1,23 +1,15 @@
-# Java Swing Theme Generator (AI-Assisted Prototype)
+# Java Swing Theme Generator
 
-## What Is This?
-This is a prototype of a Java Swing theme generator created with help from AI tools. The goal was simple: describe a vibe in plain English and instantly get a color system, a preview, and a ready-to-paste Java snippet to theme a Swing project. The entire layout, styling, logic, and behavior were built through back-and-forth iteration with AI.
+[Open the live demo](https://jcarter-dev.github.io/jcarter-dev/) · [Current source](../docs/index.html)
 
-## What Does It Do?
-You type a short description like “teal glass theme” or “retro terminal.” The tool analyzes a few keywords, chooses a preset, and updates:
-• a full color palette  
-• a Swing-style mock window preview  
-• a Java theme snippet with ready hex codes  
+1. Enter a description such as `navy background, amber buttons, slate panels`, or specify hex values: `background #14213d, panel #334155, accent #fca311`.
+2. Choose **Generate theme**. The page shows the colors, a Swing-style preview, and the contrast for the automatically selected text.
+3. Choose **Download ThemePreview.java**. With a Java 11+ JDK, run `java ThemePreview.java` from the download folder. To compile and check without opening a window, run `java ThemePreview.java --check`. **Copy Java** and **See Java source** are alternatives.
 
-It gives a visual mockup and real code at the same time.
+For offline use, download and open [`docs/index.html`](../docs/index.html) directly. There is no build step, package install, API, account, or external model. The browser recognizes a limited set of color names, three- or six-digit hex colors, and role labels. Unrecognized descriptions fall back to a base palette; this isn't a general natural-language design engine. The browser mockup is approximate: native Swing look-and-feel can render controls differently.
 
-## How Far Did I Get?
-It is a working prototype. The keyword matching, color presets, UI layout, animations, and Java snippet output all function. It is not a full AI model, but it behaves like a compact AI helper because the entire system was generated, refined, and styled with AI prompts.
+## Development and checks
 
-## AI Tools I Used
-ChatGPT  
-Gemini  
-Claude  
-GitHub Copilot  
+Run `node --test project/theme-generator.test.cjs` from the repository root with Node.js 20 or later. The tests exercise the actual script embedded in the live source using a simulated DOM. See the [verification notes](../docs/PROTOTYPE_TESTING.md) for what was checked in Chrome and Java.
 
-These tools helped me write the HTML, CSS, JavaScript, UI logic, gradients, color presets, animations, and the Java snippet generator. The whole design came together through iteration: I described the aesthetic I wanted, and the AI helped me build it piece by piece.
+The original student project used AI tools to explore designs, compare prototypes and revise them. The [original requirements](../docs/PRD.md) and [iteration log](../docs/ITERATION_LOG.md) are preserved as project history. The current app does not use AI at runtime.

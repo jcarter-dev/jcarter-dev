@@ -1,6 +1,11 @@
-## Projects / Assignments
+# Projects and coursework
 
----
+## Java Swing Theme Generator
+[Live demo](https://jcarter-dev.github.io/jcarter-dev/) · [Source](docs/index.html) · [Quick start and testing](project/README.md)
+
+Describe a palette, see it applied to a Swing-style preview, and download a runnable Java example. Try `navy background, amber buttons, slate panels` or enter exact hex colors.
+
+This started as a CSC-113 AI-assisted prototype. The live version uses deterministic browser code, not a language model or API. The [prototype comparison](docs/PROTOTYPE_TESTING.md) and [iteration log](docs/ITERATION_LOG.md) show how it evolved.
 
 ## C.H.U.D Bot
 **C.H.U.D. (Connecting Hidden Unknown Dots)** — A custom AI agent designed for a class assignment.  
@@ -33,22 +38,3 @@ Repo folder:
 👉 https://github.com/jcarter-dev/jcarter-dev/tree/main/project-ideas  
 
 ---
-
-## AI UI Theme Generator (MVP)
-This is my working MVP for the semester — built through rapid prototyping, iteration logs, and GitHub workflows.
-
-### 🔗 Live Demo (GitHub Pages)
-https://jcarter-dev.github.io/jcarter-dev/
-
-### 📁 Project Folder  
-https://github.com/jcarter-dev/jcarter-dev/tree/main/docs  
-
-### Key Documents
-- **PRD.md** — Product Requirements Document  
-  https://github.com/jcarter-dev/jcarter-dev/blob/main/docs/PRD.md  
-
-- **Prototype Testing**  
-  https://github.com/jcarter-dev/jcarter-dev/blob/main/docs/PROTOTYPE_TESTING.md  
-
-- **Iteration Log**  
-  https://github.com/jcarter-dev/jcarter-dev/blob/main/docs/ITERATION_LOG.md  
