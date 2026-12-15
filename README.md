@@ -6,11 +6,11 @@
 
 # Josh Carter
 
-Computer science student. I build offline tools, run them against real examples, and write down what broke along the way.
+I’m studying computer science. I like building small tools I can use without an account or an internet connection.
 
 [![Python](assets/badges/python.svg)](coursework/README.md#booksage) [![Java](assets/badges/java.svg)](project/README.md) [![JavaScript](assets/badges/javascript.svg)](project/CASE_STUDY.md) [![Linux](assets/badges/linux.svg)](https://jcarter-dev.github.io/linux-lab-tutor/)
 
-## Featured build · Afterglow
+## Afterglow
 
 **[Try Afterglow](https://jcarter-dev.github.io/jcarter-dev/)** · [Case study](project/CASE_STUDY.md) · [Offline download](https://github.com/jcarter-dev/jcarter-dev/releases/tag/afterglow-v1.0.0) · [Source](docs/index.html)
 
@@ -25,4 +25,4 @@ Design a theme, preview effects like neon or CRT scanlines, and export a runnabl
 
 ## Selected coursework
 
-[Browse the coursework archive](coursework/README.md) for team projects and earlier Java, Python, and networking work.
+[My coursework](coursework/README.md) includes Java and Python projects, networking exercises, and the parts I worked on in team projects.
