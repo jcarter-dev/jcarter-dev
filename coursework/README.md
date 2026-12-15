@@ -2,7 +2,7 @@
 
 [Back to the portfolio](../README.md)
 
-Earlier work from my programming courses, with links to the original repos and notes on what I contributed. For projects you can try now, start at the portfolio above.
+Here are a few projects from my programming classes. I’ve linked the original repos so you can see the work.
 
 ## Associate-degree projects
 
@@ -12,15 +12,15 @@ I worked on the frontend for [BookSage](https://github.com/carterj7383/BookSage/
 
 ### Farm Store Manager
 
-[Original team project](https://github.com/carterj7383/Farm-Store-Manager-Project#contributors) from Advanced Java Programming at FTCC. We built a Java desktop app for farm-store inventory and sales using CSV files. The team README credits me with sales logic and data handling. This is a coursework sample, not a live demo.
+My team built a Java desktop app for keeping track of farm-store inventory and sales. I worked on sales logic and handling the CSV data. [See the original project](https://github.com/carterj7383/Farm-Store-Manager-Project#contributors).
 
 ### NetworkTools
 
-I wrote Python and Flask exercises for IPv4 arithmetic and binary conversion. The [wildcard-mask exercise](https://github.com/carterj7383/networktools/blob/029f8d9/templates/wildcard_mask.html) shows how I turned one topic into a browser form. The original solver and grading flow weren’t complete.
+I wrote Python and Flask exercises for IPv4 arithmetic and binary conversion. The [wildcard-mask exercise](https://github.com/carterj7383/networktools/blob/029f8d9/templates/wildcard_mask.html) shows how I turned one topic into a browser form. I didn’t finish the solver or answer checking.
 
 ### Java grade calculator
 
-The [original Swing source](https://github.com/carterj7383/CSC-251/blob/dc6f025/GradeCalculator.java) shows my earlier work with Java desktop interfaces. I’ve kept this in the archive rather than presenting it as a finished GPA tool.
+I made a [grade calculator in Java Swing](https://github.com/carterj7383/CSC-251/blob/dc6f025/GradeCalculator.java) for class. It was an early desktop UI project.
 
 ## CSC-113 projects
 
