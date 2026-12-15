@@ -18,11 +18,11 @@ Design a theme, preview effects like neon or CRT scanlines, and export a runnabl
 
 ![Afterglow’s Java-rendered Vaporwave preview: a bright pink button on a dark purple gradient](assets/afterglow-vaporwave-2x.png)
 
-## Two more tools you can try
+## More live projects
 
 - **Java Workflow Assistant** · [Live demo](https://jcarter-dev.github.io/java-workflow-assistant/) · [Repo](https://github.com/jcarter-dev/java-workflow-assistant). Replay a real compiler error and see the matching Git diff.
-- **Linux Lab Tutor** · [Live demo](https://jcarter-dev.github.io/linux-lab-tutor/) · [Repo](https://github.com/jcarter-dev/linux-lab-tutor). Practice Linux commands and read their output without a Linux install.
+- **Linux Lab Tutor** · [Live demo](https://jcarter-dev.github.io/linux-lab-tutor/) · [Repo](https://github.com/jcarter-dev/linux-lab-tutor). Work through four Linux labs with sample command output or your own. No terminal required.
 
-## Earlier work
+## Selected coursework
 
-[BookSage](coursework/README.md#booksage) (team frontend), [NetworkTools](coursework/README.md#networktools) (Python and Flask), and the [coursework archive](coursework/README.md).
+[Browse the coursework archive](coursework/README.md) for team projects and earlier Java, Python, and networking work.
