@@ -1,8 +1,8 @@
-# Coursework archive
+# Selected Coursework
 
 [Back to the portfolio](../README.md)
 
-These are the original class artifacts. The files stay at their original paths so existing links keep working. For the current projects, start at the portfolio above.
+Earlier work from my programming courses, with links to the original repos and notes on what I contributed. For projects you can try now, start at the portfolio above.
 
 ## Associate-degree projects
 
