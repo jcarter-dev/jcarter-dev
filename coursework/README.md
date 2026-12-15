@@ -8,7 +8,7 @@ Earlier work from my programming courses, with links to the original repos and n
 
 ### BookSage
 
-The [team project notes](https://github.com/carterj7383/BookSage/blob/692cbee/README.md) credit me with frontend work. In the follow-on project, [this commit](https://github.com/carterj7383/booksage_/commit/7e29ea0d2b9202333d718917782a67a3e1fec836) shows my changes to the browse template, styles, and view toggle. The team app was collaborative; I’m highlighting the part I can point to directly. These are historical work samples, not hosted apps.
+I worked on the frontend for [BookSage](https://github.com/carterj7383/BookSage/blob/692cbee/README.md). In the follow-up project, I updated [the browse page, its styles, and the view toggle](https://github.com/carterj7383/booksage_/commit/7e29ea0d2b9202333d718917782a67a3e1fec836).
 
 ### Farm Store Manager
 
