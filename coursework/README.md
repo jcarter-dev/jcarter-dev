@@ -6,6 +6,14 @@ Here are a few projects from my programming classes. I’ve linked the original 
 
 ## Associate-degree projects
 
+### Greg the Oracle
+
+I built the calculator interface for Greg the Oracle, a math practice app I made with Max. I wanted it to feel like a handheld calculator, with big yellow keys and a green display.
+
+[Original Dataman repository](https://github.com/MaxCaytonFTCC/Dataman) · [Screenshot](../assets/greg-the-oracle-preview.webp)
+
+<a href="../assets/greg-the-oracle-preview.webp"><img src="../assets/greg-the-oracle-preview.webp" alt="Greg the Oracle’s yellow calculator keypad and green display showing Correct!" width="440"></a>
+
 ### BookSage
 
 I worked on the frontend for [BookSage](https://github.com/carterj7383/BookSage/blob/692cbee/README.md). In the follow-up project, I updated [the browse page, its styles, and the view toggle](https://github.com/carterj7383/booksage_/commit/7e29ea0d2b9202333d718917782a67a3e1fec836).
