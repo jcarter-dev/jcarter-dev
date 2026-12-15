@@ -2,14 +2,14 @@
 
 A Java Swing theme generator.
 
-[Open the live demo](https://jcarter-dev.github.io/jcarter-dev/) · [Current source](../docs/index.html)
+[Back to the portfolio](../README.md) · [Live demo](https://jcarter-dev.github.io/jcarter-dev/) · [Offline download](https://github.com/jcarter-dev/jcarter-dev/releases/tag/afterglow-v1.0.0) · [Source](../docs/index.html)
 
 1. Enter a description such as `navy background, amber buttons, slate panels`, or specify hex values: `background #14213d, panel #334155, accent #fca311`.
 2. Choose **Generate theme**. The page shows the colors, a Swing-style preview, and the contrast for the automatically selected text.
 3. Fine-tune the palette with the **Exact colors** controls and toggle any effects you want. Use **Copy theme link** to share only the three colors and effect settings, not your prompt.
 4. Choose **Download ThemePreview.java**. With a Java 11+ JDK, run `java ThemePreview.java` from the download folder. To compile and check without opening a window, run `java ThemePreview.java --check`. **Copy Java** and **See Java source** are alternatives.
 
-For offline use, download and open [`docs/index.html`](../docs/index.html) directly. There is no build step, package install, API, account, or external model. The browser recognizes a limited set of color names, three- or six-digit hex colors, and role labels. Unrecognized descriptions fall back to a base palette; this isn't a general natural-language design engine. The browser mockup is approximate: native Swing look-and-feel can render controls differently.
+For offline use, download **Source code (zip)** from the release above, extract it, and open `docs/index.html`. There is no build step, package install, API, account, or external model. The browser recognizes a limited set of color names, three- or six-digit hex colors, and role labels. Unrecognized descriptions fall back to a base palette; this isn't a general natural-language design engine. The browser mockup is approximate: native Swing look-and-feel can render controls differently.
 
 ![Real Java Swing components rendered at twice scale in Vaporwave, with scanlines off](../assets/afterglow-vaporwave-2x.png)
 
