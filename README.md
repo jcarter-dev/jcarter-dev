@@ -1,40 +1,19 @@
-# Projects and coursework
+# Hi, I’m Josh Carter
 
-## Java Swing Theme Generator
-[Live demo](https://jcarter-dev.github.io/jcarter-dev/) · [Source](docs/index.html) · [Quick start and testing](project/README.md)
+I like building small tools, trying them out, and documenting what changed when the first version didn’t work the way I expected.
 
-Describe a palette, see it applied to a Swing-style preview, and download a runnable Java example. Try `navy background, amber buttons, slate panels` or enter exact hex colors.
+## Featured project: Java Swing Theme Generator
 
-This started as a CSC-113 AI-assisted prototype. The live version uses deterministic browser code, not a language model or API. The [prototype comparison](docs/PROTOTYPE_TESTING.md) and [iteration log](docs/ITERATION_LOG.md) show how it evolved.
+**[Try the live demo](https://jcarter-dev.github.io/jcarter-dev/)** · [Source](docs/index.html) · [How to run and test it](project/README.md)
 
-## C.H.U.D Bot
-**C.H.U.D. (Connecting Hidden Unknown Dots)** — A custom AI agent designed for a class assignment.  
-🔥 Plays the role of a friendly conspiracy theorist  
-🔍 Provides helpful answers with a hidden-agenda twist  
+Describe a palette, preview it in a Swing-style interface, and download a runnable Java example. Try `navy background, amber buttons, slate panels` or use exact hex colors.
 
-Repo folder:  
-👉 https://github.com/jcarter-dev/jcarter-dev/tree/main/CHUD-bot  
+I started this as a CSC-113 class project. I wrote the requirements, tested ChatGPT and Gemini prototypes against the same brief, and chose which one to keep. The current demo runs in the browser without an AI model, API key, or account.
 
-Versions:
-- v1.0 — Helpful but Wild  
-- v2.0 — Amped-Up Quirk  
+[Prototype comparison](docs/PROTOTYPE_TESTING.md) · [Iteration log](docs/ITERATION_LOG.md)
 
----
+## More coursework
 
-## Project Ideation: Three AI Application Ideas  
-A brainstorming assignment for CSC-113 where I explored three possible AI applications to build this semester:
-
-1. **AI Workflow Assistant for Java Projects**  
-   Helps explain errors, summarize code changes, and suggest small improvements.
-
-2. **AI Linux Tutor**  
-   Breaks down Linux commands and RHCSA-style lab outputs in plain English.
-
-3. **AI UI Theme Generator for Java Swing**  
-   Generates color palettes, gradients, and Swing UI constants based on short theme descriptions  
-   (e.g., *“teal glass,” “dark mode with cyan accents,” “retro terminal green”*).
-
-Repo folder:  
-👉 https://github.com/jcarter-dev/jcarter-dev/tree/main/project-ideas  
-
----
+- **[C.H.U.D. prompt experiment](CHUD-bot/README.md):** Two versions of a fictional chatbot persona, tested on the same brainstorming prompt. I looked at how much personality helped before it started getting in the way.
+- **[Project ideas](project-ideas/README.md):** The original proposals for a Java workflow assistant, a Linux lab tutor, and the theme generator. Only the theme generator is presented here as a working app.
+- **[SIGNAL-bot](SIGNAL-bot/README.md):** An unfinished folder with placeholder files. No implementation or results are published.

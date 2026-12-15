@@ -1,5 +1,9 @@
 # Project Ideation - Joshua Carter
 
+[Back to projects](../README.md)
+
+These are the original CSC-113 proposals, not release notes. The third proposal became the [Swing Theme Generator](../project/README.md), which now runs without a model or API. The first two are ideas, not shipped apps in this repository.
+
 ## Idea 1: AI Workflow Assistant for Java Projects
 
 **Problem/Goal:**  
