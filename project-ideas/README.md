@@ -1,8 +1,14 @@
-# Project Ideation - Joshua Carter
+# From class proposals to working projects
 
 [Back to projects](../README.md)
 
-These are the original CSC-113 proposals, not release notes. The third proposal became the [Swing Theme Generator](../project/README.md), which now runs without a model or API. The first two are ideas, not shipped apps in this repository.
+- **[Java Workflow Assistant](https://github.com/jcarter-dev/java-workflow-assistant):** The offline starter explains common compiler diagnostics and counts changes in unified Git diffs. It doesn't edit or compile Java code.
+- **[Linux Lab Tutor](https://github.com/jcarter-dev/linux-lab-tutor):** Four offline labs cover permissions, disk space, service status, and paths. The app doesn't execute commands.
+- **[Swing Theme Generator](../project/README.md):** [Open the live demo](https://jcarter-dev.github.io/jcarter-dev/) to preview a palette and export a runnable Java example.
+
+## Original CSC-113 proposals
+
+These are the original assignment notes, preserved for context. Features and timelines in this section were plans, not claims about the current builds.
 
 ## Idea 1: AI Workflow Assistant for Java Projects
 

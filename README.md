@@ -8,11 +8,18 @@ I like building small tools, trying them out, and documenting what changed when 
 
 Describe a palette, preview it in a Swing-style interface, and download a runnable Java example. Try `navy background, amber buttons, slate panels` or use exact hex colors.
 
-I started this as a CSC-113 class project. I wrote the requirements, tested ChatGPT and Gemini prototypes against the same brief, and chose which one to keep. The current demo runs in the browser without an AI model, API key, or account.
+This started as a CSC-113 class project. The live demo runs entirely in the browser without an account or API key.
 
 [Prototype comparison](docs/PROTOTYPE_TESTING.md) · [Iteration log](docs/ITERATION_LOG.md)
 
-## More coursework
+## More projects
+
+- **[Java Workflow Assistant](https://github.com/jcarter-dev/java-workflow-assistant):** Paste a Java compiler error for a plain-English starting point, or summarize added and removed lines in a Git diff.
+- **[Linux Lab Tutor](https://github.com/jcarter-dev/linux-lab-tutor):** Practice Linux commands and compare terminal output in four browser-based labs. No Linux install needed.
+
+Both are offline starter apps. Download the source and open `index.html` to try them.
+
+## Coursework archive
 
 - **[C.H.U.D. prompt experiment](CHUD-bot/README.md):** Two versions of a fictional chatbot persona, tested on the same brainstorming prompt. I looked at how much personality helped before it started getting in the way.
-- **[Project ideas](project-ideas/README.md):** The original proposals for a Java workflow assistant, a Linux lab tutor, and the theme generator. Only the theme generator is presented here as a working app.
+- **[Original project proposals](project-ideas/README.md):** Where the three projects started, with links to the current builds.
