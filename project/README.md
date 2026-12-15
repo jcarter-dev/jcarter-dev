@@ -24,3 +24,9 @@ I used AI tools to compare and revise the original class prototypes. The [requir
 ## Effects
 
 Mix **Gradient wash**, **Neon halo**, and **CRT scanlines**. Start with **Vaporwave**, **Royale Noir**, or **Retro terminal**, then add your own colors. The exported Java demo draws equivalent effects in its own window; native Swing controls may look different from the web preview.
+
+## A look at the studio
+
+The palette controls and the preview sit side by side on desktop. On a phone, **Jump to preview & export** takes you straight to the preview. The studio respects reduced-motion and higher-contrast system preferences. The gradient, neon, and CRT switches still control the theme itself, including the exported Java example.
+
+[Desktop screenshot](../assets/afterglow-interface-desktop.webp) · [Phone screenshot](../assets/afterglow-interface-mobile.webp)

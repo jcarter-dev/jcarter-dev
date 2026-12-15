@@ -23,6 +23,8 @@ Design a theme, preview effects like neon or CRT scanlines, and export a runnabl
 - **Java Workflow Assistant** · [Live demo](https://jcarter-dev.github.io/java-workflow-assistant/) · [Repo](https://github.com/jcarter-dev/java-workflow-assistant). Replay a real compiler error and see the matching Git diff.
 - **Linux Lab Tutor** · [Live demo](https://jcarter-dev.github.io/linux-lab-tutor/) · [Repo](https://github.com/jcarter-dev/linux-lab-tutor). Work through four Linux labs with sample command output or your own. No terminal required.
 
+[See the three interfaces side by side](docs/VISUAL-DESIGN.md).
+
 ## Selected coursework
 
 [My coursework](coursework/README.md) includes Java and Python projects, networking exercises, and the parts I worked on in team projects.
