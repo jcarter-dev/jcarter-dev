@@ -8,7 +8,7 @@
 
 I’m studying computer science. I like building small tools I can use without an account or an internet connection.
 
-[![Python](assets/badges/python.svg)](coursework/README.md#booksage) [![Java](assets/badges/java.svg)](project/README.md) [![JavaScript](assets/badges/javascript.svg)](project/CASE_STUDY.md) [![Linux](assets/badges/linux.svg)](https://jcarter-dev.github.io/linux-lab-tutor/)
+[![Python](assets/badges/python.svg)](coursework/README.md#networktools) [![Java](assets/badges/java.svg)](project/README.md) [![JavaScript](assets/badges/javascript.svg)](project/CASE_STUDY.md) [![Linux](assets/badges/linux.svg)](https://jcarter-dev.github.io/linux-lab-tutor/)
 
 ## Afterglow
 
