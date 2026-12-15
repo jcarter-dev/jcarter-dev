@@ -16,4 +16,3 @@ I started this as a CSC-113 class project. I wrote the requirements, tested Chat
 
 - **[C.H.U.D. prompt experiment](CHUD-bot/README.md):** Two versions of a fictional chatbot persona, tested on the same brainstorming prompt. I looked at how much personality helped before it started getting in the way.
 - **[Project ideas](project-ideas/README.md):** The original proposals for a Java workflow assistant, a Linux lab tutor, and the theme generator. Only the theme generator is presented here as a working app.
-- **[SIGNAL-bot](SIGNAL-bot/README.md):** An unfinished folder with placeholder files. No implementation or results are published.
