@@ -9,7 +9,7 @@ A Java Swing theme generator.
 3. Fine-tune the palette with the **Exact colors** controls and toggle any effects you want. Use **Copy theme link** to share only the three colors and effect settings, not your prompt.
 4. Choose **Download ThemePreview.java**. With a Java 11+ JDK, run `java ThemePreview.java` from the download folder. To compile and check without opening a window, run `java ThemePreview.java --check`. **Copy Java** and **See Java source** are alternatives.
 
-For offline use, download **Source code (zip)** from the release above, extract it, and open `docs/index.html`. There is no build step, package install, API, account, or external model. The browser recognizes a limited set of color names, three- or six-digit hex colors, and role labels. Unrecognized descriptions fall back to a base palette; this isn't a general natural-language design engine. The browser mockup is approximate: native Swing look-and-feel can render controls differently.
+For offline use, download **Source code (zip)** from the release above, extract it, and open `docs/index.html`. There is no build step, package install, API, account, or external model. The browser recognizes a limited set of color names, three- or six-digit hex colors, and role labels. If Afterglow doesn’t recognize the colors you typed, it uses the default palette. The browser mockup is approximate: native Swing look-and-feel can render controls differently.
 
 ![Real Java Swing components rendered at twice scale in Vaporwave, with scanlines off](../assets/afterglow-vaporwave-2x.png)
 
@@ -19,7 +19,7 @@ For offline use, download **Source code (zip)** from the release above, extract 
 
 Run `node --test project/theme-generator.test.cjs` from the repository root with Node.js 20 or later. The tests exercise the actual script embedded in the live source using a simulated DOM. See the [verification notes](../docs/PROTOTYPE_TESTING.md) for what was checked in Chrome and Java.
 
-The original student project used AI tools to explore designs, compare prototypes and revise them. The [original requirements](../docs/PRD.md) and [iteration log](../docs/ITERATION_LOG.md) are preserved as project history. The current app does not use AI at runtime.
+I used AI tools to compare and revise the original class prototypes. The [requirements](../docs/PRD.md) and [iteration log](../docs/ITERATION_LOG.md) show how the project started. You don’t need AI to run the app.
 
 ## Effects
 
