@@ -11,7 +11,7 @@ A Java Swing theme generator.
 
 For offline use, download and open [`docs/index.html`](../docs/index.html) directly. There is no build step, package install, API, account, or external model. The browser recognizes a limited set of color names, three- or six-digit hex colors, and role labels. Unrecognized descriptions fall back to a base palette; this isn't a general natural-language design engine. The browser mockup is approximate: native Swing look-and-feel can render controls differently.
 
-![Real Java Swing components painted offscreen using Vaporwave and CRT scanlines](../assets/swing-vaporwave-crt.png)
+![Real Java Swing components rendered at twice scale in Vaporwave, with scanlines off](../assets/afterglow-vaporwave-2x.png)
 
 *The exported Swing content, rendered by Java offscreen. Native window framing and platform look-and-feel can vary.*
 

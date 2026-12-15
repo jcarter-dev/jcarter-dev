@@ -16,7 +16,7 @@ Computer science student. I build offline tools, run them against real examples,
 
 Design a theme, preview effects like neon or CRT scanlines, and export a runnable Java example. The browser demo needs no account or API key.
 
-![Java-rendered Afterglow demo: magenta controls and CRT scanlines on a dark purple window](assets/swing-vaporwave-crt.png)
+![Afterglow’s Java-rendered Vaporwave preview: a bright pink button on a dark purple gradient](assets/afterglow-vaporwave-2x.png)
 
 ## Two more tools you can try
 
