@@ -2,7 +2,13 @@
 
 > **Historical comparison:** the two classroom prototypes below predate the current release.
 
+## Afterglow 1.0 verification
+
+- Eleven regression checks ran from the tagged 1.0 archive. GitHub Actions also compiled and painted three generated Java variants headlessly. See the [case study](../project/CASE_STUDY.md) for the browser checks and what they prove.
+
 ## Current release verification (December 15, 2026)
+
+This checkpoint describes the earlier upgrade, before the tagged 1.0 release.
 
 - Six regression checks cover role/color parsing, short and full hex input, invalid hex handling, contrast, preview updates, and Java download/copy behavior with a simulated DOM. Run `node --test project/theme-generator.test.cjs` from the repository root.
 - The deployed page was checked in Chrome using three exact hex colors; the on-page swatches matched and the Java download completed.

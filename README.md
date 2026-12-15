@@ -10,7 +10,7 @@ A Java Swing theme generator. Describe a palette, preview it in a Swing-style in
 
 This started as a CSC-113 class project. The live demo runs entirely in the browser without an account or API key.
 
-[Prototype comparison](docs/PROTOTYPE_TESTING.md) · [Iteration log](docs/ITERATION_LOG.md)
+[Read the engineering case study](project/CASE_STUDY.md) · [Release and offline download](https://github.com/jcarter-dev/jcarter-dev/releases/tag/afterglow-v1.0.0)
 
 ![Actual Java Swing window content rendered offscreen: Vaporwave colors, a neon edge, and subtle CRT scanlines](assets/swing-vaporwave-crt.png)
 
@@ -19,9 +19,8 @@ This started as a CSC-113 class project. The live demo runs entirely in the brow
 - **[Java Workflow Assistant](https://github.com/jcarter-dev/java-workflow-assistant):** [Try it live](https://jcarter-dev.github.io/java-workflow-assistant/). Paste a Java compiler error for a plain-English starting point, or summarize added and removed lines in a Git diff.
 - **[Linux Lab Tutor](https://github.com/jcarter-dev/linux-lab-tutor):** [Try it live](https://jcarter-dev.github.io/linux-lab-tutor/). Practice Linux commands and compare terminal output in four browser-based labs. No Linux install needed.
 
-Both are offline starter apps. They also run offline: download the source and open `index.html`.
+Both run offline, too: download the source and open `index.html`.
 
 ## Coursework archive
 
-- **[C.H.U.D. prompt experiment](CHUD-bot/README.md):** Two versions of a fictional chatbot persona, tested on the same brainstorming prompt. I looked at how much personality helped before it started getting in the way.
-- **[Original project proposals](project-ideas/README.md):** Where the three projects started, with links to the current builds.
+[Browse the original coursework](coursework/README.md), including C.H.U.D., the first project proposals, and the Afterglow prototypes. The archive is separate from the current builds.
