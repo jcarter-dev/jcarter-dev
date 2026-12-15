@@ -6,7 +6,7 @@
 
 # Josh Carter
 
-I’m studying computer science. I like building small tools I can use without an account or an internet connection.
+I'm a Computer Science student with an A.A.S. in Computer Programming & Development. I enjoy building practical software, experimenting with emerging technologies, and developing tools that prioritize privacy, usability and local-first operation.
 
 [![Python](assets/badges/python.svg)](coursework/README.md#networktools) [![Java](assets/badges/java.svg)](project/README.md) [![JavaScript](assets/badges/javascript.svg)](project/CASE_STUDY.md) [![Linux](assets/badges/linux.svg)](https://jcarter-dev.github.io/linux-lab-tutor/)
 
