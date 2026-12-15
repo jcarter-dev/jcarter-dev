@@ -23,6 +23,16 @@ Design a theme, preview effects like neon or CRT scanlines, and export a runnabl
 - **Java Workflow Assistant** · [Live demo](https://jcarter-dev.github.io/java-workflow-assistant/) · [Repo](https://github.com/jcarter-dev/java-workflow-assistant) · [Screenshot](https://github.com/jcarter-dev/java-workflow-assistant/blob/main/docs/images/java-interface-desktop.webp). Replay a real compiler error and see the matching Git diff.
 - **Linux Lab Tutor** · [Live demo](https://jcarter-dev.github.io/linux-lab-tutor/) · [Repo](https://github.com/jcarter-dev/linux-lab-tutor) · [Screenshot](https://github.com/jcarter-dev/linux-lab-tutor/blob/main/docs/images/linux-interface-desktop.webp). Work through four Linux labs with sample command output or your own. No terminal required.
 
+## Featured Collaborative Project
+
+### Greg the Oracle
+
+Max and I built this math practice app for class. I built the calculator interface, with chunky yellow buttons and a green display that tells you whether you got the answer right.
+
+<a href="assets/greg-the-oracle-preview.webp"><img src="assets/greg-the-oracle-preview.webp" alt="Greg the Oracle’s original calculator interface with yellow keys and Correct! on its green display" width="320"></a>
+
+[Original repo](https://github.com/MaxCaytonFTCC/Dataman) · [Screenshot](assets/greg-the-oracle-preview.webp)
+
 ## Selected coursework
 
 [My coursework](coursework/README.md) includes Java and Python projects, networking exercises, and the parts I worked on in team projects.
