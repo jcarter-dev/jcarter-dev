@@ -2,7 +2,7 @@
 
 I like building small tools, trying them out, and documenting what changed when the first version didn’t work the way I expected.
 
-## Featured project: Swing Afterglow
+## Featured project: Afterglow
 
 **[Try the live demo](https://jcarter-dev.github.io/jcarter-dev/)** · [Source](docs/index.html) · [How to run and test it](project/README.md)
 

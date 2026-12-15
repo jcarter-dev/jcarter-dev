@@ -1,4 +1,4 @@
-# Swing Afterglow
+# Afterglow
 
 A Java Swing theme generator.
 
