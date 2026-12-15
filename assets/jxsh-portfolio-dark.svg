@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="174" viewBox="0 0 900 174" role="img" aria-labelledby="title">
+<title id="title">JXSH developer portfolio</title>
+<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#212121" stroke-width="1"/></pattern><clipPath id="edge"><rect width="900" height="174" rx="16"/></clipPath></defs>
+<g clip-path="url(#edge)">
+<rect width="900" height="174" fill="#121212"/>
+<rect width="900" height="174" fill="url(#grid)"/>
+<path d="M564 0H900V174H474Z" fill="#1c1c1c"/>
+<path d="M684 0l-95 174M724 0l-95 174M764 0l-95 174M804 0l-95 174M844 0l-95 174M884 0l-95 174" stroke="#363636" stroke-width="1"/>
+<path d="M660 49v76h135M660 49h135v76" fill="none" stroke="#8c8c8c" stroke-width="2"/>
+<path d="m695 72-15 15 15 15m62-30 15 15-15 15m-20-36-14 41" fill="none" stroke="#eeeeee" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="0" y="164" width="900" height="10" fill="#dfdfdf"/>
+<text x="49" y="106" fill="#fff" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="75" font-weight="750" letter-spacing="10">JXSH</text>
+<text x="54" y="137" fill="#c6c6c6" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="17" font-weight="650" letter-spacing="4">DEVELOPER PORTFOLIO</text>
+</g><rect x=".5" y=".5" width="899" height="173" rx="15.5" fill="none" stroke="#686868"/>
+</svg>
