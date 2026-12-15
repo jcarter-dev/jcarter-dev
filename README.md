@@ -16,7 +16,7 @@ I'm a Computer Science student with an A.A.S. in Computer Programming & Developm
 
 Design a theme, preview effects like neon or CRT scanlines, and export a runnable Java example. The browser demo needs no account or API key.
 
-![Afterglow’s Java-rendered Vaporwave preview: a bright pink button on a dark purple gradient](assets/afterglow-vaporwave-2x.png)
+[![Afterglow’s palette studio with the Vaporwave preset selected](assets/afterglow-profile.webp)](assets/afterglow-interface-desktop.webp)
 
 ## More live projects
 
