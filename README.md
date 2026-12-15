@@ -12,7 +12,7 @@ I'm a Computer Science student with an A.A.S. in Computer Programming & Developm
 
 ## Afterglow
 
-**[Try Afterglow](https://jcarter-dev.github.io/jcarter-dev/)** · [Case study](project/CASE_STUDY.md) · [Offline download](https://github.com/jcarter-dev/jcarter-dev/releases/tag/afterglow-v1.0.0) · [Source](docs/index.html)
+**[Try Afterglow](https://jcarter-dev.github.io/jcarter-dev/)** · [Case study](project/CASE_STUDY.md) · [Offline download](https://github.com/jcarter-dev/jcarter-dev/releases/tag/afterglow-v1.0.0) · [Source](docs/index.html) · [Screenshot](assets/afterglow-interface-desktop.webp)
 
 Design a theme, preview effects like neon or CRT scanlines, and export a runnable Java example. The browser demo needs no account or API key.
 
@@ -20,10 +20,8 @@ Design a theme, preview effects like neon or CRT scanlines, and export a runnabl
 
 ## More live projects
 
-- **Java Workflow Assistant** · [Live demo](https://jcarter-dev.github.io/java-workflow-assistant/) · [Repo](https://github.com/jcarter-dev/java-workflow-assistant). Replay a real compiler error and see the matching Git diff.
-- **Linux Lab Tutor** · [Live demo](https://jcarter-dev.github.io/linux-lab-tutor/) · [Repo](https://github.com/jcarter-dev/linux-lab-tutor). Work through four Linux labs with sample command output or your own. No terminal required.
-
-[See the three interfaces side by side](docs/VISUAL-DESIGN.md).
+- **Java Workflow Assistant** · [Live demo](https://jcarter-dev.github.io/java-workflow-assistant/) · [Repo](https://github.com/jcarter-dev/java-workflow-assistant) · [Screenshot](https://github.com/jcarter-dev/java-workflow-assistant/blob/main/docs/images/java-interface-desktop.webp). Replay a real compiler error and see the matching Git diff.
+- **Linux Lab Tutor** · [Live demo](https://jcarter-dev.github.io/linux-lab-tutor/) · [Repo](https://github.com/jcarter-dev/linux-lab-tutor) · [Screenshot](https://github.com/jcarter-dev/linux-lab-tutor/blob/main/docs/images/linux-interface-desktop.webp). Work through four Linux labs with sample command output or your own. No terminal required.
 
 ## Selected coursework
 
