@@ -16,10 +16,15 @@ This started as a CSC-113 class project. The live demo runs entirely in the brow
 
 ## More projects
 
-- **[Java Workflow Assistant](https://github.com/jcarter-dev/java-workflow-assistant):** [Try it live](https://jcarter-dev.github.io/java-workflow-assistant/). Paste a Java compiler error for a plain-English starting point, or summarize added and removed lines in a Git diff.
+- **[Java Workflow Assistant](https://github.com/jcarter-dev/java-workflow-assistant):** [Try it live](https://jcarter-dev.github.io/java-workflow-assistant/). Find the first Java compiler error, see the matching Git diff hunk when available, and get a concrete next check.
 - **[Linux Lab Tutor](https://github.com/jcarter-dev/linux-lab-tutor):** [Try it live](https://jcarter-dev.github.io/linux-lab-tutor/). Practice Linux commands and compare terminal output in four browser-based labs. No Linux install needed.
 
 Both run offline, too: download the source and open `index.html`.
+
+## Earlier work
+
+- **[BookSage](coursework/README.md#booksage):** I contributed frontend work to a team book app and later worked on the browse layout and view toggle in a follow-on Flask project.
+- **[NetworkTools](coursework/README.md#networktools):** I built Python and Flask exercises for IPv4 subnetting, binary conversion, and wildcard masks.
 
 ## Coursework archive
 
