@@ -12,12 +12,14 @@ This started as a CSC-113 class project. The live demo runs entirely in the brow
 
 [Prototype comparison](docs/PROTOTYPE_TESTING.md) · [Iteration log](docs/ITERATION_LOG.md)
 
+![Actual Java Swing window content rendered offscreen: Vaporwave colors, a neon edge, and subtle CRT scanlines](assets/swing-vaporwave-crt.png)
+
 ## More projects
 
-- **[Java Workflow Assistant](https://github.com/jcarter-dev/java-workflow-assistant):** Paste a Java compiler error for a plain-English starting point, or summarize added and removed lines in a Git diff.
-- **[Linux Lab Tutor](https://github.com/jcarter-dev/linux-lab-tutor):** Practice Linux commands and compare terminal output in four browser-based labs. No Linux install needed.
+- **[Java Workflow Assistant](https://github.com/jcarter-dev/java-workflow-assistant):** [Try it live](https://jcarter-dev.github.io/java-workflow-assistant/). Paste a Java compiler error for a plain-English starting point, or summarize added and removed lines in a Git diff.
+- **[Linux Lab Tutor](https://github.com/jcarter-dev/linux-lab-tutor):** [Try it live](https://jcarter-dev.github.io/linux-lab-tutor/). Practice Linux commands and compare terminal output in four browser-based labs. No Linux install needed.
 
-Both are offline starter apps. Download the source and open `index.html` to try them.
+Both are offline starter apps. They also run offline: download the source and open `index.html`.
 
 ## Coursework archive
 

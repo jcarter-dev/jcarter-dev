@@ -4,9 +4,14 @@
 
 1. Enter a description such as `navy background, amber buttons, slate panels`, or specify hex values: `background #14213d, panel #334155, accent #fca311`.
 2. Choose **Generate theme**. The page shows the colors, a Swing-style preview, and the contrast for the automatically selected text.
-3. Choose **Download ThemePreview.java**. With a Java 11+ JDK, run `java ThemePreview.java` from the download folder. To compile and check without opening a window, run `java ThemePreview.java --check`. **Copy Java** and **See Java source** are alternatives.
+3. Fine-tune the palette with the **Exact colors** controls and toggle any effects you want. Use **Copy theme link** to share only the three colors and effect settings, not your prompt.
+4. Choose **Download ThemePreview.java**. With a Java 11+ JDK, run `java ThemePreview.java` from the download folder. To compile and check without opening a window, run `java ThemePreview.java --check`. **Copy Java** and **See Java source** are alternatives.
 
 For offline use, download and open [`docs/index.html`](../docs/index.html) directly. There is no build step, package install, API, account, or external model. The browser recognizes a limited set of color names, three- or six-digit hex colors, and role labels. Unrecognized descriptions fall back to a base palette; this isn't a general natural-language design engine. The browser mockup is approximate: native Swing look-and-feel can render controls differently.
+
+![Real Java Swing components painted offscreen using Vaporwave and CRT scanlines](../assets/swing-vaporwave-crt.png)
+
+*The exported Swing content, rendered by Java offscreen. Native window framing and platform look-and-feel can vary.*
 
 ## Development and checks
 

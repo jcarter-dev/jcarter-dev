@@ -1,0 +1,33 @@
+name: Swing generator checks
+
+on:
+  push:
+    paths:
+      - docs/index.html
+      - 'project/**'
+      - .github/workflows/swing-checks.yml
+  pull_request:
+    paths:
+      - docs/index.html
+      - 'project/**'
+      - .github/workflows/swing-checks.yml
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Check color parsing, effects, and browser wiring
+        run: node --test project/theme-generator.test.cjs
+      - name: Compile and paint three generated Java exports
+        shell: bash
+        run: |
+          set -euo pipefail
+          node project/export-swing-smoke.cjs "$RUNNER_TEMP/swing"
+          for variant in vaporwave-crt flat-light midtone; do
+            java -Djava.awt.headless=true "$RUNNER_TEMP/swing/$variant/ThemePreview.java" --check
+          done

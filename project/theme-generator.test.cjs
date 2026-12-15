@@ -1,7 +1,7 @@
 const {test}=require("node:test"), assert=require("node:assert/strict"), fs=require("node:fs"), vm=require("node:vm");
 const html=fs.readFileSync(require("node:path").join(__dirname,"../docs/index.html"),"utf8");
 const [engine, ui]=[...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
-function setup(){
+function setup(hash=''){
  const elements={}, files=[], copies=[], urls=[], examples=[{dataset:{example:"accent violet"}},{dataset:{example:"background #190d32, panel #39205c, accent #ff67d4",effects:"gradient neon"}}];
  function element(){
    const node={children:[],events:{},dataset:{},checked:false,style:{setProperty(k,v){this[k]=v;}},parentElement:{},textContent:"",value:"",
@@ -10,7 +10,7 @@ function setup(){
  }
  const document={getElementById:id=>(elements[id]??=element()),createElement:()=>element(),createTextNode:x=>x,body:element(),querySelectorAll:()=>examples.map(x=>Object.assign(x,{addEventListener(k,f){this[k]=f;}}))};
  const navigator={clipboard:{writeText:async txt=>{copies.push(txt);}}};
- const context=vm.createContext({document,navigator, Blob,URL:{createObjectURL:b=>{files.push(b);return "blob:test";},revokeObjectURL:url=>urls.push(url)},setTimeout:fn=>fn()});
+ const context=vm.createContext({document,navigator,location:{protocol:'https:',origin:'https://example.test',pathname:'/',hash}, Blob,URL:{createObjectURL:b=>{files.push(b);return "blob:test";},revokeObjectURL:url=>urls.push(url)},setTimeout:fn=>fn()});
  vm.runInContext(engine+"\n"+ui,context);
  return {context,e:elements,files,copies,urls,document,navigator,examples,theme:s=>vm.runInContext("themeFrom("+JSON.stringify(s)+")",context)};
 }
@@ -72,4 +72,22 @@ test("gradient protects contrast on dark, light, and difficult palettes",()=>{
   const code="(()=>{const t=themeFrom("+JSON.stringify(s)+");return Array.from({length:21},(_,i)=>ratio(t.ink,mix(t.bg,effectStyle(t).end,i/20))).every(x=>x>=4.5);})()";
   assert.equal(vm.runInContext(code,context),true);
  }
+});
+
+test("hex and picker edits update one exact color and preserve effects",()=>{
+ const {e}=setup();e.neon.checked=true;e.neon.events.change();
+ e["hex-bg"].value="#aBc";e["hex-bg"].events.change();
+ assert.equal(e["pick-bg"].value,"#aabbcc");assert.equal(e.preview.dataset.neon,"true");assert.match(e.code.textContent,/0xAABBCC/);
+ e["pick-panel"].value="#123456";e["pick-panel"].events.input();assert.equal(e["hex-panel"].value,"#123456");
+ e["hex-bg"].value="oops";e["hex-bg"].events.change();assert.equal(e.preview.style["--bg"],"#aabbcc");
+});
+test("share and reopen preserves only palette and effect choices",async()=>{
+ const {e,copies}=setup();e.prompt.value="accent lime, PRIVATE_NOTE";e.form.events.submit({preventDefault(){}});
+ e.neon.checked=true;e.neon.events.change();await e.share.events.click();
+ const url=new URL(copies[0]);assert.equal(url.search,"");assert.doesNotMatch(url.href,/PRIVATE_NOTE/);
+ assert.match(url.hash,/^#theme=1\.101728\.[0-9a-f]{6}\.a3e635\.010$/);
+ const reopened=setup(url.hash).e;
+ assert.equal(reopened.preview.style["--accent"],"#a3e635");
+ assert.equal(reopened.preview.dataset.neon,"true");
+ assert.equal(setup("#theme=1.bad.2a3140.A3E635.010").e.preview.dataset.neon,"false");
 });
