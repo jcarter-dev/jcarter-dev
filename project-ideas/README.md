@@ -4,7 +4,7 @@
 
 - **[Java Workflow Assistant](https://github.com/jcarter-dev/java-workflow-assistant):** [Live demo](https://jcarter-dev.github.io/java-workflow-assistant/). The offline starter explains common compiler diagnostics and counts changes in unified Git diffs. It doesn't edit or compile Java code.
 - **[Linux Lab Tutor](https://github.com/jcarter-dev/linux-lab-tutor):** [Live demo](https://jcarter-dev.github.io/linux-lab-tutor/). Four offline labs cover permissions, disk space, service status, and paths. The app doesn't execute commands.
-- **[Swing Theme Generator](../project/README.md):** [Open the live demo](https://jcarter-dev.github.io/jcarter-dev/) to preview a palette and export a runnable Java example.
+- **[Swing Afterglow](../project/README.md):** [Open the live demo](https://jcarter-dev.github.io/jcarter-dev/) to preview a palette and export a runnable Java example.
 
 ## Original CSC-113 proposals
 

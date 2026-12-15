@@ -1,4 +1,6 @@
-# Java Swing Theme Generator
+# Swing Afterglow
+
+A Java Swing theme generator.
 
 [Open the live demo](https://jcarter-dev.github.io/jcarter-dev/) · [Current source](../docs/index.html)
 

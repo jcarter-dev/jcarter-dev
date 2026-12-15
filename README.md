@@ -2,11 +2,11 @@
 
 I like building small tools, trying them out, and documenting what changed when the first version didn’t work the way I expected.
 
-## Featured project: Java Swing Theme Generator
+## Featured project: Swing Afterglow
 
 **[Try the live demo](https://jcarter-dev.github.io/jcarter-dev/)** · [Source](docs/index.html) · [How to run and test it](project/README.md)
 
-Describe a palette, preview it in a Swing-style interface, and download a runnable Java example. Try `navy background, amber buttons, slate panels` or use exact hex colors.
+A Java Swing theme generator. Describe a palette, preview it in a Swing-style interface, and download a runnable Java example. Try `navy background, amber buttons, slate panels` or use exact hex colors.
 
 This started as a CSC-113 class project. The live demo runs entirely in the browser without an account or API key.
 
