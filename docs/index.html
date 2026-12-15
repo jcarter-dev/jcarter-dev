@@ -1,10 +1,12 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Swing Theme Generator</title>
 <style>
 *{box-sizing:border-box} body{margin:0;background:#0d1322;color:#eef2ff;font:16px/1.5 system-ui,sans-serif}main{width:min(100% - 2rem,1050px);margin:2rem auto 3rem} h1{font-size:clamp(2rem,7vw,3.3rem);line-height:1.1;margin:.4rem 0}p{margin:.4rem 0 1rem}.eyebrow{color:#83dccb;font-weight:700;letter-spacing:.1em;font-size:.78rem;text-transform:uppercase}.grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:1rem}.panel{background:#151e30;border:1px solid #35435c;border-radius:16px;padding:1rem;min-width:0} h2{margin:0 0 .6rem;font-size:1.1rem}textarea{display:block;width:100%;background:#0d1322;color:#eef2ff;border:1px solid #657496;border-radius:8px;padding:.65rem;font:inherit;margin:.4rem 0 .65rem}button{border-radius:8px;padding:.5rem .75rem;min-height:44px;font:inherit;font-weight:650;background:#253653;color:#eef2ff;border:1px solid #617697;cursor:pointer}button.primary{color:#0b2423;background:#8de5d1;border-color:#8de5d1}button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #83dccb;outline-offset:3px}.row{display:flex;flex-wrap:wrap;gap:.45rem}.muted{color:#bcc8df;font-size:.93rem}.preview{margin:.5rem 0 1rem;border:1px solid #657496;border-radius:9px;overflow:hidden;background:var(--bg);color:var(--ink)}.titlebar{padding:.5rem .75rem;background:var(--panel);color:var(--panelInk);font-weight:700}.inside{padding:1.15rem;display:grid;gap:.5rem}.sample{justify-self:start;border-radius:6px;padding:.45rem .7rem;background:var(--accent);color:var(--accentInk);font-weight:700}.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.35rem;margin-bottom:.8rem}.swatch{padding:.28rem .5rem;border:1px solid #657496;border-radius:7px;font-size:.83rem}.swatch span{display:block;height:.55rem;border-radius:3px;margin-bottom:.3rem}pre{overflow:auto;max-height:18rem;padding:.65rem;background:#0d1322}summary{cursor:pointer} #status{min-height:2.7rem;margin:.6rem 0 0;overflow-wrap:anywhere}@media(max-width:700px){.grid{grid-template-columns:1fr}main{margin-top:1rem}}
+.effects{border:1px solid #465879;border-radius:10px;padding:.6rem .75rem;margin:1rem 0}.effects legend{font-weight:700;padding:0 .3rem}.effects label{display:inline-flex;align-items:center;min-height:44px;margin-right:.65rem;gap:.4rem;cursor:pointer}.effects input{width:1.15rem;height:1.15rem;accent-color:#8de5d1}.effects input:focus-visible{outline:3px solid #83dccb;outline-offset:3px}.preview{position:relative}.inside{min-height:126px;background-image:var(--stripes,none),var(--gradient,none)}.preview[data-neon="true"]{box-shadow:0 0 12px var(--accent);border-color:var(--accent)}.preview[data-neon="true"] .sample{box-shadow:0 0 10px var(--accent)}.preview[data-gradient="true"]{--gradient:linear-gradient(135deg,var(--bg),var(--gradientEnd))}.preview[data-crt="true"]{--stripes:repeating-linear-gradient(0deg,transparent 0 3px,var(--stripe) 3px 4px)}
 </style></head><body><main><div class="eyebrow">JXSH · Java Swing utility</div><h1>Swing Theme Generator</h1><p class="muted">Describe a theme, preview it, and export a runnable Java example. No account, API or model required.</p>
 <div class="grid"><section class="panel"><h2>1. Describe the look</h2>
 <form id="form"><label for="prompt">Theme description</label><textarea id="prompt" rows="4" maxlength="280" aria-describedby="help">navy background, amber buttons, slate panels</textarea><p class="muted" id="help">Use color names or hex values. Try “background #14213d, accent #fca311” or “light theme with teal accents.”</p><div class="row"><button class="primary" type="submit">Generate theme</button></div></form><p id="status" role="status"></p>
-<div class="row" aria-label="Example prompts"><button type="button" data-example="black background, lime accent, graphite panels">Retro terminal</button><button type="button" data-example="light theme with teal accents">Light teal</button><button type="button" data-example="background #101728, panel #243955, accent #e5a253">Custom hex</button></div>
+<fieldset class="effects"><legend>Mix your effects</legend><label><input id="gradient" type="checkbox"> Gradient wash</label><label><input id="neon" type="checkbox"> Neon halo</label><label><input id="crt" type="checkbox"> CRT scanlines</label><p class="muted">Effects update the preview and the exported Swing window.</p></fieldset>
+<div class="row" aria-label="Example prompts"><button type="button" data-example="background #190d32, panel #39205c, accent #ff67d4" data-effects="gradient neon">Vaporwave</button><button type="button" data-example="background #101318, panel #292e3a, accent #93b9ee" data-effects="gradient">Royale Noir</button><button type="button" data-example="black background, lime accent, graphite panels" data-effects="neon crt">Retro terminal</button><button type="button" data-example="light theme with teal accents">Light teal</button><button type="button" data-example="background #101728, panel #243955, accent #e5a253">Custom hex</button></div>
 </section><section class="panel"><h2>2. Preview &amp; export</h2><div id="preview" class="preview"><div class="titlebar">ThemePreview • Swing-style preview</div><div class="inside"><strong>Project dashboard</strong><div>Background and text preview</div><span class="sample">Example button</span></div></div><div id="swatches" class="swatches" aria-label="Generated colors"></div><div class="row"><button class="primary" type="button" id="download">Download ThemePreview.java</button><button type="button" id="copy">Copy Java</button></div><p id="export-status" class="muted" role="status"></p><details><summary>See Java source</summary><pre id="code"></pre></details></section></div></main>
 <script id="engine">
 "use strict";
@@ -37,21 +39,74 @@ function themeFrom(raw){
  theme.invalid=/#(?:[a-z\d]+)/gi.test(t)&&[...t.matchAll(/#[a-z\d]+/gi)].some(m=>!normalize(m[0]));
  return theme;
 }
-function java(theme){
+const EFFECT_IDS=["gradient","neon","crt"];
+function effectStyle(theme){
+ let end=theme.bg;
+ for(let p=.30;p>=.01;p-=.01){
+   const candidate=mix(theme.bg,theme.accent,p);
+   if(Array.from({length:21},(_,i)=>ratio(theme.ink,mix(theme.bg,candidate,i/20))).every(v=>v>=4.55)){end=candidate;break;}
+ }
+ return {end,stripe:theme.ink==="#ffffff"?"rgba(0,0,0,.12)":"rgba(255,255,255,.12)"};
+}
+function java(theme,options={}){
+ const effects=Object.fromEntries(EFFECT_IDS.map(k=>[k,options[k]===true]));
+ const fx=effectStyle(theme);
  const c=x=>{if(!/^#[a-f\d]{6}$/i.test(x))throw Error("Invalid color");return "new Color(0x"+x.slice(1).toUpperCase()+")";};
  return `import java.awt.*;
 import javax.swing.*;
 
 public class ThemePreview {
+    private static final boolean GRADIENT = ${effects.gradient};
+    private static final boolean NEON = ${effects.neon};
+    private static final boolean CRT = ${effects.crt};
+    private static final Color BASE = ${c(theme.bg)};
+    private static final Color GRADIENT_END = ${c(fx.end)};
+    private static final Color ACCENT = ${c(theme.accent)};
+
+    private static JPanel themePanel() {
+        return new JPanel(new BorderLayout(0, 12)) {
+            @Override protected void paintComponent(Graphics g) {
+                super.paintComponent(g);
+                Graphics2D p = (Graphics2D) g.create();
+                try {
+                    int w = getWidth(), h = getHeight();
+                    if (w < 1 || h < 1) return;
+                    if (GRADIENT) {
+                        p.setPaint(new GradientPaint(0, 0, BASE, w, h, GRADIENT_END));
+                        p.fillRect(0, 0, w, h);
+                    }
+                    if (CRT) {
+                        int shade = ${theme.ink==="#ffffff"?0:255};
+                        p.setColor(new Color(shade, shade, shade, 31));
+                        for (int y = 3; y < h; y += 4) p.drawLine(0, y, w, y);
+                    }
+                    if (NEON) {
+                        p.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                        for (int i = 7; i >= 2; i--) {
+                            p.setColor(new Color(ACCENT.getRed(), ACCENT.getGreen(), ACCENT.getBlue(), 115 - 11 * i));
+                            p.drawRoundRect(i, i, Math.max(0, w - 2*i - 1), Math.max(0, h - 2*i - 1), 10, 10);
+                        }
+                    }
+                } finally { p.dispose(); }
+            }
+        };
+    }
+
     public static void main(String[] args) {
         if (args.length == 1 && "--check".equals(args[0])) {
-            System.out.println("ThemePreview source compiled successfully.");
+            JPanel demo = themePanel();
+            demo.setBackground(BASE);
+            demo.setSize(350, 200);
+            java.awt.image.BufferedImage image = new java.awt.image.BufferedImage(350, 200, java.awt.image.BufferedImage.TYPE_INT_RGB);
+            Graphics2D g = image.createGraphics();
+            try { demo.paint(g); } finally { g.dispose(); }
+            System.out.println("ThemePreview compiled and painted successfully.");
             return;
         }
         SwingUtilities.invokeLater(() -> {
             JFrame frame = new JFrame("Swing Theme Preview");
             frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-            JPanel content = new JPanel(new BorderLayout(0, 12));
+            JPanel content = themePanel();
             content.setBorder(BorderFactory.createEmptyBorder(18, 20, 18, 20));
             content.setBackground(${c(theme.bg)});
             JLabel heading = new JLabel("Project dashboard");
@@ -84,20 +139,30 @@ public class ThemePreview {
 const by=id=>document.getElementById(id), prompt=by("prompt");let source="";
 function generate(){
  const t=themeFrom(prompt.value), preview=by("preview"), swatches=by("swatches");
+ const options=Object.fromEntries(EFFECT_IDS.map(id=>[id,by(id).checked===true])), fx=effectStyle(t);
+ for(const [key,value] of Object.entries(options))preview.dataset[key]=String(value);
+ preview.style.setProperty("--gradientEnd",fx.end);
+ preview.style.setProperty("--stripe",fx.stripe);
  for(const k of ["bg","panel","accent","ink","panelInk","accentInk"])preview.style.setProperty("--"+k,t[k]);
  swatches.replaceChildren();
  for(const [label,value] of [["Background",t.bg],["Panel",t.panel],["Accent",t.accent],["Text",t.ink]]){
    const box=document.createElement("div"),chip=document.createElement("span");box.className="swatch";chip.style.backgroundColor=value;
    box.append(chip,document.createTextNode(label+" "+value));swatches.append(box);
  }
- source=java(t);by("code").textContent=source;
+ source=java(t,options);by("code").textContent=source;
  by("status").textContent=(t.found?"Used "+t.found+" color "+(t.found===1?"cue":"cues")+".":"No named colors found. Using a base palette.")+
-  (t.invalid?" Unrecognized hex colors were ignored.":"")+" Minimum preview text contrast: "+Math.min(ratio(t.ink,t.bg),ratio(t.panelInk,t.panel),ratio(t.accentInk,t.accent)).toFixed(1)+":1.";
+  (t.invalid?" Unrecognized hex colors were ignored.":"")+" Minimum preview text contrast: "+Math.min(ratio(t.ink,t.bg),options.gradient?Math.min(...Array.from({length:21},(_,i)=>ratio(t.ink,mix(t.bg,fx.end,i/20)))):Infinity,ratio(t.panelInk,t.panel),ratio(t.accentInk,t.accent)).toFixed(1)+":1.";
  by("export-status").textContent="";
  by("download").disabled=false;by("copy").disabled=false;
 }
 by("form").addEventListener("submit",e=>{e.preventDefault();generate();});
-document.querySelectorAll("[data-example]").forEach(b=>b.addEventListener("click",()=>{prompt.value=b.dataset.example;generate();}));
+document.querySelectorAll("[data-example]").forEach(b=>b.addEventListener("click",()=>{
+ prompt.value=b.dataset.example;
+ const enabled=(b.dataset.effects||"").split(" ");
+ for(const id of EFFECT_IDS)by(id).checked=enabled.includes(id);
+ generate();
+}));
+for(const id of EFFECT_IDS)by(id).addEventListener("change",generate);
 prompt.addEventListener("input",()=>{by("download").disabled=true;by("copy").disabled=true;by("status").textContent="Draft changed. Generate to update the preview and Java.";});
 by("download").addEventListener("click",()=>{
  const url=URL.createObjectURL(new Blob([source],{type:"text/plain;charset=utf-8"})),a=document.createElement("a");

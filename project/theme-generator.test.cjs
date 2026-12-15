@@ -2,9 +2,9 @@ const {test}=require("node:test"), assert=require("node:assert/strict"), fs=requ
 const html=fs.readFileSync(require("node:path").join(__dirname,"../docs/index.html"),"utf8");
 const [engine, ui]=[...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
 function setup(){
- const elements={}, files=[], copies=[], urls=[], examples=[{dataset:{example:"accent violet"}}];
+ const elements={}, files=[], copies=[], urls=[], examples=[{dataset:{example:"accent violet"}},{dataset:{example:"background #190d32, panel #39205c, accent #ff67d4",effects:"gradient neon"}}];
  function element(){
-   const node={children:[],events:{},style:{setProperty(k,v){this[k]=v;}},parentElement:{},textContent:"",value:"",
+   const node={children:[],events:{},dataset:{},checked:false,style:{setProperty(k,v){this[k]=v;}},parentElement:{},textContent:"",value:"",
     append(...x){this.children.push(...x);},replaceChildren(){this.children=[];},remove(){this.removed=true;},click(){this.clicked=true;},addEventListener(k,f){this.events[k]=f;}};
    return node;
  }
@@ -52,4 +52,24 @@ test("download and copy use current generated content; blocked clipboard reveals
  await e.copy.events.click();assert.equal(copies[0],e.code.textContent);
  navigator.clipboard.writeText=async()=>{throw Error("blocked")};await e.copy.events.click();
  assert.match(e["export-status"].textContent,/Clipboard unavailable/);assert.equal(e.code.parentElement.open,true);
+});
+
+test("effect toggles update both browser state and Java, independently",()=>{
+ const {e}=setup(); e.gradient.checked=true;e.gradient.events.change();
+ e.crt.checked=true;e.crt.events.change();
+ assert.equal(e.preview.dataset.gradient,"true");assert.equal(e.preview.dataset.crt,"true");assert.equal(e.preview.dataset.neon,"false");
+ assert.match(e.code.textContent,/GRADIENT = true/);assert.match(e.code.textContent,/CRT = true/);assert.match(e.code.textContent,/NEON = false/);
+ e.gradient.checked=false;e.gradient.events.change();assert.match(e.code.textContent,/GRADIENT = false/);
+});
+test("presets load both exact colors and effect selections",()=>{
+ const {e,examples}=setup();examples[1].click();
+ assert.equal(e.preview.style["--accent"],"#ff67d4");assert.equal(e.preview.dataset.neon,"true");assert.equal(e.preview.dataset.crt,"false");
+ examples[0].click();assert.equal(e.preview.dataset.neon,"false");
+});
+test("gradient protects contrast on dark, light, and difficult palettes",()=>{
+ const {context}=setup();
+ for(const s of ["background #777777, accent #884488","background #333333, accent #EEEEEE","white background, red accent","black background, lime accent"]){
+  const code="(()=>{const t=themeFrom("+JSON.stringify(s)+");return Array.from({length:21},(_,i)=>ratio(t.ink,mix(t.bg,effectStyle(t).end,i/20))).every(x=>x>=4.5);})()";
+  assert.equal(vm.runInContext(code,context),true);
+ }
 });

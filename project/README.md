@@ -13,3 +13,7 @@ For offline use, download and open [`docs/index.html`](../docs/index.html) direc
 Run `node --test project/theme-generator.test.cjs` from the repository root with Node.js 20 or later. The tests exercise the actual script embedded in the live source using a simulated DOM. See the [verification notes](../docs/PROTOTYPE_TESTING.md) for what was checked in Chrome and Java.
 
 The original student project used AI tools to explore designs, compare prototypes and revise them. The [original requirements](../docs/PRD.md) and [iteration log](../docs/ITERATION_LOG.md) are preserved as project history. The current app does not use AI at runtime.
+
+## Effects
+
+Mix **Gradient wash**, **Neon halo**, and **CRT scanlines**. Start with **Vaporwave**, **Royale Noir**, or **Retro terminal**, then add your own colors. The exported Java demo draws equivalent effects in its own window; native Swing controls may look different from the web preview.
