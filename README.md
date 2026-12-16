@@ -8,7 +8,7 @@
 
 I’m a Computer Science student with an A.A.S. in Computer Programming & Development. I also studied graphic design, and I like bringing it into my software work: finding creative ways to solve practical problems and building interfaces that are easy to use and have some personality. I’m especially interested in local-first tools that respect privacy.
 
-[![Python](assets/badges/python.svg)](coursework/README.md#networktools) [![Java](assets/badges/java.svg)](project/README.md) [![JavaScript](assets/badges/javascript.svg)](project/CASE_STUDY.md) [![Linux](assets/badges/linux.svg)](https://jcarter-dev.github.io/linux-lab-tutor/)
+[![Python](assets/badges/python.svg)](coursework/README.md#networktools) [![Java](assets/badges/java.svg)](project/README.md) [![HTML](assets/badges/html.svg)](#greg-the-oracle) [![JavaScript](assets/badges/javascript.svg)](project/CASE_STUDY.md) [![Linux](assets/badges/linux.svg)](https://jcarter-dev.github.io/linux-lab-tutor/)
 
 ## Current Development
 
