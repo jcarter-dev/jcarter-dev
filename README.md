@@ -6,28 +6,37 @@
 
 # Josh Carter
 
-I’m a Computer Science student with an A.A.S. in Computer Programming & Development. I also studied graphic design, and I like bringing it into my software work: finding creative ways to solve practical problems and building interfaces that are easy to use and have some personality. I’m especially interested in local-first tools that respect privacy.
+I study Computer Science at Fayetteville State University and earned my A.A.S. in Computer Programming & Development from Fayetteville Technical Community College. I also studied graphic design. I like building practical software and giving the interface a look of its own.
+
+**Open to software development, frontend development, IT support, and technology internships, including remote and part-time opportunities.**
 
 [![Python](assets/badges/python.svg)](coursework/README.md#networktools) [![Java](assets/badges/java.svg)](project/README.md) [![HTML](assets/badges/html.svg)](#greg-the-oracle) [![JavaScript](assets/badges/javascript.svg)](project/CASE_STUDY.md) [![Linux](assets/badges/linux.svg)](https://jcarter-dev.github.io/linux-lab-tutor/)
 
 ## Current Development
 
-**Project ODYSSEUS** is my personal research and software engineering project. I’m building a modular, local-first personal AI and computing ecosystem focused on privacy, device interoperability, local inference, and intelligent task orchestration.
+**Project ODYSSEUS** (in development, private repo) is my local-first AI and computing project. I’m exploring how to run AI locally, save memory, coordinate tasks across devices, and share work across the hardware I already have, with privacy in mind.
 
-My current work explores local AI integration, persistent memory, cross-device communication, and distributed computing on existing consumer hardware. The project is in active development, and the repository is private.
+## Live projects
 
-## Afterglow
+### Afterglow
 
-**[Try Afterglow](https://jcarter-dev.github.io/jcarter-dev/)** · [Case study](project/CASE_STUDY.md) · [Offline download](https://github.com/jcarter-dev/jcarter-dev/releases/tag/afterglow-v1.0.0) · [Source](docs/index.html) · [Screenshot](assets/afterglow-interface-desktop.webp)
+**[Demo](https://jcarter-dev.github.io/jcarter-dev/)** · [Source](docs/index.html) · [Screenshot](assets/afterglow-interface-desktop.webp) · [Case study](project/CASE_STUDY.md)
 
-Design a theme, preview effects like neon or CRT scanlines, and export a runnable Java example. The browser demo needs no account or API key.
+Design a theme, preview effects like neon or CRT scanlines, and export a runnable Java example. No account needed. [Download the offline release](https://github.com/jcarter-dev/jcarter-dev/releases/tag/afterglow-v1.0.0).
 
 [![Afterglow’s palette studio with the Vaporwave preset selected](assets/afterglow-profile.webp)](assets/afterglow-interface-desktop.webp)
 
-## More live projects
+### Java Workflow Assistant
 
-- **Java Workflow Assistant** · [Live demo](https://jcarter-dev.github.io/java-workflow-assistant/) · [Repo](https://github.com/jcarter-dev/java-workflow-assistant) · [Screenshot](https://github.com/jcarter-dev/java-workflow-assistant/blob/main/docs/images/java-interface-desktop.webp). Replay a real compiler error and see the matching Git diff.
-- **Linux Lab Tutor** · [Live demo](https://jcarter-dev.github.io/linux-lab-tutor/) · [Repo](https://github.com/jcarter-dev/linux-lab-tutor) · [Screenshot](https://github.com/jcarter-dev/linux-lab-tutor/blob/main/docs/images/linux-interface-desktop.webp). Work through four Linux labs with sample command output or your own. No terminal required.
+[Demo](https://jcarter-dev.github.io/java-workflow-assistant/) · [Source repo](https://github.com/jcarter-dev/java-workflow-assistant) · [Screenshot](https://github.com/jcarter-dev/java-workflow-assistant/blob/main/docs/images/java-interface-desktop.webp)
+
+Replay a real compiler error and see the matching Git diff.
+
+### Linux Lab Tutor
+
+[Demo](https://jcarter-dev.github.io/linux-lab-tutor/) · [Source repo](https://github.com/jcarter-dev/linux-lab-tutor) · [Screenshot](https://github.com/jcarter-dev/linux-lab-tutor/blob/main/docs/images/linux-interface-desktop.webp)
+
+Work through four Linux labs with sample command output or your own. No terminal required.
 
 ## Featured Collaborative Project
 
