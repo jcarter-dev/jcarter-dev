@@ -10,6 +10,12 @@ I'm a Computer Science student with an A.A.S. in Computer Programming & Developm
 
 [![Python](assets/badges/python.svg)](coursework/README.md#networktools) [![Java](assets/badges/java.svg)](project/README.md) [![JavaScript](assets/badges/javascript.svg)](project/CASE_STUDY.md) [![Linux](assets/badges/linux.svg)](https://jcarter-dev.github.io/linux-lab-tutor/)
 
+## Current Development
+
+**Project ODYSSEUS** is my personal research and software engineering project. I’m building a modular, local-first personal AI and computing ecosystem focused on privacy, device interoperability, local inference, and intelligent task orchestration.
+
+My current work explores local AI integration, persistent memory, cross-device communication, and distributed computing on existing consumer hardware. The project is in active development, and the repository is private.
+
 ## Afterglow
 
 **[Try Afterglow](https://jcarter-dev.github.io/jcarter-dev/)** · [Case study](project/CASE_STUDY.md) · [Offline download](https://github.com/jcarter-dev/jcarter-dev/releases/tag/afterglow-v1.0.0) · [Source](docs/index.html) · [Screenshot](assets/afterglow-interface-desktop.webp)
