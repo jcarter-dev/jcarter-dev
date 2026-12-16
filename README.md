@@ -6,7 +6,7 @@
 
 # Josh Carter
 
-I'm a Computer Science student with an A.A.S. in Computer Programming & Development. I enjoy building practical software, experimenting with emerging technologies, and developing tools that prioritize privacy, usability and local-first operation.
+I’m a Computer Science student with an A.A.S. in Computer Programming & Development. I also studied graphic design, and I like bringing it into my software work: finding creative ways to solve practical problems and building interfaces that are easy to use and have some personality. I’m especially interested in local-first tools that respect privacy.
 
 [![Python](assets/badges/python.svg)](coursework/README.md#networktools) [![Java](assets/badges/java.svg)](project/README.md) [![JavaScript](assets/badges/javascript.svg)](project/CASE_STUDY.md) [![Linux](assets/badges/linux.svg)](https://jcarter-dev.github.io/linux-lab-tutor/)
 
@@ -33,7 +33,7 @@ Design a theme, preview effects like neon or CRT scanlines, and export a runnabl
 
 ### Greg the Oracle
 
-Max and I built this math practice app for class. I built the calculator interface, with chunky yellow buttons and a green display that tells you whether you got the answer right.
+Greg the Oracle was my first collaborative software project and my first substantial frontend design project. Max and I built it as a math practice app for class. I designed and built the calculator interface, taking the chunky keypad and green display of the vintage Dataman electronic calculator and turning them into interactive controls on the web.
 
 <a href="assets/greg-the-oracle-preview.webp"><img src="assets/greg-the-oracle-preview.webp" alt="Greg the Oracle’s original calculator interface with yellow keys and Correct! on its green display" width="320"></a>
 
