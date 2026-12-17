@@ -73,7 +73,29 @@ input:focus-visible,button:focus-visible,textarea:focus-visible,summary:focus-vi
 .state-chip.is-focused{outline:2px solid white;outline-offset:2px;box-shadow:0 0 0 2px black,0 0 0 5px black}
 .state-chip.is-disabled{background:var(--panel);color:var(--panelInk);border-style:dashed}
 @media(forced-colors:active){.state-chip.is-focused{outline-color:Highlight}.state-chip.is-disabled{color:GrayText}}
+.studio-view{display:inline-flex;align-items:center;gap:.55rem;min-height:44px;margin:0 0 .55rem;font-weight:650;cursor:pointer}
+.studio-view input{width:1.15rem;height:1.15rem;accent-color:var(--studio-pop)}
+.studio-view-row{margin-bottom:.35rem}
+#offline-download a{color:#8de5d1}
+@media(forced-colors:none){
+ body[data-studio-theme="palette"]{background:var(--skin-bg);color:var(--skin-bg-ink);--studio-ink:var(--skin-bg-ink);--studio-muted:var(--skin-bg-muted);--studio-line:var(--skin-bg-line);--studio-pop:var(--skin-bg-link);--skin-link:var(--skin-bg-link)}
+ body[data-studio-theme="palette"] .panel{background:var(--skin-panel);color:var(--skin-panel-ink);--studio-ink:var(--skin-panel-ink);--studio-muted:var(--skin-panel-muted);--studio-line:var(--skin-panel-line);--studio-pop:var(--skin-panel-link);--skin-link:var(--skin-panel-link);border-color:var(--studio-line);box-shadow:none}
+ body[data-studio-theme="palette"] .brandmark,
+ body[data-studio-theme="palette"] button.primary{background:var(--skin-accent);color:var(--skin-accent-ink);border-color:var(--studio-ink)}
+ body[data-studio-theme="palette"] button.primary:hover:not(:disabled){background:var(--skin-accent-hover);color:var(--skin-accent-hover-ink)}
+ body[data-studio-theme="palette"] button:not(.primary):not(#preview *){background:var(--skin-panel);color:var(--skin-panel-ink);border-color:var(--studio-line)}
+ body[data-studio-theme="palette"] button:not(.primary):not(#preview *):hover:not(:disabled){background:var(--skin-overlay);color:var(--skin-overlay-ink)}
+ body[data-studio-theme="palette"] :is(textarea,pre,select,#theme-link,input[type=text]):not(#preview *){background:var(--skin-overlay);color:var(--skin-overlay-ink);border-color:var(--studio-line)}
+ body[data-studio-theme="palette"] :is(input,textarea):not(#preview *)::placeholder{color:var(--skin-overlay-ink);opacity:1}
+ body[data-studio-theme="palette"] .swatch{background:var(--skin-overlay);color:var(--skin-overlay-ink)}
+ body[data-studio-theme="palette"] :is(.mobile-preview,#offline-download a){color:var(--skin-link)}
+ body[data-studio-theme="palette"] :is(button,input,textarea,select,summary,a):not(#preview *):focus-visible{outline-color:var(--studio-ink)}
+ body[data-studio-theme="palette"] :is(#status[data-tone="warning"],#contrast-check){color:var(--studio-ink)}
+ body[data-studio-theme="palette"] #status[data-tone="warning"]{border-inline-start:3px solid currentColor;padding-inline-start:.55rem}
+ body[data-studio-theme="palette"] :is(input[type=checkbox],input[type=range]):not(#preview *){accent-color:var(--skin-link)}
+}
 </style></head><body><main><div class="eyebrow"><span class="brandmark">JXSH</span><span>Palette studio</span></div><h1>Afterglow</h1><p class="muted">A Java Swing theme generator. Mix effects, preview your palette, and export a runnable Java example. No account, API or model required.</p>
+<div class="studio-view-row"><label class="studio-view"><input type="checkbox" id="studio-skin" autocomplete="off"> Theme the whole studio</label></div>
 <a class="mobile-preview" href="#theme-preview">Jump to preview &amp; export ↓</a><div class="grid"><section class="panel"><h2>1. Describe the look</h2>
 <form id="form"><label for="prompt">Theme description</label><textarea id="prompt" rows="4" maxlength="280" aria-describedby="help">navy background, amber buttons, slate panels</textarea><p class="muted" id="help">Use color names or hex values. Try “background #14213d, accent #fca311” or “light theme with teal accents.”</p><div class="row"><button class="primary" type="submit">Generate theme</button></div></form><details id="advanced-theme" class="theme-tools"><summary>Advanced colors, effects &amp; spacing</summary>
 <p class="muted">Leave a text color blank to pick it automatically. Amount sliders apply when their effect is on.</p>
@@ -135,7 +157,7 @@ input:focus-visible,button:focus-visible,textarea:focus-visible,summary:focus-vi
  <label for="shelf-import">Restore from JSON (merges palettes)</label><input id="shelf-import" type="file" accept="application/json,.json">
  <p id="shelf-status" class="muted" role="status"></p>
 </details>
-</section></div><p id="offline-download" class="muted" style="margin-top:1rem" hidden><a href="index.html" download="afterglow.html" style="color:#8de5d1">Save Afterglow itself for offline use (.html)</a></p></main>
+</section></div><p id="offline-download" class="muted" style="margin-top:1rem" hidden><a href="index.html" download="afterglow.html" >Save Afterglow itself for offline use (.html)</a></p></main>
 <script id="engine">
 "use strict";
 const COLORS={black:"#000000",white:"#ffffff",navy:"#14213d",amber:"#fca311",slate:"#334155",graphite:"#262b33",teal:"#14b8a6",cyan:"#22d3ee",blue:"#3b82f6",red:"#ef4444",green:"#22c55e",lime:"#a3e635",orange:"#f97316",peach:"#ffb38a",gold:"#eab308",yellow:"#facc15",purple:"#a855f7",violet:"#8b5cf6",pink:"#ec4899",magenta:"#d946ef",brown:"#855c43",cream:"#fff4dc",gray:"#6b7280",grey:"#6b7280",lavender:"#c4b5fd",forest:"#14532d",maroon:"#7f1d1d",mint:"#6ee7b7",indigo:"#4f46e5"};
@@ -359,6 +381,34 @@ const hostedAfterglow=pageLocation?.origin==="https://jcarter-dev.github.io" &&
  ["/jcarter-dev/","/jcarter-dev/index.html"].includes(pageLocation.pathname);
 if(hostedAfterglow)by("offline-download").hidden=false;
 else by("offline-download").remove();let source="", currentTheme, currentEffects, advanced=defaults(), draft=false;
+const studioSkin=by("studio-skin");
+studioSkin.checked=false;
+function repaintStudio(){
+ const body=document.body;
+ if(!studioSkin.checked||!currentTheme){body.dataset.studioTheme="original";return;}
+ const {bg,panel,accent}=currentTheme;
+ const muted=(surface,fg)=>{
+  const candidate=mix(fg,surface,.18);
+  return ratio(candidate,surface)>=4.5?candidate:fg;
+ };
+ const border=(surface,fg)=>{
+  const candidate=mix(fg,surface,.35);
+  return ratio(candidate,surface)>=3?candidate:fg;
+ };
+ const linkOn=(surface,fg)=>ratio(accent,surface)>=4.5?accent:fg;
+ const bgInk=ink(bg),panelInk=ink(panel),accentInk=ink(accent);
+ const overlay=mix(panel,panelInk,.09),hover=mix(accent,accentInk,.10);
+ const vars={
+  bg,panel,accent,"bg-ink":bgInk,"panel-ink":panelInk,"accent-ink":accentInk,
+  "bg-muted":muted(bg,bgInk),"panel-muted":muted(panel,panelInk),
+  "bg-line":border(bg,bgInk),"panel-line":border(panel,panelInk),
+  "bg-link":linkOn(bg,bgInk),"panel-link":linkOn(panel,panelInk),
+  overlay,"overlay-ink":ink(overlay),"accent-hover":hover,"accent-hover-ink":ink(hover)
+ };
+ for(const [key,value] of Object.entries(vars))body.style.setProperty("--skin-"+key,value);
+ body.dataset.studioTheme="palette";
+}
+studioSkin.addEventListener("change",repaintStudio);
 function generate(colors){
  draft=false;
  let t=themeFrom(prompt.value); const preview=by("preview"), swatches=by("swatches");
@@ -366,6 +416,7 @@ function generate(colors){
  t=resolvedInk(t,advanced);
  for(const key of COLOR_IDS){by("pick-"+key).value=t[key];by("hex-"+key).value=t[key];by("hex-"+key).setAttribute?.("aria-invalid","false");}
  currentTheme=t;
+ repaintStudio();
  const options=Object.fromEntries(EFFECT_IDS.map(id=>[id,by(id).checked===true])), fx=effectStyle(t,advanced);
  for(const [key,value] of Object.entries(options))preview.dataset[key]=String(value);
  currentEffects=options;

@@ -4,12 +4,74 @@ import functools
 import http.server
 import json
 import pathlib
+import re
 import shutil
 import subprocess
 import threading
 from playwright.sync_api import sync_playwright, expect
 
 HERE = pathlib.Path(__file__).resolve().parent
+
+
+def test_studio_skin(browser, url, output):
+    page = browser.new_page(viewport={"width": 320, "height": 900}, accept_downloads=True)
+    page.goto(url)
+    toggle = page.get_by_label("Theme the whole studio")
+    expect(toggle).not_to_be_checked()
+    original_background = page.locator("body").evaluate("e=>getComputedStyle(e).backgroundImage")
+
+    def export():
+        result = []
+        for selector in ("#download", "#download-palette"):
+            with page.expect_download() as download:
+                page.locator(selector).click()
+            result.append(pathlib.Path(download.value.path()).read_bytes())
+        return result
+
+    page.get_by_role("button", name="Retro terminal", exact=True).click()
+    page.locator("#existing-app > summary").click()
+    before = export()
+    page.locator("#share").click()
+    link = page.locator("#theme-link").input_value()
+    toggle.focus()
+    page.keyboard.press("Space")
+    expect(toggle).to_be_checked()
+    expect(page.locator("body")).to_have_css("background-color", "rgb(0, 0, 0)")
+    expect(page.locator(".panel").first).to_have_css("background-color", "rgb(38, 43, 51)")
+    expect(page.locator("#download")).to_have_css("background-color", "rgb(163, 230, 53)")
+    assert export() == before
+    page.locator("#share").click()
+    assert page.locator("#theme-link").input_value() == link
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+    page.set_viewport_size({"width": 1120, "height": 900})
+    page.locator("#existing-app > summary").click()
+    page.get_by_role("button", name="Retro terminal", exact=True).click()
+    output.mkdir(parents=True, exist_ok=True)
+    page.screenshot(path=output/"retro-studio.png", full_page=True)
+    page.get_by_role("button", name="Light teal", exact=True).click()
+    color = page.locator("#hex-bg").input_value()
+    rgb = "rgb(" + ", ".join(str(int(color[i:i+2],16)) for i in (1,3,5)) + ")"
+    expect(page.locator("body")).to_have_css("background-color", rgb)
+
+    def ratio(text, background):
+        def lum(channels):
+            return sum(w*(c/255/12.92 if c<=10 else ((c/255+.055)/1.055)**2.4)
+                       for c,w in zip(channels, [.2126,.7152,.0722]))
+        levels = sorted(lum(list(map(int, re.findall(r"\d+",v)[:3]))) + .05 for v in (text,background))
+        return levels[1]/levels[0]
+
+    for width in (320,390,1440):
+        page.set_viewport_size({"width":width,"height":900})
+        for el in (page.locator("body"), page.locator(".panel").first, page.locator("#download"), page.locator("#prompt")):
+            assert ratio(*el.evaluate("e=>{const s=getComputedStyle(e);return [s.color,s.backgroundColor]}"))>=4.5
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    toggle.uncheck()
+    assert page.locator("body").evaluate("e=>getComputedStyle(e).backgroundImage") == original_background
+    page.goto(link)
+    expect(toggle).not_to_be_checked()
+    page.close()
+    print("PASS whole-studio palette, return to original, 320–1440px, readable text, identical Java files and share link", flush=True)
 
 
 def test_studio(browser, url, output, jdk):
@@ -161,5 +223,7 @@ if __name__ == "__main__":
     with http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright() as pw:
         threading.Thread(target=server.serve_forever, daemon=True).start()
         browser = pw.chromium.launch(executable_path=args.browser, args=["--no-zygote"])
-        test_studio(browser, f"http://127.0.0.1:{server.server_port}/index.html", args.output.resolve(), args.jdk_bin)
+        url = f"http://127.0.0.1:{server.server_port}/index.html"
+        test_studio_skin(browser, url, args.output.resolve())
+        test_studio(browser, url, args.output.resolve(), args.jdk_bin)
         browser.close()

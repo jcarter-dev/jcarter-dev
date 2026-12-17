@@ -2,6 +2,8 @@
 
 ## Live demo updates
 
+- Added an optional whole-studio view that follows the current palette without changing theme links or Java exports.
+
 - Added optional custom text colors with contrast warnings, individual effect amounts, and Compact, Default, and Roomy spacing.
 - Added five browser button-state examples, A/B comparison, and named palettes with offline JSON backup and restore.
 - Older share links still load; new links preserve the extra settings without including prompts or saved palette names.

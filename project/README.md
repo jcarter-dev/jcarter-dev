@@ -15,6 +15,8 @@ For the current studio offline, use **Save Afterglow itself for offline use (.ht
 
 ## Fine-tune and compare
 
+- **Theme the whole studio** applies your colors to the page, with automatic editor text and focus colors. Turn it off to restore the original studio colors. It is off when you open the app, stays separate from share links and Java exports, and keeps glow and scanlines inside the sample window. [See the Retro terminal studio](../assets/afterglow-studio-retro.webp).
+
 - **Advanced colors, effects & spacing**: Enter a custom window, panel, or accent text color; leave it blank for Auto. A plain-language warning flags combinations that may be hard to read without blocking exports. Open **Contrast details** if you want the exact ratios. Each effect keeps its own amount; the switches decide which effects are on. Density changes the preview and standalone Swing demo.
 - **Compare button states**: See normal, hover, pressed, focused, and disabled examples together. These are browser simulations, not screenshots of native Swing.
 - **Saved palettes & A/B compare**: Pin a version as A, edit B, then switch without losing either version. A/B is temporary. Give a palette a name to keep it in this browser. Export a JSON backup to move your names and theme settings; restore merges and skips identical entries. Browser storage may be unavailable in private browsing or for an offline HTML file.
