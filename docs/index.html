@@ -74,7 +74,13 @@ input:focus-visible,button:focus-visible,textarea:focus-visible,summary:focus-vi
 .state-chip.is-disabled{background:var(--panel);color:var(--panelInk);border-style:dashed}
 @media(forced-colors:active){.state-chip.is-focused{outline-color:Highlight}.state-chip.is-disabled{color:GrayText}}
 .studio-view{display:inline-flex;align-items:center;gap:.55rem;min-height:44px;margin:0 0 .55rem;font-weight:650;cursor:pointer}
-.studio-view input{width:1.15rem;height:1.15rem;accent-color:var(--studio-pop)}
+.studio-view input{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.studio-switch{position:relative;display:inline-block;flex:none;width:2.7rem;height:1.5rem;border:2px solid currentColor;border-radius:999px;color:var(--studio-ink);transition:background-color .16s ease,color .16s ease}
+.studio-switch::before{content:"";position:absolute;top:50%;inset-inline-start:.14rem;width:.94rem;height:.94rem;border-radius:50%;background:currentColor;transform:translateY(-50%);transition:inset-inline-start .16s ease}
+.studio-view input:checked + .studio-switch{background:var(--studio-pop);color:var(--skin-panel, #241126);border-color:var(--studio-pop)}
+.studio-view input:checked + .studio-switch::before{inset-inline-start:calc(100% - 1.08rem)}
+.studio-view input:focus-visible + .studio-switch{outline:2px solid var(--studio-ink);outline-offset:3px}
+@media(forced-colors:active){.studio-switch{forced-color-adjust:none;background:Canvas;color:CanvasText}.studio-view input:checked + .studio-switch{background:Highlight;color:HighlightText;border-color:Highlight}.studio-view input:focus-visible + .studio-switch{outline-color:Highlight}}
 .studio-view-row{margin-bottom:.35rem}
 #offline-download a{color:#8de5d1}
 @media(forced-colors:none){
@@ -95,7 +101,7 @@ input:focus-visible,button:focus-visible,textarea:focus-visible,summary:focus-vi
  body[data-studio-theme="palette"] :is(input[type=checkbox],input[type=range]):not(#preview *){accent-color:var(--skin-link)}
 }
 </style></head><body><main><div class="eyebrow"><span class="brandmark">JXSH</span><span>Palette studio</span></div><h1>Afterglow</h1><p class="muted">A Java Swing theme generator. Mix effects, preview your palette, and export a runnable Java example. No account, API or model required.</p>
-<div class="studio-view-row"><label class="studio-view"><input type="checkbox" id="studio-skin" autocomplete="off"> Theme the whole studio</label></div>
+<div class="studio-view-row"><label class="studio-view"><input type="checkbox" role="switch" id="studio-skin" autocomplete="off"><span class="studio-switch" aria-hidden="true"></span><span>Theme the whole studio</span></label></div>
 <a class="mobile-preview" href="#theme-preview">Jump to preview &amp; export ↓</a><div class="grid"><section class="panel"><h2>1. Describe the look</h2>
 <form id="form"><label for="prompt">Theme description</label><textarea id="prompt" rows="4" maxlength="280" aria-describedby="help">navy background, amber buttons, slate panels</textarea><p class="muted" id="help">Use color names or hex values. Try “background #14213d, accent #fca311” or “light theme with teal accents.”</p><div class="row"><button class="primary" type="submit">Generate theme</button></div></form><details id="advanced-theme" class="theme-tools"><summary>Advanced colors, effects &amp; spacing</summary>
 <p class="muted">Leave a text color blank to pick it automatically. Amount sliders apply when their effect is on.</p>
