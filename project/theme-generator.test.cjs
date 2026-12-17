@@ -126,7 +126,9 @@ test("custom text can be low contrast without blocking export",()=>{
  e["ink-panel"].value=e["hex-panel"].value;e["ink-panel"].events.change();
  assert.equal(e.status.dataset.tone,"warning");
  assert.match(e.status.textContent,/Panel text may be hard to read/);
- assert.match(e["contrast-check"].textContent,/Panel text 1\.00:1/);
+ assert.equal(e["contrast-ratio-panel"].textContent,"1.00:1");
+ assert.equal(e["contrast-low-panel"].hidden,false);
+ assert.equal(e["contrast-ok-panel"].hidden,true);
  assert.equal(e.download.disabled,false);
 });
 
@@ -134,5 +136,7 @@ test("readable named palette shows no warning or diagnostic sentence",()=>{
  const {e}=setup();
  e.prompt.value="navy background, slate panels, amber buttons";e.form.events.submit({preventDefault(){}});
  assert.equal(e.status.textContent,"");
- assert.match(e["contrast-check"].textContent,/Window text [0-9.]+:1/);
+ assert.match(e["contrast-ratio-window"].textContent,/^[0-9.]+:1$/);
+ assert.equal(e["contrast-ok-window"].hidden,false);
+ assert.equal(e["contrast-low-window"].hidden,true);
 });

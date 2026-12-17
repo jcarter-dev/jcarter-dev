@@ -45,6 +45,10 @@ input:focus-visible,button:focus-visible,textarea:focus-visible,summary:focus-vi
 .advanced-grid output{white-space:nowrap;font-variant-numeric:tabular-nums}
 .contrast-details{margin-top:.65rem}
 .contrast-details p{margin:.45rem 0}
+.contrast-results{list-style:none;margin:.5rem 0;padding:0}
+.contrast-results li{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.15rem 1rem;border-block-start:1px solid var(--studio-line);padding:.45rem 0;overflow-wrap:anywhere}
+.contrast-result{display:flex;align-items:baseline;flex-wrap:wrap;gap:.15rem .6rem}
+.contrast-ratio{font-variant-numeric:tabular-nums;color:var(--studio-muted);white-space:nowrap}
 #status:empty{min-height:0;margin:0}
 #status[data-tone="warning"]{color:#ffd298}
 .advanced-grid output{display:block;font-size:.85rem;color:var(--studio-muted)}
@@ -115,8 +119,12 @@ input:focus-visible,button:focus-visible,textarea:focus-visible,summary:focus-vi
 <label for="amount-crt">Scanline intensity <output id="value-crt" for="amount-crt">60%</output></label><input id="amount-crt" type="range" min="0" max="100" value="60" step="1">
 </div><button type="button" id="reset-advanced">Reset advanced options</button>
 <details class="contrast-details"><summary>Contrast details</summary>
-<p class="muted">Higher ratios are easier to read. Aim for at least 4.5:1 for normal-sized text.</p>
-<p class="muted" id="contrast-check"></p></details>
+<p class="muted">Contrast measures how much text stands out from its background. For regular text, the target is at least <span translate="no">4.5:1</span>.</p>
+<ul class="contrast-results" id="contrast-check">
+<li><strong>Window text</strong><span class="contrast-result"><span id="contrast-ok-window" hidden>Meets target</span><span id="contrast-low-window" hidden>Below target</span><span id="contrast-ratio-window" class="contrast-ratio" translate="no"></span></span></li>
+<li><strong>Panel text</strong><span class="contrast-result"><span id="contrast-ok-panel" hidden>Meets target</span><span id="contrast-low-panel" hidden>Below target</span><span id="contrast-ratio-panel" class="contrast-ratio" translate="no"></span></span></li>
+<li><strong>Button text</strong><span class="contrast-result"><span id="contrast-ok-accent" hidden>Meets target</span><span id="contrast-low-accent" hidden>Below target</span><span id="contrast-ratio-accent" class="contrast-ratio" translate="no"></span></span></li>
+</ul></details>
 </details><p id="status" role="status"></p>
 <fieldset class="effects"><legend>Exact colors</legend><div class="color-row"><label for="hex-bg">Background</label><input id="pick-bg" type="color" aria-label="Pick background color"><input id="hex-bg" type="text" maxlength="7" spellcheck="false" autocomplete="off" aria-label="Background hex color"></div><div class="color-row"><label for="hex-panel">Panel</label><input id="pick-panel" type="color" aria-label="Pick panel color"><input id="hex-panel" type="text" maxlength="7" spellcheck="false" autocomplete="off" aria-label="Panel hex color"></div><div class="color-row"><label for="hex-accent">Accent</label><input id="pick-accent" type="color" aria-label="Pick accent color"><input id="hex-accent" type="text" maxlength="7" spellcheck="false" autocomplete="off" aria-label="Accent hex color"></div><p class="muted">Pick a color or type a hex value and press Enter.</p></fieldset><fieldset class="effects"><legend>Mix your effects</legend><label><input id="gradient" type="checkbox"> Gradient wash</label><label><input id="neon" type="checkbox"> Neon halo</label><label><input id="crt" type="checkbox"> CRT scanlines</label><p class="muted">Effects update the preview and the exported Swing window.</p></fieldset>
 <div class="row" aria-label="Example prompts"><button type="button" data-example="background #190d32, panel #39205c, accent #ff67d4" data-effects="gradient neon">Vaporwave</button><button type="button" data-example="background #101318, panel #292e3a, accent #93b9ee" data-effects="gradient">Royale Noir</button><button type="button" data-example="black background, lime accent, graphite panels" data-effects="neon crt">Retro terminal</button><button type="button" data-example="light theme with teal accents">Light teal</button><button type="button" data-example="background #101728, panel #243955, accent #e5a253">Custom hex</button></div>
@@ -443,8 +451,13 @@ function generate(colors){
  const ratios=contrastValues(t,options,fx);
  const labels={window:"Window text",panel:"Panel text",accent:"Button text"};
  const low=Object.keys(ratios).filter(k=>ratios[k]<4.5);
- const check=by("contrast-check");
- check.textContent=Object.entries(ratios).map(([k,v])=>labels[k]+" "+(Math.floor(v*100)/100).toFixed(2)+":1").join(" · ");
+ const formatter=new Intl.NumberFormat(document.documentElement?.lang || "en",{minimumFractionDigits:2,maximumFractionDigits:2});
+ for(const [key,value] of Object.entries(ratios)){
+  const meets=value>=4.5;
+  by("contrast-ok-"+key).hidden=!meets;
+  by("contrast-low-"+key).hidden=meets;
+  by("contrast-ratio-"+key).textContent=formatter.format(Math.floor(value*100)/100)+":1";
+ }
  const messages=[];
  if(t.invalid)messages.push("Some hex colors weren’t recognized.");
  else if(!t.found)messages.push("No named colors found. Showing a base palette.");
