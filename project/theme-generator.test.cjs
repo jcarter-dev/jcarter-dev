@@ -34,7 +34,7 @@ test("changing the request updates preview and generated Java from the same pale
  e.form.events.submit({preventDefault(){}});
  assert.equal(e.preview.style["--accent"],"#fca311");
  assert.match(e.code.textContent,/public class ThemePreview/);assert.match(e.code.textContent,/new Color\(0xFCA311\)/);
- assert.equal(e.swatches.children.length,4);assert.match(e.status.textContent,/2 color cues/);
+ assert.equal(e.swatches.children.length,4);assert.equal(e.status.textContent,"");
 });
 test("custom prompts do not become Java source; examples work",()=>{
  const {e,examples}=setup();
@@ -124,7 +124,15 @@ test("advanced decoding rejects mismatched versions, out-of-range amounts and tr
 test("custom text can be low contrast without blocking export",()=>{
  const {e}=setup();
  e["ink-panel"].value=e["hex-panel"].value;e["ink-panel"].events.change();
- assert.equal(e["contrast-check"].dataset.low,"true");
- assert.match(e["contrast-check"].textContent,/Panel 1\.00:1/);
+ assert.equal(e.status.dataset.tone,"warning");
+ assert.match(e.status.textContent,/Panel text may be hard to read/);
+ assert.match(e["contrast-check"].textContent,/Panel text 1\.00:1/);
  assert.equal(e.download.disabled,false);
+});
+
+test("readable named palette shows no warning or diagnostic sentence",()=>{
+ const {e}=setup();
+ e.prompt.value="navy background, slate panels, amber buttons";e.form.events.submit({preventDefault(){}});
+ assert.equal(e.status.textContent,"");
+ assert.match(e["contrast-check"].textContent,/Window text [0-9.]+:1/);
 });

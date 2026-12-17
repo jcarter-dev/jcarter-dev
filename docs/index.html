@@ -43,7 +43,11 @@ input:focus-visible,button:focus-visible,textarea:focus-visible,summary:focus-vi
 .advanced-grid input[type=text],.advanced-grid select,.theme-tools select,.theme-tools input[type=text]{width:100%;display:block;background:#1b1425;border:1px solid var(--studio-line);border-radius:.4rem;padding:.35rem .5rem}
 .advanced-grid input[aria-invalid=true]{border-color:#ff8989}
 .advanced-grid output{white-space:nowrap;font-variant-numeric:tabular-nums}
-#contrast-check[data-low=true]{color:#ffd298}
+.contrast-details{margin-top:.65rem}
+.contrast-details p{margin:.45rem 0}
+#status:empty{min-height:0;margin:0}
+#status[data-tone="warning"]{color:#ffd298}
+.advanced-grid output{display:block;font-size:.85rem;color:var(--studio-muted)}
 #preview{--pad:1.15rem;--space:.5rem}
 #preview[data-density="0"]{--pad:.65rem;--space:.3rem}
 #preview[data-density="2"]{--pad:1.45rem;--space:.8rem}
@@ -81,7 +85,10 @@ input:focus-visible,button:focus-visible,textarea:focus-visible,summary:focus-vi
 <label for="amount-gradient">Gradient intensity <output id="value-gradient" for="amount-gradient">60%</output></label><input id="amount-gradient" type="range" min="0" max="100" value="60" step="1">
 <label for="amount-neon">Neon intensity <output id="value-neon" for="amount-neon">60%</output></label><input id="amount-neon" type="range" min="0" max="100" value="60" step="1">
 <label for="amount-crt">Scanline intensity <output id="value-crt" for="amount-crt">60%</output></label><input id="amount-crt" type="range" min="0" max="100" value="60" step="1">
-</div><button type="button" id="reset-advanced">Reset advanced options</button><p class="muted" id="contrast-check" role="status"></p>
+</div><button type="button" id="reset-advanced">Reset advanced options</button>
+<details class="contrast-details"><summary>Contrast details</summary>
+<p class="muted">Higher ratios are easier to read. Aim for at least 4.5:1 for normal-sized text.</p>
+<p class="muted" id="contrast-check"></p></details>
 </details><p id="status" role="status"></p>
 <fieldset class="effects"><legend>Exact colors</legend><div class="color-row"><label for="hex-bg">Background</label><input id="pick-bg" type="color" aria-label="Pick background color"><input id="hex-bg" type="text" maxlength="7" spellcheck="false" autocomplete="off" aria-label="Background hex color"></div><div class="color-row"><label for="hex-panel">Panel</label><input id="pick-panel" type="color" aria-label="Pick panel color"><input id="hex-panel" type="text" maxlength="7" spellcheck="false" autocomplete="off" aria-label="Panel hex color"></div><div class="color-row"><label for="hex-accent">Accent</label><input id="pick-accent" type="color" aria-label="Pick accent color"><input id="hex-accent" type="text" maxlength="7" spellcheck="false" autocomplete="off" aria-label="Accent hex color"></div><p class="muted">Pick a color or type a hex value and press Enter.</p></fieldset><fieldset class="effects"><legend>Mix your effects</legend><label><input id="gradient" type="checkbox"> Gradient wash</label><label><input id="neon" type="checkbox"> Neon halo</label><label><input id="crt" type="checkbox"> CRT scanlines</label><p class="muted">Effects update the preview and the exported Swing window.</p></fieldset>
 <div class="row" aria-label="Example prompts"><button type="button" data-example="background #190d32, panel #39205c, accent #ff67d4" data-effects="gradient neon">Vaporwave</button><button type="button" data-example="background #101318, panel #292e3a, accent #93b9ee" data-effects="gradient">Royale Noir</button><button type="button" data-example="black background, lime accent, graphite panels" data-effects="neon crt">Retro terminal</button><button type="button" data-example="light theme with teal accents">Light teal</button><button type="button" data-example="background #101728, panel #243955, accent #e5a253">Custom hex</button></div>
@@ -371,11 +378,16 @@ function generate(colors){
  }
  source=java(t,options,advanced);by("code").textContent=source;
  const ratios=contrastValues(t,options,fx);
- const minimum=Math.min(...Object.values(ratios));
+ const labels={window:"Window text",panel:"Panel text",accent:"Button text"};
+ const low=Object.keys(ratios).filter(k=>ratios[k]<4.5);
  const check=by("contrast-check");
- check.textContent=Object.entries(ratios).map(([k,v])=>k[0].toUpperCase()+k.slice(1)+" "+v.toFixed(2)+":1").join(" · ")+(minimum<4.5?". Low contrast: aim for at least 4.5:1 for normal text.":".");
- check.dataset.low=String(minimum<4.5);
- by("status").textContent=(t.found?"Used "+t.found+" color "+(t.found===1?"cue":"cues")+". ":"No named colors found. Using a base palette. ")+(t.invalid?"Unrecognized hex colors were ignored. ":"")+"Minimum preview text contrast: "+minimum.toFixed(2)+":1."+(minimum<4.5?" Low contrast.":"");
+ check.textContent=Object.entries(ratios).map(([k,v])=>labels[k]+" "+(Math.floor(v*100)/100).toFixed(2)+":1").join(" · ");
+ const messages=[];
+ if(t.invalid)messages.push("Some hex colors weren’t recognized.");
+ else if(!t.found)messages.push("No named colors found. Showing a base palette.");
+ if(low.length===1)messages.push(labels[low[0]]+" may be hard to read. Try a lighter or darker text color.");
+ if(low.length>1)messages.push("Some text may be hard to read. Open Advanced colors, then Contrast details, to see which colors to adjust.");
+ const status=by("status");status.dataset.tone=low.length?"warning":"";status.textContent=messages.join(" ");
  by("export-status").textContent="";
  by("download").disabled=by("download-palette").disabled=false;by("copy").disabled=false;by("share").disabled=false;
 }
@@ -407,7 +419,7 @@ by("share").addEventListener("click",async()=>{
  try{await navigator.clipboard.writeText(link.value);by("export-status").textContent="Theme link copied.";}
  catch{link.focus();link.select();by("export-status").textContent="Clipboard unavailable. Copy the selected theme link.";}
 });
-prompt.addEventListener("input",()=>{draft=true;by("download").disabled=by("download-palette").disabled=true;by("copy").disabled=true;by("share").disabled=true;by("theme-link").hidden=true;by("status").textContent="Draft changed. Generate to update the preview and Java.";});
+prompt.addEventListener("input",()=>{draft=true;by("download").disabled=by("download-palette").disabled=true;by("copy").disabled=true;by("share").disabled=true;by("theme-link").hidden=true;by("status").dataset.tone="";by("status").textContent="Draft changed. Generate to update the preview and Java.";});
 by("download").addEventListener("click",()=>{
  const url=URL.createObjectURL(new Blob([source],{type:"text/plain;charset=utf-8"})),a=document.createElement("a");
  a.href=url;a.download="ThemePreview.java";document.body.append(a);a.click();a.remove();
@@ -446,7 +458,7 @@ for(const [i,role] of INK_ROLES.entries()){
  const field=by("ink-"+role);
  const update=()=>{
   const raw=field.value.trim(), value=raw?hexOnly(raw):"";
-  if(value===null){field.setAttribute?.("aria-invalid","true");by("contrast-check").textContent="Enter a hex color like #ff67d4, or clear the field for Auto. The preview has not changed.";return;}
+  if(value===null){field.setAttribute?.("aria-invalid","true");by("status").textContent="Enter a hex color like #ff67d4, or clear the field for Auto. The preview has not changed.";return;}
   advanced.inks[i]=value;field.value=value;field.setAttribute?.("aria-invalid","false");if(!draft)generate(currentTheme);
  };
  field.addEventListener("change",update);
