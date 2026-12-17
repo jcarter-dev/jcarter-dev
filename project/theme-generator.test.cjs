@@ -140,3 +140,36 @@ test("readable named palette shows no warning or diagnostic sentence",()=>{
  assert.equal(e["contrast-ok-window"].hidden,false);
  assert.equal(e["contrast-low-window"].hidden,true);
 });
+
+test("text colors accept theme color names and short hex, with blank restoring Auto",()=>{
+ const {e}=setup();
+ const windowText=e["ink-window"];
+ const panel=e["ink-panel"], accent=e["ink-accent"];
+ windowText.value=" Blue ";windowText.events.change();
+ panel.value="#abc";panel.events.change();
+ accent.value="RED";accent.events.change();
+ assert.equal(windowText.value,"#3b82f6");
+ assert.equal(panel.value,"#aabbcc");
+ assert.equal(accent.value,"#ef4444");
+ assert.equal(e["pick-ink-window"].value,"#3b82f6");
+ assert.equal(e.preview.style["--accentInk"],"#ef4444");
+ windowText.value="not a color";windowText.events.change();
+ assert.equal(e.preview.style["--ink"],"#3b82f6");
+ windowText.value="";windowText.events.change();
+ assert.equal(windowText.value,"");
+ assert.equal(e["pick-ink-window"].value,e.preview.style["--ink"]);
+});
+
+test("text picker updates the same value used in preview, export, and share links",()=>{
+ const {e,context}=setup();
+ e["pick-ink-panel"].value="#112233";e["pick-ink-panel"].events.input();
+ assert.equal(e["ink-panel"].value,"#112233");
+ assert.equal(e.preview.style["--panelInk"],"#112233");
+ assert.match(e.code.textContent,/0x112233/i);
+ assert.equal(vm.runInContext("currentTheme.panelInk",context),"#112233");
+ e.share.events.click();
+ assert.match(e["theme-link"].value,/\.112233\./);
+ e["reset-advanced"].events.click();
+ assert.equal(e["ink-panel"].value,"");
+ assert.equal(e["pick-ink-panel"].value,e.preview.style["--panelInk"]);
+});

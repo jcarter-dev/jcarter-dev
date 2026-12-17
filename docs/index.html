@@ -42,6 +42,9 @@ input:focus-visible,button:focus-visible,textarea:focus-visible,summary:focus-vi
 .advanced-grid input,.advanced-grid select,.theme-tools select,.theme-tools input[type=text]{max-width:100%;min-width:0;min-height:44px;font:inherit;color:var(--studio-ink);accent-color:var(--studio-pop)}
 .advanced-grid input[type=text],.advanced-grid select,.theme-tools select,.theme-tools input[type=text]{width:100%;display:block;background:#1b1425;border:1px solid var(--studio-line);border-radius:.4rem;padding:.35rem .5rem}
 .advanced-grid input[aria-invalid=true]{border-color:#ff8989}
+.ink-control{min-width:0}
+.ink-inputs{display:grid;grid-template-columns:minmax(0,1fr) 2.75rem;gap:.35rem;align-items:center}
+.ink-inputs input[type=color]{width:100%;min-height:44px;min-width:0;padding:.2rem;border:1px solid var(--studio-line);border-radius:.5rem;background:transparent;cursor:pointer}
 .advanced-grid output{white-space:nowrap;font-variant-numeric:tabular-nums}
 .contrast-details{margin-top:.65rem}
 .contrast-details p{margin:.45rem 0}
@@ -108,11 +111,11 @@ input:focus-visible,button:focus-visible,textarea:focus-visible,summary:focus-vi
 <div class="studio-view-row"><label class="studio-view"><input type="checkbox" role="switch" id="studio-skin" autocomplete="off"><span class="studio-switch" aria-hidden="true"></span><span>Theme the whole studio</span></label></div>
 <a class="mobile-preview" href="#theme-preview">Jump to preview &amp; export ↓</a><div class="grid"><section class="panel"><h2>1. Describe the look</h2>
 <form id="form"><label for="prompt">Theme description</label><textarea id="prompt" rows="4" maxlength="280" aria-describedby="help">navy background, amber buttons, slate panels</textarea><p class="muted" id="help">Use color names or hex values. Try “background #14213d, accent #fca311” or “light theme with teal accents.”</p><div class="row"><button class="primary" type="submit">Generate theme</button></div></form><details id="advanced-theme" class="theme-tools"><summary>Advanced colors, effects &amp; spacing</summary>
-<p class="muted">Leave a text color blank to pick it automatically. Amount sliders apply when their effect is on.</p>
+<p class="muted">Enter a color name like blue, use a hex code like #3b82f6, or use the picker. Leave a field blank for Auto. Amount sliders apply when their effect is on.</p>
 <div class="advanced-grid">
-<label>Window text <input type="text" id="ink-window" placeholder="Auto" maxlength="7" autocomplete="off" spellcheck="false"></label>
-<label>Panel text <input type="text" id="ink-panel" placeholder="Auto" maxlength="7" autocomplete="off" spellcheck="false"></label>
-<label>Accent text <input type="text" id="ink-accent" placeholder="Auto" maxlength="7" autocomplete="off" spellcheck="false"></label>
+<div class="ink-control"><label for="ink-window">Window text</label><div class="ink-inputs"><input type="text" id="ink-window" placeholder="Auto" maxlength="24" autocomplete="off" spellcheck="false"><input type="color" id="pick-ink-window" aria-label="Pick window text color" value="#ffffff"></div></div>
+<div class="ink-control"><label for="ink-panel">Panel text</label><div class="ink-inputs"><input type="text" id="ink-panel" placeholder="Auto" maxlength="24" autocomplete="off" spellcheck="false"><input type="color" id="pick-ink-panel" aria-label="Pick panel text color" value="#ffffff"></div></div>
+<div class="ink-control"><label for="ink-accent">Accent text</label><div class="ink-inputs"><input type="text" id="ink-accent" placeholder="Auto" maxlength="24" autocomplete="off" spellcheck="false"><input type="color" id="pick-ink-accent" aria-label="Pick accent text color" value="#ffffff"></div></div>
 <label>Layout density <select id="theme-density"><option value="0">Compact</option><option value="1" selected>Default</option><option value="2">Roomy</option></select></label>
 <label for="amount-gradient">Gradient intensity <output id="value-gradient" for="amount-gradient">60%</output></label><input id="amount-gradient" type="range" min="0" max="100" value="60" step="1">
 <label for="amount-neon">Neon intensity <output id="value-neon" for="amount-neon">60%</output></label><input id="amount-neon" type="range" min="0" max="100" value="60" step="1">
@@ -430,6 +433,7 @@ function generate(colors){
  t=resolvedInk(t,advanced);
  for(const key of COLOR_IDS){by("pick-"+key).value=t[key];by("hex-"+key).value=t[key];by("hex-"+key).setAttribute?.("aria-invalid","false");}
  currentTheme=t;
+ for(const [i,role] of INK_ROLES.entries())by("pick-ink-"+role).value=[t.ink,t.panelInk,t.accentInk][i];
  repaintStudio();
  const options=Object.fromEntries(EFFECT_IDS.map(id=>[id,by(id).checked===true])), fx=effectStyle(t,advanced);
  for(const [key,value] of Object.entries(options))preview.dataset[key]=String(value);
@@ -531,12 +535,19 @@ function applyFragment(decoded){
  advanced=decoded.advanced;syncAdvanced();generate(colors);
 }
 for(const [i,role] of INK_ROLES.entries()){
- const field=by("ink-"+role);
- const update=()=>{
-  const raw=field.value.trim(), value=raw?hexOnly(raw):"";
-  if(value===null){field.setAttribute?.("aria-invalid","true");by("status").textContent="Enter a hex color like #ff67d4, or clear the field for Auto. The preview has not changed.";return;}
-  advanced.inks[i]=value;field.value=value;field.setAttribute?.("aria-invalid","false");if(!draft)generate(currentTheme);
+ const field=by("ink-"+role), picker=by("pick-ink-"+role);
+ const apply=value=>{
+  advanced.inks[i]=value;field.value=value;field.setAttribute?.("aria-invalid","false");
+  if(!draft)generate(currentTheme);
+  else if(value)picker.value=value;
  };
+ const update=()=>{
+  const raw=field.value.trim(), value=raw?normalize(raw):"";
+  if(value===null){field.setAttribute?.("aria-invalid","true");by("status").textContent="Try a color name like blue, a hex code like #3b82f6, or the color picker. Clear the field for Auto.";return;}
+  apply(value);
+ };
+ picker.addEventListener("input",()=>{const value=hexOnly(picker.value);if(value)apply(value);});
+ picker.addEventListener("change",()=>{const value=hexOnly(picker.value);if(value&&value!==advanced.inks[i])apply(value);});
  field.addEventListener("change",update);
  field.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();update();}});
 }
