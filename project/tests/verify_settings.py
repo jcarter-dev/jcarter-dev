@@ -27,7 +27,11 @@ def run(out, executable, jdk, legacy):
                 page.goto(url)
                 page.get_by_role("button",name=preset,exact=True).click()
                 expect(page.get_by_role("button", name="Download runnable demo", exact=True)).to_be_enabled()
+                expect(page.get_by_role("button", name="Copy demo code", exact=True)).to_be_hidden()
+                page.get_by_text("View or copy demo code", exact=True).click()
                 expect(page.get_by_role("button", name="Copy demo code", exact=True)).to_be_visible()
+                expect(page.locator("#code")).to_contain_text("public class ThemePreview")
+                page.get_by_text("View or copy demo code", exact=True).click()
                 expect(page.locator("#download-palette")).to_be_hidden()
                 general=page.get_by_role("tab",name="General"); appearance=page.get_by_role("tab",name="Appearance")
                 general.focus(); page.keyboard.press("ArrowRight")
@@ -57,6 +61,8 @@ def run(out, executable, jdk, legacy):
                 restored.close()
                 slug=preset.lower().replace(" ","-"); folder=out/slug; folder.mkdir(exist_ok=True)
                 with page.expect_download() as event: page.locator("#download").click()
+                assert event.value.suggested_filename == "ThemePreview.java"
+                expect(page.locator("#export-status")).to_have_text("Ready to save ThemePreview.java.")
                 source=folder/"ThemePreview.java"; event.value.save_as(source)
                 code=source.read_text()
                 for c in colors: assert c[1:].upper() in code
@@ -77,9 +83,16 @@ def run(out, executable, jdk, legacy):
                 expect(page.locator("#download-palette")).to_be_visible()
                 start = time.monotonic()
                 with page.expect_download() as event: page.locator("#download-palette").click()
-                helper=folder/"AfterglowMetalPalette.java"; event.value.save_as(helper)
+                assert event.value.suggested_filename == "AfterglowPalette.java"
+                expect(page.locator("#export-status")).to_have_text("Ready to save AfterglowPalette.java.")
+                helper=folder/"AfterglowPalette.java"; event.value.save_as(helper)
                 helper_text=helper.read_text()
+                assert "public final class AfterglowPalette" in helper_text
                 for c in colors: assert c[1:].upper() in helper_text
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), ("expanded helper", preset)
+                page.get_by_text("View or copy demo code", exact=True).click()
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), ("expanded source", preset)
+                page.get_by_text("View or copy demo code", exact=True).click()
                 assert "@@" not in helper_text and "GradientPaint" not in helper_text
                 if jdk:
                     shutil.copyfile(HERE/"PaletteFixture.java",folder/"PaletteFixture.java")
@@ -121,7 +134,7 @@ def run(out, executable, jdk, legacy):
             file_page.get_by_text("Use in an existing Swing app", exact=True).click()
             with file_page.expect_download() as event:
                 file_page.locator("#download-palette").click()
-            assert event.value.suggested_filename == "AfterglowMetalPalette.java"
+            assert event.value.suggested_filename == "AfterglowPalette.java"
             offline.close()
             print("PASS offline file launch and palette download", flush=True)
             cfg_screenshots = out / "studio"

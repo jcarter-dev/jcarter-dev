@@ -2,7 +2,7 @@
 
 ## Live demo updates
 
-- Labeled the runnable demo and grouped the colors-only helper under **Use in an existing Swing app**. The exported Java files and shared links are unchanged.
+- Named the colors-only helper `AfterglowPalette.java` and clarified how to run the demo or apply the helper. Grouped demo copying with the source preview. Previously exported files and shared links still work.
 
 ## 1.1.0
 

@@ -17,7 +17,7 @@ public class PaletteFixture {
         greet.addActionListener(e -> result.setText("Hello " + field.getText() + (emphasis.isSelected() ? "!" : ".")));
     }
 
-    void applyGeneratedPalette() { AfterglowMetalPalette.apply(content, greet); }
+    void applyGeneratedPalette() { AfterglowPalette.apply(content, greet); }
 
     private static void require(boolean check, String message) {
         if (!check) throw new IllegalStateException(message);
