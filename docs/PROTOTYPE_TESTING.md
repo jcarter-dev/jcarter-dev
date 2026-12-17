@@ -1,6 +1,6 @@
 # Prototype Testing & Comparison
 
-> **Historical comparison:** the two classroom prototypes below predate the current release.
+> **Historical comparison:** the classroom prototypes below predate the current release. See [release verification](../project/VERIFICATION.md) for current checks.
 
 ## Afterglow 1.0 verification
 

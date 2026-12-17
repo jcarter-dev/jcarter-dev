@@ -1,32 +1,37 @@
 # Afterglow
 
-A Java Swing theme generator.
+Design a Java Swing palette in the browser. Test it on a small Settings window, then download a runnable demo or apply the colors to an existing Swing app.
 
-[Back to the portfolio](../README.md) · [Live demo](https://jcarter-dev.github.io/jcarter-dev/) · [Offline download](https://github.com/jcarter-dev/jcarter-dev/releases/tag/afterglow-v1.0.0) · [Source](../docs/index.html)
+[Live demo](https://jcarter-dev.github.io/jcarter-dev/) · [Offline release](https://github.com/jcarter-dev/jcarter-dev/releases/tag/afterglow-v1.1.0) · [Case study](CASE_STUDY.md) · [Changelog](CHANGELOG.md)
 
-1. Enter a description such as `navy background, amber buttons, slate panels`, or specify hex values: `background #14213d, panel #334155, accent #fca311`.
-2. Choose **Generate theme**. The page shows the colors, a Swing-style preview, and the contrast for the automatically selected text.
-3. Fine-tune the palette with the **Exact colors** controls and toggle any effects you want. Use **Copy theme link** to share only the three colors and effect settings, not your prompt.
-4. Choose **Download ThemePreview.java**. With a Java 11+ JDK, run `java ThemePreview.java` from the download folder. To compile and check without opening a window, run `java ThemePreview.java --check`. **Copy Java** and **See Java source** are alternatives.
+## Quick start
 
-For offline use, download **Source code (zip)** from the release above, extract it, and open `docs/index.html`. There is no build step, package install, API, account, or external model. The browser recognizes a limited set of color names, three- or six-digit hex colors, and role labels. If Afterglow doesn’t recognize the colors you typed, it uses the default palette. The browser mockup is approximate: native Swing look-and-feel can render controls differently.
+1. Pick **Vaporwave**, **Royale Noir**, **Retro terminal**, or **Light teal**. Or enter `background #14213d, panel #334155, accent #fca311` and choose **Generate theme**.
+2. Tune the **Exact colors** and choose gradient wash, neon halo, or CRT scanlines. Try both Settings tabs and use the keyboard to check focus, selections, and disabled controls. On a phone, **Jump to preview & export** skips the palette controls.
+3. Choose **Copy theme link** to share the three colors and effect switches. Version 1 links still work. The link does not contain your prompt, sample form values, or selected tab.
+4. Choose **Download ThemePreview.java**. With a Java 11+ JDK, open a terminal in the download folder and run `java ThemePreview.java`. Use `java ThemePreview.java --check` to exercise and paint both tabs without a window. **Copy Java** and **See Java source** are also available.
 
-![Real Java Swing components rendered at twice scale in Vaporwave, with scanlines off](../assets/afterglow-vaporwave-2x.png)
+For offline use, download the release ZIP, extract it, and open `docs/index.html`. The browser app needs no build step, account, API, or model.
 
-*The exported Swing content, rendered by Java offscreen. Native window framing and platform look-and-feel can vary.*
+## Use a palette in an existing app
 
-## Development and checks
+Choose **Download Swing palette helper**. Add `AfterglowMetalPalette.java` to the same package as the form, adding its package declaration if needed. With the form built, invoke the helper on the Swing event dispatch thread:
 
-Run `node --test project/theme-generator.test.cjs` from the repository root with Node.js 20 or later. The tests exercise the actual script embedded in the live source using a simulated DOM. See the [verification notes](../docs/PROTOTYPE_TESTING.md) for what was checked in Chrome and Java.
+```java
+// Inside the existing Swing GUI construction code on the EDT:
+AfterglowMetalPalette.apply(settingsPanel, applyButton);
+```
 
-I used AI tools to compare and revise the original class prototypes. The [requirements](../docs/PRD.md) and [iteration log](../docs/ITERATION_LOG.md) show how the project started. You don’t need AI to run the app.
+Pass the actual root panel and a primary button inside it, or pass `null` for no primary action. The helper changes supported colors within that subtree. It does not replace listeners, set a global look and feel, or add the demo's visual effects.
 
-## Effects
+## Verification
 
-Mix **Gradient wash**, **Neon halo**, and **CRT scanlines**. Start with **Vaporwave**, **Royale Noir**, or **Retro terminal**, then add your own colors. The exported Java demo draws equivalent effects in its own window; native Swing controls may look different from the web preview.
+See [release verification](VERIFICATION.md) for test commands, tested configurations, and the distinction between browser and headless Swing checks.
 
-## A look at the studio
+## Known limits
 
-The palette controls and the preview sit side by side on desktop. On a phone, **Jump to preview & export** takes you straight to the preview. The studio respects reduced-motion and higher-contrast system preferences. The gradient, neon, and CRT switches still control the theme itself, including the exported Java example.
+- The Settings controls are samples. **Apply** demonstrates feedback; it does not store preferences.
+- Named-color parsing is deterministic and limited. Use hex values for exact colors.
+- The web preview and Swing example share a palette and controls, not a renderer. Native focus, sizing, window chrome, and custom look-and-feel delegates can differ. The helper is intended for stock Swing/Metal components; it is not a full theme engine.
 
-[Desktop screenshot](../assets/afterglow-interface-desktop.webp) · [Phone screenshot](../assets/afterglow-interface-mobile.webp)
+[Desktop screenshot](../assets/afterglow-interface-desktop.webp) · [Phone-width screenshot](../assets/afterglow-interface-mobile.webp)

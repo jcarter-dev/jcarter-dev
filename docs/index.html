@@ -19,12 +19,45 @@ input:focus-visible,button:focus-visible,textarea:focus-visible,summary:focus-vi
 .mobile-preview{display:none;color:var(--studio-pop);text-underline-offset:.2em}
 #theme-preview{scroll-margin-top:1rem}
 @media(max-width:735px){.mobile-preview{display:inline-flex;align-items:center;min-height:44px;margin:0 0 .65rem}}
+
+.settings-tabs{display:flex;gap:.4rem;flex-wrap:wrap}
+.settings-tabs button,.settings-content button,.settings-content input{color:var(--panelInk);background:var(--panel);border:1px solid currentColor}
+.settings-tabs [aria-selected=true],.settings-content #settings-apply{color:var(--accentInk);background:var(--accent);font-weight:bold}
+.settings-tabs [aria-selected=true]{box-shadow:inset 0 -3px 0 currentColor}
+.settings-content{color:var(--panelInk);background:var(--panel);padding:.8rem;border-radius:.6rem;min-width:0}
+.settings-content label{display:block;margin:.3rem 0;overflow-wrap:anywhere}
+.settings-content input[type=text]{display:block;font:inherit;border-radius:.3rem;padding:.45rem;min-height:44px;max-width:100%;width:100%;margin-bottom:.65rem}
+.settings-content input[type=checkbox]{accent-color:var(--accent)}
+.settings-content button:disabled{opacity:1;border-style:dashed}
+.settings-content .row{margin-top:.7rem}
+.settings-tabs button:focus-visible,.settings-content :focus-visible{outline:2px solid white;outline-offset:2px;box-shadow:0 0 0 2px black,0 0 0 5px black}
+.settings-content [role=status]{min-height:1.5em;margin:.45rem 0 0}
+.settings-content [hidden]{display:none}
+@media(forced-colors:active){.settings-tabs [aria-selected=true]{border:3px solid Highlight}.settings-content :focus-visible,.settings-tabs :focus-visible{outline-color:Highlight}}
 </style></head><body><main><div class="eyebrow"><span class="brandmark">JXSH</span><span>Palette studio</span></div><h1>Afterglow</h1><p class="muted">A Java Swing theme generator. Mix effects, preview your palette, and export a runnable Java example. No account, API or model required.</p>
 <a class="mobile-preview" href="#theme-preview">Jump to preview &amp; export ↓</a><div class="grid"><section class="panel"><h2>1. Describe the look</h2>
 <form id="form"><label for="prompt">Theme description</label><textarea id="prompt" rows="4" maxlength="280" aria-describedby="help">navy background, amber buttons, slate panels</textarea><p class="muted" id="help">Use color names or hex values. Try “background #14213d, accent #fca311” or “light theme with teal accents.”</p><div class="row"><button class="primary" type="submit">Generate theme</button></div></form><p id="status" role="status"></p>
 <fieldset class="effects"><legend>Exact colors</legend><div class="color-row"><label for="hex-bg">Background</label><input id="pick-bg" type="color" aria-label="Pick background color"><input id="hex-bg" type="text" maxlength="7" spellcheck="false" autocomplete="off" aria-label="Background hex color"></div><div class="color-row"><label for="hex-panel">Panel</label><input id="pick-panel" type="color" aria-label="Pick panel color"><input id="hex-panel" type="text" maxlength="7" spellcheck="false" autocomplete="off" aria-label="Panel hex color"></div><div class="color-row"><label for="hex-accent">Accent</label><input id="pick-accent" type="color" aria-label="Pick accent color"><input id="hex-accent" type="text" maxlength="7" spellcheck="false" autocomplete="off" aria-label="Accent hex color"></div><p class="muted">Pick a color or type a hex value and press Enter.</p></fieldset><fieldset class="effects"><legend>Mix your effects</legend><label><input id="gradient" type="checkbox"> Gradient wash</label><label><input id="neon" type="checkbox"> Neon halo</label><label><input id="crt" type="checkbox"> CRT scanlines</label><p class="muted">Effects update the preview and the exported Swing window.</p></fieldset>
 <div class="row" aria-label="Example prompts"><button type="button" data-example="background #190d32, panel #39205c, accent #ff67d4" data-effects="gradient neon">Vaporwave</button><button type="button" data-example="background #101318, panel #292e3a, accent #93b9ee" data-effects="gradient">Royale Noir</button><button type="button" data-example="black background, lime accent, graphite panels" data-effects="neon crt">Retro terminal</button><button type="button" data-example="light theme with teal accents">Light teal</button><button type="button" data-example="background #101728, panel #243955, accent #e5a253">Custom hex</button></div>
-</section><section class="panel"><h2 id="theme-preview" tabindex="-1">2. Preview &amp; export</h2><div id="preview" class="preview"><div class="titlebar">ThemePreview • Swing-style preview</div><div class="inside"><strong>Project dashboard</strong><div>Background and text preview</div><span class="sample">Example button</span></div></div><div id="swatches" class="swatches" aria-label="Generated colors"></div><div class="row"><button class="primary" type="button" id="download">Download ThemePreview.java</button><button type="button" id="copy">Copy Java</button><button type="button" id="share">Copy theme link</button></div><input type="url" id="theme-link" readonly hidden aria-label="Theme link"><p id="export-status" class="muted" role="status"></p><details><summary>See Java source</summary><pre id="code"></pre></details></section></div><p class="muted" style="margin-top:1rem"><a href="index.html" download="afterglow.html" style="color:#8de5d1">Download an offline copy</a></p></main>
+</section><section class="panel"><h2 id="theme-preview" tabindex="-1">2. Preview &amp; export</h2><div id="preview" class="preview"><div class="titlebar">Settings</div><div class="inside">
+<div class="settings-tabs" role="tablist" aria-label="Settings">
+<button id="settings-general" type="button" role="tab" aria-controls="settings-general-panel" aria-selected="true" tabindex="0">General</button>
+<button id="settings-appearance" type="button" role="tab" aria-controls="settings-appearance-panel" aria-selected="false" tabindex="-1">Appearance</button>
+</div>
+<div class="settings-content">
+<div id="settings-general-panel" role="tabpanel" aria-labelledby="settings-general">
+<label for="settings-profile">Profile name</label><input id="settings-profile" type="text" value="Local profile" maxlength="60">
+<label><input type="checkbox" checked> Remember settings</label>
+<label><input type="checkbox" disabled> Sync settings (unavailable)</label>
+</div>
+<div id="settings-appearance-panel" role="tabpanel" aria-labelledby="settings-appearance" hidden>
+<label for="settings-label">Window label</label><input id="settings-label" type="text" value="Settings" maxlength="60">
+<label><input type="checkbox" checked> Show status bar</label>
+<label><input type="checkbox" disabled> Follow system theme (unavailable)</label>
+</div>
+<div class="row"><button class="sample" id="settings-apply" type="button">Apply</button><button type="button" disabled>Reset (unavailable)</button></div>
+<p role="status" id="settings-status"></p>
+</div></div></div><div id="swatches" class="swatches" aria-label="Generated colors"></div><div class="row"><button class="primary" type="button" id="download">Download ThemePreview.java</button><button type="button" id="copy">Copy Java</button><button type="button" id="download-palette">Download Swing palette helper</button><button type="button" id="share">Copy theme link</button></div><p class="muted">The palette helper applies these three colors to an existing Swing panel. CRT, glow and gradients stay in the standalone example.</p><input type="url" id="theme-link" readonly hidden aria-label="Theme link"><p id="export-status" class="muted" role="status"></p><details><summary>See Java source</summary><pre id="code"></pre></details></section></div><p class="muted" style="margin-top:1rem"><a href="index.html" download="afterglow.html" style="color:#8de5d1">Download an offline copy</a></p></main>
 <script id="engine">
 "use strict";
 const COLORS={black:"#000000",white:"#ffffff",navy:"#14213d",amber:"#fca311",slate:"#334155",graphite:"#262b33",teal:"#14b8a6",cyan:"#22d3ee",blue:"#3b82f6",red:"#ef4444",green:"#22c55e",lime:"#a3e635",orange:"#f97316",peach:"#ffb38a",gold:"#eab308",yellow:"#facc15",purple:"#a855f7",violet:"#8b5cf6",pink:"#ec4899",magenta:"#d946ef",brown:"#855c43",cream:"#fff4dc",gray:"#6b7280",grey:"#6b7280",lavender:"#c4b5fd",forest:"#14532d",maroon:"#7f1d1d",mint:"#6ee7b7",indigo:"#4f46e5"};
@@ -116,43 +149,100 @@ public class ThemePreview {
         };
     }
 
-    public static void main(String[] args) {
+    private static final Color PANEL = ${c(theme.panel)}, PANEL_INK = ${c(theme.panelInk)}, ACCENT_INK = ${c(theme.accentInk)};
+
+    private static JPanel screen(boolean general) {
+        JPanel s = new JPanel(new GridLayout(0, 1, 0, 6));
+        s.setBackground(PANEL);
+        s.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        JLabel name = new JLabel(general ? "Profile name" : "Window label");
+        name.setForeground(PANEL_INK);
+        JTextField value = new JTextField(general ? "Local profile" : "Settings", 15);
+        value.setBackground(PANEL); value.setForeground(PANEL_INK); value.setCaretColor(PANEL_INK);
+        value.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(PANEL_INK),
+            BorderFactory.createEmptyBorder(6, 6, 6, 6)));
+        name.setLabelFor(value);
+        JCheckBox on = new JCheckBox(general ? "Remember settings" : "Show status bar", true);
+        JCheckBox off = new JCheckBox(general ? "Sync settings (unavailable)" : "Follow system theme (unavailable)");
+        for (JCheckBox box : new JCheckBox[]{on,off}) {
+            box.setOpaque(true); box.setBackground(PANEL); box.setForeground(PANEL_INK);
+        }
+        off.setEnabled(false);
+        s.add(name); s.add(value); s.add(on); s.add(off);
+        return s;
+    }
+
+    private static JPanel settingsWindow() {
+        UIManager.put("TabbedPane.selected", ACCENT);
+        UIManager.put("TabbedPane.focus", PANEL_INK);
+        JPanel content = themePanel();
+        content.setBorder(BorderFactory.createEmptyBorder(14, 14, 14, 14));
+        content.setBackground(BASE);
+        JTabbedPane tabs = new JTabbedPane();
+        tabs.getAccessibleContext().setAccessibleName("Settings");
+        tabs.setBackground(PANEL); tabs.setForeground(PANEL_INK);
+        Runnable tabColors = () -> {
+            for (int i = 0; i < tabs.getTabCount(); i++) {
+                tabs.setForegroundAt(i, i == tabs.getSelectedIndex() ? ACCENT_INK : PANEL_INK);
+            }
+        };
+        tabs.addTab("General", screen(true)); tabs.addTab("Appearance", screen(false));
+        tabs.addChangeListener(e -> tabColors.run());
+        tabColors.run();
+        JPanel footer = new JPanel(new BorderLayout());
+        footer.setOpaque(false);
+        JPanel actions = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        actions.setOpaque(false);
+        JButton apply = new JButton("Apply"), reset = new JButton("Reset (unavailable)");
+        apply.setBackground(ACCENT); apply.setForeground(ACCENT_INK); apply.setOpaque(true);
+        reset.setEnabled(false);
+        JLabel status = new JLabel(" "); status.setForeground(${c(theme.ink)});
+        apply.addActionListener(e -> status.setText("Preview applied (not saved)."));
+        actions.add(apply); actions.add(reset);
+        footer.add(actions, BorderLayout.NORTH); footer.add(status, BorderLayout.SOUTH);
+        content.add(tabs, BorderLayout.CENTER); content.add(footer, BorderLayout.SOUTH);
+        return content;
+    }
+
+    private static void layoutTree(Container child) {
+        child.doLayout();
+        for (Component nested : child.getComponents()) {
+            if (nested instanceof Container) layoutTree((Container) nested);
+        }
+    }
+
+    public static void main(String[] args) throws Exception {
+        UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
         if (args.length == 1 && "--check".equals(args[0])) {
-            JPanel demo = themePanel();
-            demo.setBackground(BASE);
-            demo.setSize(350, 200);
-            java.awt.image.BufferedImage image = new java.awt.image.BufferedImage(350, 200, java.awt.image.BufferedImage.TYPE_INT_RGB);
-            Graphics2D g = image.createGraphics();
-            try { demo.paint(g); } finally { g.dispose(); }
-            System.out.println("ThemePreview compiled and painted successfully.");
+            SwingUtilities.invokeAndWait(() -> {
+                JPanel demo = settingsWindow();
+                demo.setSize(540, 300); layoutTree(demo);
+                JTabbedPane tabs = (JTabbedPane) demo.getComponent(0);
+                JPanel general = (JPanel) tabs.getComponentAt(0);
+                JPanel appearance = (JPanel) tabs.getComponentAt(1);
+                JPanel footer = (JPanel) demo.getComponent(1);
+                JPanel actions = (JPanel) footer.getComponent(0);
+                if (tabs.getTabCount() != 2 || ((JCheckBox) general.getComponent(3)).isEnabled()
+                        || ((JCheckBox) appearance.getComponent(3)).isEnabled() || actions.getComponent(1).isEnabled())
+                    throw new IllegalStateException("Settings controls inconsistent");
+                ((JButton) actions.getComponent(0)).doClick();
+                if (!"Preview applied (not saved).".equals(((JLabel) footer.getComponent(1)).getText()))
+                    throw new IllegalStateException("Apply did not update status");
+                for (int i = 0; i < tabs.getTabCount(); i++) {
+                    tabs.setSelectedIndex(i); layoutTree(demo);
+                    java.awt.image.BufferedImage image = new java.awt.image.BufferedImage(540,300,java.awt.image.BufferedImage.TYPE_INT_RGB);
+                    Graphics2D g = image.createGraphics();
+                    try { demo.paint(g); } finally { g.dispose(); }
+                }
+                System.out.println("Settings interaction verified and both tabs painted.");
+            });
             return;
         }
         SwingUtilities.invokeLater(() -> {
-            JFrame frame = new JFrame("Swing Theme Preview");
+            JFrame frame = new JFrame("Settings");
             frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-            JPanel content = themePanel();
-            content.setBorder(BorderFactory.createEmptyBorder(18, 20, 18, 20));
-            content.setBackground(${c(theme.bg)});
-            JLabel heading = new JLabel("Project dashboard");
-            heading.setOpaque(true);
-            heading.setBorder(BorderFactory.createEmptyBorder(8, 10, 8, 10));
-            heading.setBackground(${c(theme.panel)});
-            heading.setForeground(${c(theme.panelInk)});
-            JLabel description = new JLabel("Your custom Swing palette");
-            description.setForeground(${c(theme.ink)});
-            JButton sample = new JButton("Try this button");
-            sample.setBackground(${c(theme.accent)});
-            sample.setForeground(${c(theme.accentInk)});
-            sample.setOpaque(true);
-            sample.addActionListener(e -> description.setText("Button works!"));
-            content.add(heading, BorderLayout.NORTH);
-            content.add(description, BorderLayout.CENTER);
-            content.add(sample, BorderLayout.SOUTH);
-            frame.setContentPane(content);
-            frame.setMinimumSize(new Dimension(350, 200));
-            frame.pack();
-            frame.setLocationRelativeTo(null);
-            frame.setVisible(true);
+            frame.setContentPane(settingsWindow()); frame.pack();
+            frame.setMinimumSize(frame.getSize()); frame.setLocationRelativeTo(null); frame.setVisible(true);
         });
     }
 }
@@ -183,7 +273,7 @@ function generate(colors){
  by("status").textContent=(t.found?"Used "+t.found+" color "+(t.found===1?"cue":"cues")+".":"No named colors found. Using a base palette.")+
   (t.invalid?" Unrecognized hex colors were ignored.":"")+" Minimum preview text contrast: "+Math.min(ratio(t.ink,t.bg),options.gradient?Math.min(...Array.from({length:21},(_,i)=>ratio(t.ink,mix(t.bg,fx.end,i/20)))):Infinity,ratio(t.panelInk,t.panel),ratio(t.accentInk,t.accent)).toFixed(1)+":1.";
  by("export-status").textContent="";
- by("download").disabled=false;by("copy").disabled=false;by("share").disabled=false;
+ by("download").disabled=by("download-palette").disabled=false;by("copy").disabled=false;by("share").disabled=false;
 }
 by("form").addEventListener("submit",e=>{e.preventDefault();generate();});
 document.querySelectorAll("[data-example]").forEach(b=>b.addEventListener("click",()=>{
@@ -213,11 +303,21 @@ by("share").addEventListener("click",async()=>{
  try{await navigator.clipboard.writeText(link.value);by("export-status").textContent="Theme link copied.";}
  catch{link.focus();link.select();by("export-status").textContent="Clipboard unavailable. Copy the selected theme link.";}
 });
-prompt.addEventListener("input",()=>{draft=true;by("download").disabled=true;by("copy").disabled=true;by("share").disabled=true;by("theme-link").hidden=true;by("status").textContent="Draft changed. Generate to update the preview and Java.";});
+prompt.addEventListener("input",()=>{draft=true;by("download").disabled=by("download-palette").disabled=true;by("copy").disabled=true;by("share").disabled=true;by("theme-link").hidden=true;by("status").textContent="Draft changed. Generate to update the preview and Java.";});
 by("download").addEventListener("click",()=>{
  const url=URL.createObjectURL(new Blob([source],{type:"text/plain;charset=utf-8"})),a=document.createElement("a");
  a.href=url;a.download="ThemePreview.java";document.body.append(a);a.click();a.remove();
  setTimeout(()=>URL.revokeObjectURL(url),1000);by("export-status").textContent="Java file prepared.";
+});
+by("download-palette").addEventListener("click",()=>{
+ if(draft)return;
+ const keys={BG:"bg",PANEL:"panel",ACCENT:"accent"};
+ const palette="import java.awt.Color;\nimport java.awt.Component;\nimport java.awt.Container;\nimport java.util.Objects;\nimport javax.swing.*;\nimport javax.swing.text.JTextComponent;\n\n/** Optional palette adapter for a subtree of a stock Swing application. */\npublic final class AfterglowMetalPalette {\n    private AfterglowMetalPalette() {}\n    public static final Color BACKGROUND = new Color(0x@@BG@@);\n    public static final Color PANEL = new Color(0x@@PANEL@@);\n    public static final Color ACCENT = new Color(0x@@ACCENT@@);\n\n    public static void apply(JComponent root, AbstractButton primaryAction) {\n        apply(root, BACKGROUND, PANEL, ACCENT, primaryAction);\n    }\n\n    public static void apply(JComponent root, Color background, Color panel,\n                             Color accent, AbstractButton primaryAction) {\n        if (!SwingUtilities.isEventDispatchThread()) {\n            throw new IllegalStateException(\"Apply the palette on the Swing event dispatch thread\");\n        }\n        Objects.requireNonNull(root, \"root\");\n        for (Color color : new Color[]{background, panel, accent}) {\n            if (Objects.requireNonNull(color, \"palette color\").getAlpha() != 255) {\n                throw new IllegalArgumentException(\"Palette colors must be opaque\");\n            }\n        }\n        if (primaryAction != null && primaryAction != root && !SwingUtilities.isDescendingFrom(primaryAction, root)) {\n            throw new IllegalArgumentException(\"Primary action must belong to the palette subtree\");\n        }\n        tint(root, root, background, panel, accent, primaryAction);\n        root.repaint();\n    }\n\n    private static void tint(Component c, JComponent root, Color background,\n                             Color panel, Color accent, AbstractButton primaryAction) {\n        if (c instanceof JComponent) {\n            JComponent jc = (JComponent) c;\n            Color surface = c == root ? background : panel;\n            if (c instanceof JTextComponent) {\n                JTextComponent field = (JTextComponent) c;\n                field.setBackground(panel);\n                field.setForeground(ink(panel));\n                field.setCaretColor(ink(panel));\n                field.setSelectionColor(accent);\n                field.setSelectedTextColor(ink(accent));\n            } else if (c instanceof JButton || c == primaryAction) {\n                Color fill = c == primaryAction && c.isEnabled() ? accent : panel;\n                jc.setBackground(fill);\n                jc.setForeground(ink(fill));\n            } else if (c instanceof JLabel) {\n                JLabel label = (JLabel) c;\n                Color behind = label.isOpaque() ? surface : nearestSurface(label, surface);\n                if (label.isOpaque()) label.setBackground(surface);\n                label.setForeground(ink(behind));\n            } else if (c instanceof JPanel || c instanceof JTabbedPane || c instanceof JViewport) {\n                jc.setBackground(surface);\n                jc.setForeground(ink(surface));\n            } else if (c instanceof JCheckBox || c instanceof JRadioButton) {\n                Color behind = jc.isOpaque() ? surface : nearestSurface(jc, surface);\n                if (jc.isOpaque()) jc.setBackground(surface);\n                jc.setForeground(ink(behind));\n            }\n        }\n        if (c instanceof Container) {\n            Container container = (Container) c;\n            for (Component child : container.getComponents()) tint(child, root, background, panel, accent, primaryAction);\n        }\n    }\n\n    private static Color nearestSurface(Component child, Color fallback) {\n        for (Container ancestor = child.getParent(); ancestor != null; ancestor = ancestor.getParent()) {\n            if (ancestor instanceof JComponent && ((JComponent) ancestor).isOpaque() && ancestor.getBackground() != null) {\n                return ancestor.getBackground();\n            }\n        }\n        return fallback;\n    }\n\n    private static Color ink(Color bg) {\n        double l = 0.2126 * linear(bg.getRed()) + 0.7152 * linear(bg.getGreen()) + 0.0722 * linear(bg.getBlue());\n        return 1.05 / (l + .05) >= (l + .05) / .05 ? Color.WHITE : Color.BLACK;\n    }\n\n    private static double linear(int channel) {\n        double value = channel / 255.0;\n        return value <= .04045 ? value / 12.92 : Math.pow((value + .055) / 1.055, 2.4);\n    }\n}\n".replace(/@@(BG|PANEL|ACCENT)@@/g, (_,k)=>currentTheme[keys[k]].slice(1).toUpperCase());
+ const uri=URL.createObjectURL(new Blob([palette],{type:"text/plain;charset=utf-8"}));
+ const a=document.createElement("a");
+ a.href=uri;a.download="AfterglowMetalPalette.java";document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(uri),1000);
+ by("export-status").textContent="Palette helper prepared. The sample effects are not part of this helper.";
 });
 by("copy").addEventListener("click",async()=>{
  try{await navigator.clipboard.writeText(source);by("export-status").textContent="Java source copied.";}
@@ -238,4 +338,10 @@ previewJump?.addEventListener("click",event=>{
  heading.focus({preventScroll:true});
  heading.scrollIntoView({block:"start",behavior:"instant"});
 });
+</script><script id="settings-demo">
+(()=>{const ids=['settings-general','settings-appearance'];const tabs=ids.map(id=>document.getElementById(id));
+const activate=(idx,focus)=>tabs.forEach((t,i)=>{const selected=idx===i;t.tabIndex=selected?0:-1;t.setAttribute('aria-selected',String(selected));document.getElementById(ids[i]+'-panel').hidden=!selected;if(selected&&focus)t.focus()});
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>activate(i,false));t.addEventListener('keydown',e=>{const next=e.key==='Home'?0:e.key==='End'?1:['ArrowLeft','ArrowRight'].includes(e.key)?1-i:-1;if(next>=0){e.preventDefault();activate(next,true)}})});
+document.getElementById('settings-apply').addEventListener('click',()=>document.getElementById('settings-status').textContent='Preview applied (not saved).');
+})();
 </script></body></html>
