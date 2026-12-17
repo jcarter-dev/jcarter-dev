@@ -12,6 +12,10 @@
 
 These checks do not establish pixel parity between renderers or verify native focus painting, window decoration, third-party look-and-feels, Safari, Firefox, or physical phone input. Java 11 is the compilation target; execution was tested on Java 21, not on a separate Java 11 runtime.
 
+## Current studio checks
+
+`project/tests/verify_studio.py` checks custom text and contrast, density, each effect amount, button states, filename and values in both exports, 320 px layout, v1/v2 links, retaining A/B edits, named palette persistence, and offline backup and restore. With a JDK, it also compiles and runs the advanced Swing exports headlessly.
+
 ## Reproduce
 
 From the repository root:
@@ -29,6 +33,7 @@ python -m pip install playwright
 python -m playwright install chromium
 git show afterglow-v1.0.0:docs/index.html > /tmp/afterglow-1.0.0.html
 python project/tests/verify_settings.py --jdk-bin /path/to/jdk/bin --legacy /tmp/afterglow-1.0.0.html --output /tmp/afterglow-checks
+python project/tests/verify_studio.py --jdk-bin /path/to/jdk/bin --output /tmp/afterglow-studio-checks
 ```
 
 Use `--browser` with a Chromium executable to reuse an existing installation. Omit `--legacy` if the old tag is unavailable; the current-format round-trip still runs. Without `--jdk-bin`, the browser tests run but compilation and Swing checks are skipped.

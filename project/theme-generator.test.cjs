@@ -91,3 +91,40 @@ test("share and reopen preserves only palette and effect choices",async()=>{
  assert.equal(reopened.preview.dataset.neon,"true");
  assert.equal(setup("#theme=1.bad.2a3140.A3E635.010").e.preview.dataset.neon,"false");
 });
+
+test("advanced share links keep custom colors, bounded amounts, and density",async()=>{
+ const {e,copies}=setup();
+ e["ink-window"].value="#abc";e["ink-window"].events.change();
+ e["ink-panel"].value="#123456";e["ink-panel"].events.change();
+ e["amount-neon"].value="23";e["amount-neon"].events.input();
+ e["theme-density"].value="2";e["theme-density"].events.change();
+ await e.share.events.click();
+ const hash=new URL(copies.at(-1)).hash;
+ assert.match(hash,/^#theme=2\..*\.aabbcc\.123456\.-\.60\.23\.60\.2$/);
+ const again=setup(hash).e;
+ assert.equal(again.preview.dataset.density,"2");
+ assert.equal(again.preview.style["--panelInk"],"#123456");
+ assert.match(again.code.textContent,/0x123456/);
+ again["reset-advanced"].events.click();
+ assert.equal(again["ink-panel"].value,"");
+ assert.equal(again["amount-neon"].value,"60");
+ assert.equal(again.preview.dataset.density,"1");
+});
+
+test("advanced decoding rejects mismatched versions, out-of-range amounts and trailing data",()=>{
+ const {context}=setup();
+ const base="101728.2a3140.a3e635.010";
+ const good="#theme=2."+base+".aabbcc.-.-.60.23.60.2";
+ const bad=["#theme=1."+base+".aabbcc.-.-.60.23.60.2","#theme=2."+base,good.replace(".23.",".101."),good+"\n",good+"extra",good.replace("aabbcc","NOPE")];
+ for (const value of bad){
+   assert.equal(vm.runInContext("readThemeFragment("+JSON.stringify(value)+")",context),null);
+ }
+});
+
+test("custom text can be low contrast without blocking export",()=>{
+ const {e}=setup();
+ e["ink-panel"].value=e["hex-panel"].value;e["ink-panel"].events.change();
+ assert.equal(e["contrast-check"].dataset.low,"true");
+ assert.match(e["contrast-check"].textContent,/Panel 1\.00:1/);
+ assert.equal(e.download.disabled,false);
+});

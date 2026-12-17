@@ -33,6 +33,10 @@ public class PaletteFixture {
         applyGeneratedPalette();
         require(content.getBackground().equals(expectedBg) && field.getBackground().equals(expectedPanel)
                && greet.getBackground().equals(expectedAccent), "Colors differ from browser export");
+        require(content.getForeground().equals(AfterglowPalette.WINDOW_TEXT)
+                && field.getForeground().equals(AfterglowPalette.PANEL_TEXT)
+                && greet.getForeground().equals(AfterglowPalette.ACCENT_TEXT),
+                "Text colors differ from browser export");
         require(greet.getActionListeners().length == originalCount
                && greet.getActionListeners()[0] == original, "Palette replaced a callback");
         require(!disabled.isEnabled() && emphasis.isSelected() && field.isFocusable() && greet.isFocusable(),

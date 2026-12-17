@@ -2,6 +2,10 @@
 
 ## Live demo updates
 
+- Added optional custom text colors with contrast warnings, individual effect amounts, and Compact, Default, and Roomy spacing.
+- Added five browser button-state examples, A/B comparison, and named palettes with offline JSON backup and restore.
+- Older share links still load; new links preserve the extra settings without including prompts or saved palette names.
+
 - Named the colors-only helper `AfterglowPalette.java` and clarified how to run the demo or apply the helper. Grouped demo copying with the source preview. Previously exported files and shared links still work.
 
 ## 1.1.0

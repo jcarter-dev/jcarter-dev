@@ -35,9 +35,54 @@ input:focus-visible,button:focus-visible,textarea:focus-visible,summary:focus-vi
 .settings-content [hidden]{display:none}
 @media(forced-colors:active){.settings-tabs [aria-selected=true]{border:3px solid Highlight}.settings-content :focus-visible,.settings-tabs :focus-visible{outline-color:Highlight}}
 #demo-purpose code,#existing-app code{overflow-wrap:anywhere}
+
+.theme-tools{border:1px solid var(--studio-line);border-radius:10px;padding:.65rem .75rem;margin:1rem 0}
+.theme-tools summary{font-weight:700;min-height:26px}
+.advanced-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:.5rem .7rem;margin:.7rem 0}
+.advanced-grid input,.advanced-grid select,.theme-tools select,.theme-tools input[type=text]{max-width:100%;min-width:0;min-height:44px;font:inherit;color:var(--studio-ink);accent-color:var(--studio-pop)}
+.advanced-grid input[type=text],.advanced-grid select,.theme-tools select,.theme-tools input[type=text]{width:100%;display:block;background:#1b1425;border:1px solid var(--studio-line);border-radius:.4rem;padding:.35rem .5rem}
+.advanced-grid input[aria-invalid=true]{border-color:#ff8989}
+.advanced-grid output{white-space:nowrap;font-variant-numeric:tabular-nums}
+#contrast-check[data-low=true]{color:#ffd298}
+#preview{--pad:1.15rem;--space:.5rem}
+#preview[data-density="0"]{--pad:.65rem;--space:.3rem}
+#preview[data-density="2"]{--pad:1.45rem;--space:.8rem}
+#preview .inside{padding:var(--pad);gap:var(--space)}
+#preview .settings-content{padding:calc(var(--pad) * .7)}
+#preview .settings-content label{margin-block:calc(var(--space) * .6)}
+#preview[data-neon="true"]{box-shadow:0 0 var(--glow-size,12px) var(--glow-color,var(--accent))}
+#preview[data-neon="true"] .sample{box-shadow:0 0 var(--glow-size,10px) var(--glow-color,var(--accent))}
+#preview[data-neon="true"][data-glow-off="true"]{border-color:var(--studio-line)}
+#settings-status{margin:0;min-height:1.5em}
+#palette-shelf label{display:block;margin-top:.7rem}
+#palette-shelf .row{margin-top:.45rem}
+#palette-shelf select,#palette-shelf input{max-width:100%;min-height:44px;color:inherit;font:inherit}
+#palette-shelf input[type=file]{display:block;margin-top:.4rem}
+.state-preview{margin-top:.65rem;padding:.6rem;border:1px solid currentColor;border-radius:.55rem}
+.state-preview summary{font-weight:650;min-height:2.75rem;align-content:center}
+.state-preview p{margin:.3rem 0 .75rem;font-size:.85rem}
+.state-preview ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,4.5rem),1fr));gap:.65rem .55rem;list-style:none;margin:0;padding:0}
+.state-preview li{display:grid;gap:.3rem;min-width:0;font-size:.78rem;text-align:center;overflow-wrap:anywhere}
+.state-chip{display:grid;place-items:center;min-height:2.25rem;padding:.25rem .2rem;border:1px solid currentColor;border-radius:6px;background:var(--accent);color:var(--accentInk);font-weight:700}
+#settings-apply:hover:not(:focus-visible):not(:active),.state-chip.is-hover{border-color:currentColor;box-shadow:inset 0 0 0 2px currentColor}
+#settings-apply:active:not(:focus-visible),.state-chip.is-pressed{box-shadow:inset 0 3px 0 currentColor}
+.state-chip.is-focused{outline:2px solid white;outline-offset:2px;box-shadow:0 0 0 2px black,0 0 0 5px black}
+.state-chip.is-disabled{background:var(--panel);color:var(--panelInk);border-style:dashed}
+@media(forced-colors:active){.state-chip.is-focused{outline-color:Highlight}.state-chip.is-disabled{color:GrayText}}
 </style></head><body><main><div class="eyebrow"><span class="brandmark">JXSH</span><span>Palette studio</span></div><h1>Afterglow</h1><p class="muted">A Java Swing theme generator. Mix effects, preview your palette, and export a runnable Java example. No account, API or model required.</p>
 <a class="mobile-preview" href="#theme-preview">Jump to preview &amp; export ↓</a><div class="grid"><section class="panel"><h2>1. Describe the look</h2>
-<form id="form"><label for="prompt">Theme description</label><textarea id="prompt" rows="4" maxlength="280" aria-describedby="help">navy background, amber buttons, slate panels</textarea><p class="muted" id="help">Use color names or hex values. Try “background #14213d, accent #fca311” or “light theme with teal accents.”</p><div class="row"><button class="primary" type="submit">Generate theme</button></div></form><p id="status" role="status"></p>
+<form id="form"><label for="prompt">Theme description</label><textarea id="prompt" rows="4" maxlength="280" aria-describedby="help">navy background, amber buttons, slate panels</textarea><p class="muted" id="help">Use color names or hex values. Try “background #14213d, accent #fca311” or “light theme with teal accents.”</p><div class="row"><button class="primary" type="submit">Generate theme</button></div></form><details id="advanced-theme" class="theme-tools"><summary>Advanced colors, effects &amp; spacing</summary>
+<p class="muted">Leave a text color blank to pick it automatically. Amount sliders apply when their effect is on.</p>
+<div class="advanced-grid">
+<label>Window text <input type="text" id="ink-window" placeholder="Auto" maxlength="7" autocomplete="off" spellcheck="false"></label>
+<label>Panel text <input type="text" id="ink-panel" placeholder="Auto" maxlength="7" autocomplete="off" spellcheck="false"></label>
+<label>Accent text <input type="text" id="ink-accent" placeholder="Auto" maxlength="7" autocomplete="off" spellcheck="false"></label>
+<label>Layout density <select id="theme-density"><option value="0">Compact</option><option value="1" selected>Default</option><option value="2">Roomy</option></select></label>
+<label for="amount-gradient">Gradient intensity <output id="value-gradient" for="amount-gradient">60%</output></label><input id="amount-gradient" type="range" min="0" max="100" value="60" step="1">
+<label for="amount-neon">Neon intensity <output id="value-neon" for="amount-neon">60%</output></label><input id="amount-neon" type="range" min="0" max="100" value="60" step="1">
+<label for="amount-crt">Scanline intensity <output id="value-crt" for="amount-crt">60%</output></label><input id="amount-crt" type="range" min="0" max="100" value="60" step="1">
+</div><button type="button" id="reset-advanced">Reset advanced options</button><p class="muted" id="contrast-check" role="status"></p>
+</details><p id="status" role="status"></p>
 <fieldset class="effects"><legend>Exact colors</legend><div class="color-row"><label for="hex-bg">Background</label><input id="pick-bg" type="color" aria-label="Pick background color"><input id="hex-bg" type="text" maxlength="7" spellcheck="false" autocomplete="off" aria-label="Background hex color"></div><div class="color-row"><label for="hex-panel">Panel</label><input id="pick-panel" type="color" aria-label="Pick panel color"><input id="hex-panel" type="text" maxlength="7" spellcheck="false" autocomplete="off" aria-label="Panel hex color"></div><div class="color-row"><label for="hex-accent">Accent</label><input id="pick-accent" type="color" aria-label="Pick accent color"><input id="hex-accent" type="text" maxlength="7" spellcheck="false" autocomplete="off" aria-label="Accent hex color"></div><p class="muted">Pick a color or type a hex value and press Enter.</p></fieldset><fieldset class="effects"><legend>Mix your effects</legend><label><input id="gradient" type="checkbox"> Gradient wash</label><label><input id="neon" type="checkbox"> Neon halo</label><label><input id="crt" type="checkbox"> CRT scanlines</label><p class="muted">Effects update the preview and the exported Swing window.</p></fieldset>
 <div class="row" aria-label="Example prompts"><button type="button" data-example="background #190d32, panel #39205c, accent #ff67d4" data-effects="gradient neon">Vaporwave</button><button type="button" data-example="background #101318, panel #292e3a, accent #93b9ee" data-effects="gradient">Royale Noir</button><button type="button" data-example="black background, lime accent, graphite panels" data-effects="neon crt">Retro terminal</button><button type="button" data-example="light theme with teal accents">Light teal</button><button type="button" data-example="background #101728, panel #243955, accent #e5a253">Custom hex</button></div>
 </section><section class="panel"><h2 id="theme-preview" tabindex="-1">2. Preview &amp; export</h2><div id="preview" class="preview"><div class="titlebar">Settings</div><div class="inside">
@@ -57,12 +102,33 @@ input:focus-visible,button:focus-visible,textarea:focus-visible,summary:focus-vi
 <label><input type="checkbox" disabled> Follow system theme (unavailable)</label>
 </div>
 <div class="row"><button class="sample" id="settings-apply" type="button">Apply</button><button type="button" disabled>Reset (unavailable)</button></div>
-<p role="status" id="settings-status"></p>
-</div></div></div><div id="swatches" class="swatches" aria-label="Generated colors"></div><div class="row"><button class="primary" type="button" id="download" aria-describedby="demo-purpose">Download runnable demo</button><button type="button" id="share">Copy theme link</button></div><p class="muted" id="demo-purpose">Try your colors and effects in a standalone Settings window. With a Java 11+ JDK, run <code>java ThemePreview.java</code>.</p><input type="url" id="theme-link" readonly hidden aria-label="Theme link"><details id="existing-app"><summary>Use in an existing Swing app</summary>
+<details id="button-states" class="state-preview">
+  <summary>Compare button states</summary>
+  <p>Simulated browser states. Swing can render them differently.</p>
+  <ul aria-label="Apply button states">
+    <li><span>Normal</span><span aria-hidden="true" class="state-chip">Apply</span></li>
+    <li><span>Hover</span><span aria-hidden="true" class="state-chip is-hover">Apply</span></li>
+    <li><span>Pressed</span><span aria-hidden="true" class="state-chip is-pressed">Apply</span></li>
+    <li><span>Focused</span><span aria-hidden="true" class="state-chip is-focused">Apply</span></li>
+    <li><span>Disabled</span><span aria-hidden="true" class="state-chip is-disabled">Apply</span></li>
+  </ul>
+</details>
+</div><p role="status" id="settings-status">Local preview</p></div></div><div id="swatches" class="swatches" aria-label="Generated colors"></div><div class="row"><button class="primary" type="button" id="download" aria-describedby="demo-purpose">Download runnable demo</button><button type="button" id="share">Copy theme link</button></div><p class="muted" id="demo-purpose">Try your colors and effects in a standalone Settings window. With a Java 11+ JDK, run <code>java ThemePreview.java</code>.</p><input type="url" id="theme-link" readonly hidden aria-label="Theme link"><details id="existing-app"><summary>Use in an existing Swing app</summary>
 <p class="muted" id="helper-purpose">Add <code>AfterglowPalette.java</code> to your app to reuse these colors. Glow, gradients, and scanlines stay in the demo.</p>
 <div class="row"><button type="button" id="download-palette" aria-describedby="helper-purpose">Download palette helper</button></div>
 <p class="muted">On Swing’s UI thread, call <code>AfterglowPalette.apply(panel, button)</code>.</p></details>
-<p id="export-status" class="muted" role="status"></p><details id="demo-source"><summary>View or copy demo code</summary><div class="row"><button type="button" id="copy">Copy demo code</button></div><pre id="code"></pre></details></section></div><p class="muted" style="margin-top:1rem"><a href="index.html" download="afterglow.html" style="color:#8de5d1">Save Afterglow itself for offline use (.html)</a></p></main>
+<p id="export-status" class="muted" role="status"></p><details id="demo-source"><summary>View or copy demo code</summary><div class="row"><button type="button" id="copy">Copy demo code</button></div><pre id="code"></pre></details><details id="palette-shelf" class="theme-tools">
+ <summary>Saved palettes &amp; A/B compare</summary>
+ <p class="muted">Pin A, make changes as B, then switch between them. Save a version to keep it in this browser.</p>
+ <div class="row"><button type="button" data-shelf="pin">Pin current as A</button><button type="button" data-shelf="switch" disabled>Switch to A</button></div>
+ <label for="shelf-name">Palette name</label><input type="text" id="shelf-name" maxlength="48" placeholder="Example: Midnight teal">
+ <div class="row"><button type="button" data-shelf="save">Save current palette</button></div>
+ <label for="shelf-items">Saved palettes</label><select id="shelf-items"></select>
+ <div class="row"><button type="button" data-shelf="load">Load selected</button><button type="button" data-shelf="remove">Remove selected</button><button type="button" data-shelf="backup">Download backup</button></div>
+ <label for="shelf-import">Restore from JSON (merges palettes)</label><input id="shelf-import" type="file" accept="application/json,.json">
+ <p id="shelf-status" class="muted" role="status"></p>
+</details>
+</section></div><p class="muted" style="margin-top:1rem"><a href="index.html" download="afterglow.html" style="color:#8de5d1">Save Afterglow itself for offline use (.html)</a></p></main>
 <script id="engine">
 "use strict";
 const COLORS={black:"#000000",white:"#ffffff",navy:"#14213d",amber:"#fca311",slate:"#334155",graphite:"#262b33",teal:"#14b8a6",cyan:"#22d3ee",blue:"#3b82f6",red:"#ef4444",green:"#22c55e",lime:"#a3e635",orange:"#f97316",peach:"#ffb38a",gold:"#eab308",yellow:"#facc15",purple:"#a855f7",violet:"#8b5cf6",pink:"#ec4899",magenta:"#d946ef",brown:"#855c43",cream:"#fff4dc",gray:"#6b7280",grey:"#6b7280",lavender:"#c4b5fd",forest:"#14532d",maroon:"#7f1d1d",mint:"#6ee7b7",indigo:"#4f46e5"};
@@ -96,23 +162,47 @@ function themeFrom(raw){
 }
 const EFFECT_IDS=["gradient","neon","crt"], COLOR_IDS=["bg","panel","accent"];
 function hexOnly(s){return /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(s)?normalize(s):null;}
-function themeFragment(theme, options){return "#theme=1."+COLOR_IDS.map(k=>theme[k].slice(1)).join(".")+"."+EFFECT_IDS.map(k=>options[k]?"1":"0").join("");}
+const INK_ROLES=["window","panel","accent"];
+const defaults=()=>({inks:["","",""],amounts:[60,60,60],density:1});
+function resolvedInk(t, advanced=defaults()){
+ return {...t,ink:advanced.inks[0]||ink(t.bg),panelInk:advanced.inks[1]||ink(t.panel),accentInk:advanced.inks[2]||ink(t.accent)};
+}
+function themeFragment(theme, options, advanced=defaults()){
+ const base=COLOR_IDS.map(k=>theme[k].slice(1)).join(".")+"."+EFFECT_IDS.map(k=>options[k]?"1":"0").join("");
+ if(!advanced.inks.some(Boolean)&&advanced.amounts.every(x=>x===60)&&advanced.density===1)return "#theme=1."+base;
+ return "#theme=2."+base+"."+advanced.inks.map(x=>x?x.slice(1):"-").join(".")+"."+advanced.amounts.join(".")+"."+advanced.density;
+}
 function readThemeFragment(fragment){
- const m=/^#theme=1\.([a-f0-9]{6})\.([a-f0-9]{6})\.([a-f0-9]{6})\.([01]{3})$/i.exec(fragment);
- if(!m)return null;
- return {colors:Object.fromEntries(COLOR_IDS.map((k,i)=>[k,"#"+m[i+1].toLowerCase()])),options:Object.fromEntries(EFFECT_IDS.map((k,i)=>[k,m[4][i]==="1"]))};
+ const m=/^#theme=([12])\.([a-f0-9]{6})\.([a-f0-9]{6})\.([a-f0-9]{6})\.([01]{3})(?:\.([a-f0-9]{6}|-)\.([a-f0-9]{6}|-)\.([a-f0-9]{6}|-)\.(0|[1-9][0-9]?|100)\.(0|[1-9][0-9]?|100)\.(0|[1-9][0-9]?|100)\.([012]))?$/i.exec(fragment);
+ if(!m||m[0]!==fragment||(m[1]==="2")!==(m[6]!==undefined))return null;
+ const advanced=m[1]==="2"?{inks:m.slice(6,9).map(x=>x==="-"?"":"#"+x.toLowerCase()),amounts:m.slice(9,12).map(Number),density:Number(m[12])}:defaults();
+ return {colors:Object.fromEntries(COLOR_IDS.map((k,i)=>[k,"#"+m[i+2].toLowerCase()])),options:Object.fromEntries(EFFECT_IDS.map((k,i)=>[k,m[5][i]==="1"])),advanced};
 }
-function effectStyle(theme){
+function effectStyle(theme,advanced=defaults()){
  let end=theme.bg;
- for(let p=.30;p>=.01;p-=.01){
-   const candidate=mix(theme.bg,theme.accent,p);
-   if(Array.from({length:21},(_,i)=>ratio(theme.ink,mix(theme.bg,candidate,i/20))).every(v=>v>=4.55)){end=candidate;break;}
+ const maximum=advanced.amounts[0]/200;
+ for(let i=Math.round(maximum*100);i>=1;i--){
+   const candidate=mix(theme.bg,theme.accent,i/100);
+   if(advanced.inks[0]||Array.from({length:21},(_,j)=>ratio(theme.ink,mix(theme.bg,candidate,j/20))).every(v=>v>=4.55)){end=candidate;break;}
  }
- return {end,stripe:theme.ink==="#ffffff"?"rgba(0,0,0,.12)":"rgba(255,255,255,.12)"};
+ const scanAlpha=advanced.amounts[2]/500;
+ const shade=ink(theme.bg)==="#ffffff"?0:255;
+ return {end,scanAlpha,shade,stripe:`rgba(${shade},${shade},${shade},${scanAlpha})`,glow:advanced.amounts[1]/60};
 }
-function java(theme,options={}){
+function contrastValues(t, options, fx){
+ const flat=ratio(t.ink,t.bg);
+ const samples=Array.from({length:21},(_,i)=>options.gradient?mix(t.bg,fx.end,i/20):t.bg);
+ const window=Math.min(flat,...samples.map(x=>{
+    const stripe=fx.shade===0?"#000000":"#ffffff";
+    return Math.min(ratio(t.ink,x),options.crt?ratio(t.ink,mix(x,stripe,fx.scanAlpha)):Infinity);
+ }));
+ return {window,panel:ratio(t.panelInk,t.panel),accent:ratio(t.accentInk,t.accent)};
+}
+function java(theme,options={},advanced=defaults()){
+ theme=resolvedInk(theme,advanced);
  const effects=Object.fromEntries(EFFECT_IDS.map(k=>[k,options[k]===true]));
- const fx=effectStyle(theme);
+ const fx=effectStyle(theme,advanced);
+ const [pad,gap]=[[8,3],[14,6],[19,10]][advanced.density];
  const c=x=>{if(!/^#[a-f\d]{6}$/i.test(x))throw Error("Invalid color");return "new Color(0x"+x.slice(1).toUpperCase()+")";};
  return `import java.awt.*;
 import javax.swing.*;
@@ -126,7 +216,7 @@ public class ThemePreview {
     private static final Color ACCENT = ${c(theme.accent)};
 
     private static JPanel themePanel() {
-        return new JPanel(new BorderLayout(0, 12)) {
+        return new JPanel(new BorderLayout(0, ${gap*2})) {
             @Override protected void paintComponent(Graphics g) {
                 super.paintComponent(g);
                 Graphics2D p = (Graphics2D) g.create();
@@ -138,14 +228,14 @@ public class ThemePreview {
                         p.fillRect(0, 0, w, h);
                     }
                     if (CRT) {
-                        int shade = ${theme.ink==="#ffffff"?0:255};
-                        p.setColor(new Color(shade, shade, shade, 31));
+                        int shade = ${fx.shade};
+                        p.setColor(new Color(shade, shade, shade, ${Math.round(255*fx.scanAlpha)}));
                         for (int y = 3; y < h; y += 4) p.drawLine(0, y, w, y);
                     }
                     if (NEON) {
                         p.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
                         for (int i = 7; i >= 2; i--) {
-                            p.setColor(new Color(ACCENT.getRed(), ACCENT.getGreen(), ACCENT.getBlue(), 115 - 11 * i));
+                            p.setColor(new Color(ACCENT.getRed(), ACCENT.getGreen(), ACCENT.getBlue(), Math.min(255, (int)Math.round((115 - 11 * i) * ${fx.glow}))));
                             p.drawRoundRect(i, i, Math.max(0, w - 2*i - 1), Math.max(0, h - 2*i - 1), 10, 10);
                         }
                     }
@@ -157,9 +247,9 @@ public class ThemePreview {
     private static final Color PANEL = ${c(theme.panel)}, PANEL_INK = ${c(theme.panelInk)}, ACCENT_INK = ${c(theme.accentInk)};
 
     private static JPanel screen(boolean general) {
-        JPanel s = new JPanel(new GridLayout(0, 1, 0, 6));
+        JPanel s = new JPanel(new GridLayout(0, 1, 0, ${gap}));
         s.setBackground(PANEL);
-        s.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        s.setBorder(BorderFactory.createEmptyBorder(${pad-4}, ${pad-4}, ${pad-4}, ${pad-4}));
         JLabel name = new JLabel(general ? "Profile name" : "Window label");
         name.setForeground(PANEL_INK);
         JTextField value = new JTextField(general ? "Local profile" : "Settings", 15);
@@ -181,7 +271,7 @@ public class ThemePreview {
         UIManager.put("TabbedPane.selected", ACCENT);
         UIManager.put("TabbedPane.focus", PANEL_INK);
         JPanel content = themePanel();
-        content.setBorder(BorderFactory.createEmptyBorder(14, 14, 14, 14));
+        content.setBorder(BorderFactory.createEmptyBorder(${pad}, ${pad}, ${pad}, ${pad}));
         content.setBackground(BASE);
         JTabbedPane tabs = new JTabbedPane();
         tabs.getAccessibleContext().setAccessibleName("Settings");
@@ -255,16 +345,21 @@ public class ThemePreview {
 }
 </script>
 <script>
-const by=id=>document.getElementById(id), prompt=by("prompt");let source="", currentTheme, currentEffects, draft=false;
+const by=id=>document.getElementById(id), prompt=by("prompt");let source="", currentTheme, currentEffects, advanced=defaults(), draft=false;
 function generate(colors){
  draft=false;
- const t=themeFrom(prompt.value), preview=by("preview"), swatches=by("swatches");
- if(colors)Object.assign(t,colors,{ink:ink(colors.bg),panelInk:ink(colors.panel),accentInk:ink(colors.accent)});
+ let t=themeFrom(prompt.value); const preview=by("preview"), swatches=by("swatches");
+ if(colors)for(const k of COLOR_IDS)t[k]=colors[k];
+ t=resolvedInk(t,advanced);
  for(const key of COLOR_IDS){by("pick-"+key).value=t[key];by("hex-"+key).value=t[key];by("hex-"+key).setAttribute?.("aria-invalid","false");}
  currentTheme=t;
- const options=Object.fromEntries(EFFECT_IDS.map(id=>[id,by(id).checked===true])), fx=effectStyle(t);
+ const options=Object.fromEntries(EFFECT_IDS.map(id=>[id,by(id).checked===true])), fx=effectStyle(t,advanced);
  for(const [key,value] of Object.entries(options))preview.dataset[key]=String(value);
  currentEffects=options;
+ preview.dataset.density=String(advanced.density);
+ preview.dataset.glowOff=String(fx.glow===0);
+ preview.style.setProperty("--glow-size",(12*fx.glow)+"px");
+ preview.style.setProperty("--glow-color",t.accent+Math.round(255*Math.min(1,fx.glow)).toString(16).padStart(2,"0"));
  by("theme-link").hidden=true;
  preview.style.setProperty("--gradientEnd",fx.end);
  preview.style.setProperty("--stripe",fx.stripe);
@@ -274,9 +369,13 @@ function generate(colors){
    const box=document.createElement("div"),chip=document.createElement("span");box.className="swatch";chip.style.backgroundColor=value;
    box.append(chip,document.createTextNode(label+" "+value));swatches.append(box);
  }
- source=java(t,options);by("code").textContent=source;
- by("status").textContent=(t.found?"Used "+t.found+" color "+(t.found===1?"cue":"cues")+".":"No named colors found. Using a base palette.")+
-  (t.invalid?" Unrecognized hex colors were ignored.":"")+" Minimum preview text contrast: "+Math.min(ratio(t.ink,t.bg),options.gradient?Math.min(...Array.from({length:21},(_,i)=>ratio(t.ink,mix(t.bg,fx.end,i/20)))):Infinity,ratio(t.panelInk,t.panel),ratio(t.accentInk,t.accent)).toFixed(1)+":1.";
+ source=java(t,options,advanced);by("code").textContent=source;
+ const ratios=contrastValues(t,options,fx);
+ const minimum=Math.min(...Object.values(ratios));
+ const check=by("contrast-check");
+ check.textContent=Object.entries(ratios).map(([k,v])=>k[0].toUpperCase()+k.slice(1)+" "+v.toFixed(2)+":1").join(" · ")+(minimum<4.5?". Low contrast: aim for at least 4.5:1 for normal text.":".");
+ check.dataset.low=String(minimum<4.5);
+ by("status").textContent=(t.found?"Used "+t.found+" color "+(t.found===1?"cue":"cues")+". ":"No named colors found. Using a base palette. ")+(t.invalid?"Unrecognized hex colors were ignored. ":"")+"Minimum preview text contrast: "+minimum.toFixed(2)+":1."+(minimum<4.5?" Low contrast.":"");
  by("export-status").textContent="";
  by("download").disabled=by("download-palette").disabled=false;by("copy").disabled=false;by("share").disabled=false;
 }
@@ -304,7 +403,7 @@ for(const key of COLOR_IDS){
 }
 by("share").addEventListener("click",async()=>{
  const url=location.protocol==="file:"?"https://jcarter-dev.github.io/jcarter-dev/":location.origin+location.pathname;
- const link=by("theme-link");link.value=url+themeFragment(currentTheme,currentEffects);link.hidden=false;
+ const link=by("theme-link");link.value=url+themeFragment(currentTheme,currentEffects,advanced);link.hidden=false;
  try{await navigator.clipboard.writeText(link.value);by("export-status").textContent="Theme link copied.";}
  catch{link.focus();link.select();by("export-status").textContent="Clipboard unavailable. Copy the selected theme link.";}
 });
@@ -316,8 +415,8 @@ by("download").addEventListener("click",()=>{
 });
 by("download-palette").addEventListener("click",()=>{
  if(draft)return;
- const keys={BG:"bg",PANEL:"panel",ACCENT:"accent"};
- const palette="import java.awt.Color;\nimport java.awt.Component;\nimport java.awt.Container;\nimport java.util.Objects;\nimport javax.swing.*;\nimport javax.swing.text.JTextComponent;\n\n/** Optional palette adapter for a subtree of a stock Swing application. */\npublic final class AfterglowPalette {\n    private AfterglowPalette() {}\n    public static final Color BACKGROUND = new Color(0x@@BG@@);\n    public static final Color PANEL = new Color(0x@@PANEL@@);\n    public static final Color ACCENT = new Color(0x@@ACCENT@@);\n\n    public static void apply(JComponent root, AbstractButton primaryAction) {\n        apply(root, BACKGROUND, PANEL, ACCENT, primaryAction);\n    }\n\n    public static void apply(JComponent root, Color background, Color panel,\n                             Color accent, AbstractButton primaryAction) {\n        if (!SwingUtilities.isEventDispatchThread()) {\n            throw new IllegalStateException(\"Apply the palette on the Swing event dispatch thread\");\n        }\n        Objects.requireNonNull(root, \"root\");\n        for (Color color : new Color[]{background, panel, accent}) {\n            if (Objects.requireNonNull(color, \"palette color\").getAlpha() != 255) {\n                throw new IllegalArgumentException(\"Palette colors must be opaque\");\n            }\n        }\n        if (primaryAction != null && primaryAction != root && !SwingUtilities.isDescendingFrom(primaryAction, root)) {\n            throw new IllegalArgumentException(\"Primary action must belong to the palette subtree\");\n        }\n        tint(root, root, background, panel, accent, primaryAction);\n        root.repaint();\n    }\n\n    private static void tint(Component c, JComponent root, Color background,\n                             Color panel, Color accent, AbstractButton primaryAction) {\n        if (c instanceof JComponent) {\n            JComponent jc = (JComponent) c;\n            Color surface = c == root ? background : panel;\n            if (c instanceof JTextComponent) {\n                JTextComponent field = (JTextComponent) c;\n                field.setBackground(panel);\n                field.setForeground(ink(panel));\n                field.setCaretColor(ink(panel));\n                field.setSelectionColor(accent);\n                field.setSelectedTextColor(ink(accent));\n            } else if (c instanceof JButton || c == primaryAction) {\n                Color fill = c == primaryAction && c.isEnabled() ? accent : panel;\n                jc.setBackground(fill);\n                jc.setForeground(ink(fill));\n            } else if (c instanceof JLabel) {\n                JLabel label = (JLabel) c;\n                Color behind = label.isOpaque() ? surface : nearestSurface(label, surface);\n                if (label.isOpaque()) label.setBackground(surface);\n                label.setForeground(ink(behind));\n            } else if (c instanceof JPanel || c instanceof JTabbedPane || c instanceof JViewport) {\n                jc.setBackground(surface);\n                jc.setForeground(ink(surface));\n            } else if (c instanceof JCheckBox || c instanceof JRadioButton) {\n                Color behind = jc.isOpaque() ? surface : nearestSurface(jc, surface);\n                if (jc.isOpaque()) jc.setBackground(surface);\n                jc.setForeground(ink(behind));\n            }\n        }\n        if (c instanceof Container) {\n            Container container = (Container) c;\n            for (Component child : container.getComponents()) tint(child, root, background, panel, accent, primaryAction);\n        }\n    }\n\n    private static Color nearestSurface(Component child, Color fallback) {\n        for (Container ancestor = child.getParent(); ancestor != null; ancestor = ancestor.getParent()) {\n            if (ancestor instanceof JComponent && ((JComponent) ancestor).isOpaque() && ancestor.getBackground() != null) {\n                return ancestor.getBackground();\n            }\n        }\n        return fallback;\n    }\n\n    private static Color ink(Color bg) {\n        double l = 0.2126 * linear(bg.getRed()) + 0.7152 * linear(bg.getGreen()) + 0.0722 * linear(bg.getBlue());\n        return 1.05 / (l + .05) >= (l + .05) / .05 ? Color.WHITE : Color.BLACK;\n    }\n\n    private static double linear(int channel) {\n        double value = channel / 255.0;\n        return value <= .04045 ? value / 12.92 : Math.pow((value + .055) / 1.055, 2.4);\n    }\n}\n".replace(/@@(BG|PANEL|ACCENT)@@/g, (_,k)=>currentTheme[keys[k]].slice(1).toUpperCase());
+ const keys={BG:"bg",PANEL:"panel",ACCENT:"accent",INK:"ink",PANELINK:"panelInk",ACCENTINK:"accentInk"};
+ const palette="import java.awt.Color;\nimport java.awt.Component;\nimport java.awt.Container;\nimport java.util.Objects;\nimport javax.swing.*;\nimport javax.swing.text.JTextComponent;\n\n/** Optional palette adapter for a subtree of a stock Swing application. */\npublic final class AfterglowPalette {\n    private AfterglowPalette() {}\n    public static final Color BACKGROUND = new Color(0x@@BG@@);\n    public static final Color PANEL = new Color(0x@@PANEL@@);\n    public static final Color ACCENT = new Color(0x@@ACCENT@@);\n\n    public static final Color WINDOW_TEXT = new Color(0x@@INK@@);\n    public static final Color PANEL_TEXT = new Color(0x@@PANELINK@@);\n    public static final Color ACCENT_TEXT = new Color(0x@@ACCENTINK@@);\n\n    public static void apply(JComponent root, AbstractButton primaryAction) {\n        applyColors(root, BACKGROUND, PANEL, ACCENT, WINDOW_TEXT, PANEL_TEXT, ACCENT_TEXT, primaryAction);\n    }\n\n    public static void apply(JComponent root, Color background, Color panel,\n                             Color accent, AbstractButton primaryAction) {\n        applyColors(root, background, panel, accent, ink(background), ink(panel), ink(accent), primaryAction);\n    }\n\n    private static void applyColors(JComponent root, Color background, Color panel, Color accent,\n                                    Color windowText, Color panelText, Color accentText, AbstractButton primaryAction) {\n        if (!SwingUtilities.isEventDispatchThread()) {\n            throw new IllegalStateException(\"Apply the palette on the Swing event dispatch thread\");\n        }\n        Objects.requireNonNull(root, \"root\");\n        for (Color color : new Color[]{background, panel, accent}) {\n            if (Objects.requireNonNull(color, \"palette color\").getAlpha() != 255) {\n                throw new IllegalArgumentException(\"Palette colors must be opaque\");\n            }\n        }\n        if (primaryAction != null && primaryAction != root && !SwingUtilities.isDescendingFrom(primaryAction, root)) {\n            throw new IllegalArgumentException(\"Primary action must belong to the palette subtree\");\n        }\n        tint(root, root, background, panel, accent, windowText, panelText, accentText, primaryAction);\n        root.repaint();\n    }\n\n    private static void tint(Component c, JComponent root, Color background,\n                             Color panel, Color accent, Color windowText, Color panelText, Color accentText, AbstractButton primaryAction) {\n        if (c instanceof JComponent) {\n            JComponent jc = (JComponent) c;\n            Color surface = c == root ? background : panel;\n            if (c instanceof JTextComponent) {\n                JTextComponent field = (JTextComponent) c;\n                field.setBackground(panel);\n                field.setForeground(panelText);\n                field.setCaretColor(panelText);\n                field.setSelectionColor(accent);\n                field.setSelectedTextColor(accentText);\n            } else if (c instanceof JButton || c == primaryAction) {\n                Color fill = c == primaryAction && c.isEnabled() ? accent : panel;\n                jc.setBackground(fill);\n                jc.setForeground(fill == accent ? accentText : panelText);\n            } else if (c instanceof JLabel) {\n                JLabel label = (JLabel) c;\n                Color behind = label.isOpaque() ? surface : nearestSurface(label, surface);\n                if (label.isOpaque()) label.setBackground(surface);\n                label.setForeground(behind == background ? windowText : behind == panel ? panelText : ink(behind));\n            } else if (c instanceof JPanel || c instanceof JTabbedPane || c instanceof JViewport) {\n                jc.setBackground(surface);\n                jc.setForeground(surface == background ? windowText : panelText);\n            } else if (c instanceof JCheckBox || c instanceof JRadioButton) {\n                Color behind = jc.isOpaque() ? surface : nearestSurface(jc, surface);\n                if (jc.isOpaque()) jc.setBackground(surface);\n                jc.setForeground(behind == background ? windowText : behind == panel ? panelText : ink(behind));\n            }\n        }\n        if (c instanceof Container) {\n            Container container = (Container) c;\n            for (Component child : container.getComponents()) tint(child, root, background, panel, accent, windowText, panelText, accentText, primaryAction);\n        }\n    }\n\n    private static Color nearestSurface(Component child, Color fallback) {\n        for (Container ancestor = child.getParent(); ancestor != null; ancestor = ancestor.getParent()) {\n            if (ancestor instanceof JComponent && ((JComponent) ancestor).isOpaque() && ancestor.getBackground() != null) {\n                return ancestor.getBackground();\n            }\n        }\n        return fallback;\n    }\n\n    private static Color ink(Color bg) {\n        double l = 0.2126 * linear(bg.getRed()) + 0.7152 * linear(bg.getGreen()) + 0.0722 * linear(bg.getBlue());\n        return 1.05 / (l + .05) >= (l + .05) / .05 ? Color.WHITE : Color.BLACK;\n    }\n\n    private static double linear(int channel) {\n        double value = channel / 255.0;\n        return value <= .04045 ? value / 12.92 : Math.pow((value + .055) / 1.055, 2.4);\n    }\n}\n".replace(/@@(BG|PANEL|ACCENT|INK|PANELINK|ACCENTINK)@@/g, (_,k)=>currentTheme[keys[k]].slice(1).toUpperCase());
  const uri=URL.createObjectURL(new Blob([palette],{type:"text/plain;charset=utf-8"}));
  const a=document.createElement("a");
  a.href=uri;a.download="AfterglowPalette.java";document.body.append(a);a.click();a.remove();
@@ -328,13 +427,132 @@ by("copy").addEventListener("click",async()=>{
  try{await navigator.clipboard.writeText(source);by("export-status").textContent="ThemePreview.java code copied.";}
  catch{by("code").parentElement.open=true;by("export-status").textContent="Clipboard unavailable. Download the runnable demo or select its code below.";}
 });
-const fromLink=typeof location==="undefined"?null:readThemeFragment(location.hash);
-if(fromLink){
- const {colors,options}=fromLink;
+function syncAdvanced(){
+ for(const [i,role] of INK_ROLES.entries()){
+  const field=by("ink-"+role);field.value=advanced.inks[i];field.setAttribute?.("aria-invalid","false");
+ }
+ for(const [i,role] of EFFECT_IDS.entries()){
+  by("amount-"+role).value=String(advanced.amounts[i]);by("value-"+role).textContent=advanced.amounts[i]+"%";
+ }
+ by("theme-density").value=String(advanced.density);
+}
+function applyFragment(decoded){
+ const {colors,options}=decoded;
  prompt.value="background "+colors.bg+", panel "+colors.panel+", accent "+colors.accent;
  for(const id of EFFECT_IDS)by(id).checked=options[id];
- generate(colors);
-}else generate();
+ advanced=decoded.advanced;syncAdvanced();generate(colors);
+}
+for(const [i,role] of INK_ROLES.entries()){
+ const field=by("ink-"+role);
+ const update=()=>{
+  const raw=field.value.trim(), value=raw?hexOnly(raw):"";
+  if(value===null){field.setAttribute?.("aria-invalid","true");by("contrast-check").textContent="Enter a hex color like #ff67d4, or clear the field for Auto. The preview has not changed.";return;}
+  advanced.inks[i]=value;field.value=value;field.setAttribute?.("aria-invalid","false");if(!draft)generate(currentTheme);
+ };
+ field.addEventListener("change",update);
+ field.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();update();}});
+}
+for(const [i,role] of EFFECT_IDS.entries())by("amount-"+role).addEventListener("input",()=>{
+ const value=Number(by("amount-"+role).value);
+ if(!Number.isInteger(value)||value<0||value>100)return;
+ advanced.amounts[i]=value;by("value-"+role).textContent=value+"%";if(!draft)generate(currentTheme);
+});
+by("theme-density").addEventListener("change",()=>{
+ const density=Number(by("theme-density").value);if(![0,1,2].includes(density))return;
+ advanced.density=density;if(!draft)generate(currentTheme);
+});
+by("reset-advanced").addEventListener("click",()=>{advanced=defaults();syncAdvanced();if(!draft)generate(currentTheme);});
+const fromLink=typeof location==="undefined"?null:readThemeFragment(location.hash);
+if(fromLink)applyFragment(fromLink);else {syncAdvanced();generate();}
+function initPaletteShelf(box){
+ const items=by("shelf-items"), file=by("shelf-import"), name=by("shelf-name"), status=by("shelf-status");
+ const key="afterglow.shelf.v1", maximum=32, bytes=16*1024;
+ const button=id=>box.querySelector('[data-shelf="'+id+'"]');
+ const tell=msg=>{status.textContent=msg;};
+ const validateState=state=>{
+  if(typeof state!=="string"||state.length>100)return false;
+  const t=readThemeFragment(state);
+  return !!t&&themeFragment(t.colors,t.options,t.advanced)===state;
+ };
+ const validName=x=>typeof x==="string"&&x===x.trim()&&x.length>0&&x.length<=48&&!/[\x00-\x1f\x7f]/.test(x);
+ const encode=palettes=>JSON.stringify({version:1,palettes});
+ const distinct=arr=>[...new Map(arr.map(x=>[JSON.stringify([x.name,x.theme]),x])).values()];
+ const decode=raw=>{
+  if(typeof raw!=="string"||new Blob([raw]).size>bytes)throw Error("Backup is too large.");
+  const data=JSON.parse(raw);
+  if(!data||typeof data!=="object"||Object.keys(data).length!==2||!Object.hasOwn(data,"version")||!Object.hasOwn(data,"palettes")||data.version!==1||!Array.isArray(data.palettes)||data.palettes.length>maximum
+   ||data.palettes.some(x=>!x||Object.keys(x).length!==2||!Object.hasOwn(x,"name")||!Object.hasOwn(x,"theme")||!validName(x.name)||!validateState(x.theme)))throw Error("Not a valid Afterglow backup.");
+  return distinct(data.palettes);
+ };
+ let shelf=[], slots=null, showing="B";
+ const render=(selected=null)=>{
+  items.replaceChildren();
+  if(!shelf.length)items.add(new Option("No saved palettes yet",""));
+  for(const [i,x] of shelf.entries()){
+   const {colors}=readThemeFragment(x.theme);
+   items.add(new Option(x.name+" · "+colors.bg+" / "+colors.accent,String(i)));
+  }
+  if(selected!==null)items.value=String(selected);
+  items.disabled=!shelf.length;
+  for(const n of ["load","remove","backup"])button(n).disabled=!shelf.length;
+  button("switch").disabled=!slots;
+  button("switch").textContent="Switch to "+(showing==="A"?"B":"A");
+ };
+ const write=(next,selected)=>{
+  if(next.length>maximum)throw Error("The shelf holds 32 palettes. Remove one first.");
+  if(new Blob([encode(next)]).size>bytes)throw Error("The backup is too large.");
+  try{localStorage.setItem(key,encode(next));}catch{throw Error("This browser could not save palettes. No changes were saved.");}
+  shelf=next;render(selected);
+ };
+ try{const stored=localStorage.getItem(key);if(stored!==null)shelf=decode(stored);}
+ catch{tell("Saved palettes could not be read. You can still compare themes.");}
+ render();
+ const current=()=>{
+  if(draft)throw Error("Generate the draft first so edits aren't lost.");
+  return themeFragment(currentTheme,currentEffects,advanced);
+ };
+ box.addEventListener("click",e=>{
+  const op=e.target.closest?.("button[data-shelf]")?.dataset.shelf;if(!op)return;
+  try{
+   const index=items.value===""?-1:Number(items.value), selected=shelf[index];
+   if(op==="save"){
+    const theme=current(), label=name.value.trim();
+    if(!validName(label)){name.focus();throw Error("Enter a palette name (1–48 characters).");}
+    const existing=shelf.findIndex(x=>x.name===label&&x.theme===theme);
+    if(existing>=0){render(existing);tell("This palette is already saved.");return;}
+    write([...shelf,{name:label,theme}],shelf.length);tell("Palette saved in this browser.");
+   }else if(op==="load"&&selected){
+    current();applyFragment(readThemeFragment(selected.theme));slots=null;render(index);tell("Saved palette loaded.");
+   }else if(op==="remove"&&selected){
+    write(shelf.filter((_,i)=>i!==index));tell("Palette removed from this browser.");
+   }else if(op==="pin"){
+    slots={A:current(),B:null};showing="B";render();tell("A pinned. Edit B, then switch to A.");
+   }else if(op==="switch"&&slots){
+    const next=showing==="A"?"B":"A", outgoing=current(), incoming=slots[next];
+    if(incoming){applyFragment(readThemeFragment(incoming));slots[showing]=outgoing;showing=next;render();tell("Showing "+showing+".");}
+   }else if(op==="backup"){
+    const href=URL.createObjectURL(new Blob([encode(shelf)],{type:"application/json"}));
+    const link=document.createElement("a");link.href=href;link.download="afterglow-palettes.json";
+    document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(href),1000);tell("Ready to save afterglow-palettes.json.");
+   }
+  }catch(error){tell(error.message);}
+ });
+ file.addEventListener("change",async()=>{
+  const f=file.files?.[0];if(!f)return;
+  try{
+   if(f.size>bytes)throw Error("Backup is too large.");
+   const restored=decode(await f.text());
+   const next=distinct([...shelf,...restored]);
+   const added=next.length-shelf.length;
+   if(added)write(next);
+   tell(added?"Restored "+added+" palette"+(added===1?".":"s."):(restored.length?"These palettes are already saved.":"No palettes in this backup."));
+  }catch(error){tell(error instanceof SyntaxError?"Backup is not valid JSON.":error.message);}
+  finally{file.value="";}
+ });
+}
+const paletteShelf=document.querySelector?.("#palette-shelf");
+if(paletteShelf)initPaletteShelf(paletteShelf);
+
 const previewJump=document.querySelector?.(".mobile-preview");
 previewJump?.addEventListener("click",event=>{
  if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
