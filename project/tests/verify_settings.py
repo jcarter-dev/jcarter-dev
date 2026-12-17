@@ -126,17 +126,33 @@ def run(out, executable, jdk, legacy):
                     assert page.locator("#"+effect).is_checked() == old.locator("#"+effect).is_checked()
                 old.close()
                 print("PASS original 1.0 release share URL restores its colors and effects", flush=True)
+            hosted = browser.new_page(accept_downloads=True)
+            website = "https://jcarter-dev.github.io/jcarter-dev/"
+            app_file = HERE.parents[1] / "docs/index.html"
+            hosted.route(website + "**", lambda route: route.fulfill(path=app_file, content_type="text/html"))
+            response = hosted.goto(website)
+            save = hosted.get_by_role("link", name="Save Afterglow itself for offline use (.html)")
+            expect(save).to_be_visible()
+            expect(save).to_have_attribute("href", "index.html")
+            expect(save).to_have_attribute("download", "afterglow.html")
+            downloaded = out / "afterglow.html"
+            downloaded.write_bytes(response.body())
+            assert downloaded.read_bytes() == app_file.read_bytes()
+            hosted.close()
             offline = browser.new_context(offline=True, viewport={"width":390, "height":950}, accept_downloads=True)
             file_page = offline.new_page()
-            file_page.goto((HERE.parents[1] / "docs/index.html").as_uri())
+            file_page.goto(downloaded.as_uri())
+            expect(file_page.locator("#offline-download")).to_have_count(0)
             file_page.get_by_role("button", name="Vaporwave", exact=True).click()
+            file_page.locator("#share").click()
+            assert file_page.locator("#theme-link").input_value().startswith(website + "#theme=1.")
             expect(file_page.locator("#download-palette")).to_be_hidden()
             file_page.get_by_text("Use in an existing Swing app", exact=True).click()
             with file_page.expect_download() as event:
                 file_page.locator("#download-palette").click()
             assert event.value.suggested_filename == "AfterglowPalette.java"
             offline.close()
-            print("PASS offline file launch and palette download", flush=True)
+            print("PASS hosted-only save link, saved HTML has no duplicate link, share link and Java export while offline", flush=True)
             cfg_screenshots = out / "studio"
             cfg_screenshots.mkdir(exist_ok=True)
             page.goto(url)
