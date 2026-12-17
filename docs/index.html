@@ -57,7 +57,10 @@ input:focus-visible,button:focus-visible,textarea:focus-visible,summary:focus-vi
 </div>
 <div class="row"><button class="sample" id="settings-apply" type="button">Apply</button><button type="button" disabled>Reset (unavailable)</button></div>
 <p role="status" id="settings-status"></p>
-</div></div></div><div id="swatches" class="swatches" aria-label="Generated colors"></div><div class="row"><button class="primary" type="button" id="download">Download ThemePreview.java</button><button type="button" id="copy">Copy Java</button><button type="button" id="download-palette">Download Swing palette helper</button><button type="button" id="share">Copy theme link</button></div><p class="muted">The palette helper applies these three colors to an existing Swing panel. CRT, glow and gradients stay in the standalone example.</p><input type="url" id="theme-link" readonly hidden aria-label="Theme link"><p id="export-status" class="muted" role="status"></p><details><summary>See Java source</summary><pre id="code"></pre></details></section></div><p class="muted" style="margin-top:1rem"><a href="index.html" download="afterglow.html" style="color:#8de5d1">Download an offline copy</a></p></main>
+</div></div></div><div id="swatches" class="swatches" aria-label="Generated colors"></div><div class="row"><button class="primary" type="button" id="download" aria-describedby="demo-purpose">Download runnable demo</button><button type="button" id="copy">Copy demo code</button><button type="button" id="share">Copy theme link</button></div><p class="muted" id="demo-purpose">Try your colors and effects in a standalone Java Settings window.</p><input type="url" id="theme-link" readonly hidden aria-label="Theme link"><details id="existing-app"><summary>Use in an existing Swing app</summary>
+<p class="muted" id="helper-purpose">Add just the colors to a Swing app you already have. Glow, gradients, and scanlines stay in the demo.</p>
+<div class="row"><button type="button" id="download-palette" aria-describedby="helper-purpose">Download Swing palette helper</button></div></details>
+<p id="export-status" class="muted" role="status"></p><details><summary>See demo source</summary><pre id="code"></pre></details></section></div><p class="muted" style="margin-top:1rem"><a href="index.html" download="afterglow.html" style="color:#8de5d1">Download an offline copy</a></p></main>
 <script id="engine">
 "use strict";
 const COLORS={black:"#000000",white:"#ffffff",navy:"#14213d",amber:"#fca311",slate:"#334155",graphite:"#262b33",teal:"#14b8a6",cyan:"#22d3ee",blue:"#3b82f6",red:"#ef4444",green:"#22c55e",lime:"#a3e635",orange:"#f97316",peach:"#ffb38a",gold:"#eab308",yellow:"#facc15",purple:"#a855f7",violet:"#8b5cf6",pink:"#ec4899",magenta:"#d946ef",brown:"#855c43",cream:"#fff4dc",gray:"#6b7280",grey:"#6b7280",lavender:"#c4b5fd",forest:"#14532d",maroon:"#7f1d1d",mint:"#6ee7b7",indigo:"#4f46e5"};
@@ -317,7 +320,7 @@ by("download-palette").addEventListener("click",()=>{
  const a=document.createElement("a");
  a.href=uri;a.download="AfterglowMetalPalette.java";document.body.append(a);a.click();a.remove();
  setTimeout(()=>URL.revokeObjectURL(uri),1000);
- by("export-status").textContent="Palette helper prepared. The sample effects are not part of this helper.";
+ by("export-status").textContent="Palette helper prepared.";
 });
 by("copy").addEventListener("click",async()=>{
  try{await navigator.clipboard.writeText(source);by("export-status").textContent="Java source copied.";}

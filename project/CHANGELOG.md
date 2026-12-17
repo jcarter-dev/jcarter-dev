@@ -1,5 +1,9 @@
 # Afterglow changelog
 
+## Live demo updates
+
+- Labeled the runnable demo and grouped the colors-only helper under **Use in an existing Swing app**. The exported Java files and shared links are unchanged.
+
 ## 1.1.0
 
 - Replaced the color sampler with an interactive General and Appearance Settings preview in the browser and runnable Swing export.
