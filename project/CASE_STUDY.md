@@ -16,13 +16,17 @@ When I came back to it, I wanted two things: the colors should match, and the Ja
 
 A palette can look good on one button and still be hard to read in a form. I used a small Settings window to put the same colors on tabs, text fields, checkboxes, and disabled controls in both the browser and the Java export. The second export is a palette helper for applying the colors to an existing Swing form without replacing its behavior.
 
+## Comparing and revisiting palettes
+
+The next step was making it easier to judge a theme before exporting it. I added contrast warnings, button-state examples, A/B comparison, and a local palette shelf. The optional whole-studio view applies the palette to the editor without changing the exported Java files.
+
 ## Usage
 
 The [quick start](README.md) covers exact colors, share links, the runnable example, and applying a palette in an existing app.
 
 ## Verification
 
-The [1.0 release](https://github.com/jcarter-dev/jcarter-dev/releases/tag/afterglow-v1.0.0) passed 11 regression checks and three headless Java renders. For 1.1, the [release checks](VERIFICATION.md) cover keyboard navigation, share-link restoration, both export types, and whether the palette helper leaves an existing form's callbacks and control state intact.
+The [1.0 release](https://github.com/jcarter-dev/jcarter-dev/releases/tag/afterglow-v1.0.0) passed 11 regression checks and three headless Java renders. The [1.2 release checks](VERIFICATION.md) cover keyboard navigation, old share links, both Java exports, palette backup and restore, and whether whole-studio styling leaves the exported files unchanged.
 
 ## Known limitations
 

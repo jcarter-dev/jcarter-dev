@@ -2,7 +2,7 @@
 
 Design a Java Swing palette in the browser. Test it on a small Settings window, then download a runnable demo or apply the colors to an existing Swing app.
 
-[Live demo](https://jcarter-dev.github.io/jcarter-dev/) · [Offline release](https://github.com/jcarter-dev/jcarter-dev/releases/tag/afterglow-v1.1.0) · [Case study](CASE_STUDY.md) · [Changelog](CHANGELOG.md)
+[Live demo](https://jcarter-dev.github.io/jcarter-dev/) · [Offline release](https://github.com/jcarter-dev/jcarter-dev/releases/tag/afterglow-v1.2.0) · [Case study](CASE_STUDY.md) · [Changelog](CHANGELOG.md)
 
 ## Quick start
 
@@ -11,7 +11,7 @@ Design a Java Swing palette in the browser. Test it on a small Settings window, 
 3. Choose **Copy theme link** to share the three colors and effect switches. Links also preserve custom text colors, effect intensities and density when changed. Older links still work with automatic text colors and default amounts. Links do not include your prompt, saved palette names, sample form values, or selected tab.
 4. Choose **Download runnable demo** to get `ThemePreview.java`. With a Java 11+ JDK, open a terminal in the download folder and run `java ThemePreview.java`. Use `java ThemePreview.java --check` to exercise and paint both tabs without a window. Open **View or copy demo code** if you want the source on the page.
 
-For the current studio offline, use **Save Afterglow itself for offline use (.html)** at the bottom of the live demo. Open the downloaded HTML in your browser. A versioned ZIP of 1.1.0 remains available on the release page.
+For the current studio offline, use **Save Afterglow itself for offline use (.html)** at the bottom of the live demo. Open the downloaded HTML in your browser. For a versioned offline copy, grab the ZIP on the 1.2.0 release page and open `afterglow.html`.
 
 ## Fine-tune and compare
 

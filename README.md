@@ -22,7 +22,7 @@ I study Computer Science at Fayetteville State University and earned my A.A.S. i
 
 **[Demo](https://jcarter-dev.github.io/jcarter-dev/)** · [Source](docs/index.html) · [Screenshot](assets/afterglow-interface-desktop.webp) · [Case study](project/CASE_STUDY.md)
 
-Try a color palette on an interactive Settings window, then export a runnable Swing example or a palette helper for an existing app. No account needed. [Download the offline release](https://github.com/jcarter-dev/jcarter-dev/releases/tag/afterglow-v1.1.0).
+Try a color palette on an interactive Settings window, then export a runnable Swing example or a palette helper for an existing app. No account needed. [Download the offline release](https://github.com/jcarter-dev/jcarter-dev/releases/tag/afterglow-v1.2.0).
 
 [![Afterglow’s Vaporwave palette and interactive Settings preview](assets/afterglow-profile.webp)](assets/afterglow-interface-desktop.webp)
 
