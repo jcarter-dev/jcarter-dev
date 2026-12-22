@@ -42,13 +42,13 @@ extra/              Greg tribute and safe palette import
 studio.test.cjs     Room and application-state tests
 ```
 
-The city, CRT and desk are WebGL geometry with procedural facade shading, transparent rain, approximated atmospheric fog, material highlights and animated vehicle meshes. The lighting/reflections are artistically approximated, not ray-traced or photorealistic. The renderer caps pixel density and animation rate, supports reduced motion, pauses when hidden, and falls back to an original illustration if WebGL fails.
+The city, CRT and desk are WebGL geometry with procedural facade shading, transparent rain, approximated atmospheric fog, material highlights and animated vehicle meshes. The lighting/reflections are artistically approximated, not ray-traced or photorealistic. The renderer adapts pixel density downward when frame delivery is slow, uses paced animation, supports reduced motion, pauses when hidden, and falls back to an original illustration if WebGL fails.
 
 Original code and geometry were created under my project direction through AI-assisted development with ATHENA. The AUREL miniature uses code from my separate [AUREL project](https://github.com/jcarter-dev/aurel-3d). Greg's collaborative history credits Max and [the original project](https://github.com/MaxCaytonFTCC/Dataman). No third-party artwork, commercial recordings, external fonts, analytics or remote model calls are bundled. Approximate ORBITAL facts cite NASA; its scale and atmosphere controls are illustrative.
 
 ## Verification
 
-See [testing notes](TESTING.md), the [mobile screenshot](screenshots/studio-2089-mobile.webp), [SYNTH documentation](synth/README.md) and [extra modules](extra/README.md).
+See [testing notes](TESTING.md), the [mobile screenshot](screenshots/studio-2089-mobile.webp), [CRT desktop screenshot](screenshots/studio-2089-crt.webp), [SYNTH documentation](synth/README.md) and [extra modules](extra/README.md).
 
 ```sh
 node --test studio.test.cjs orbital/orbital.test.cjs extra/*.test.cjs synth/tests/synth.test.cjs
