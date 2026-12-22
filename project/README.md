@@ -42,4 +42,4 @@ See [release verification](VERIFICATION.md) for test commands, tested configurat
 - Named-color parsing is deterministic and limited. Use hex values for exact colors.
 - The web preview and Swing example share a palette and controls, not a renderer. Native focus, sizing, window chrome, and custom look-and-feel delegates can differ. The helper was tested with Swing’s built-in Metal look and feel; it does not force Metal or promise the same result with other look and feels. Older exports named `AfterglowMetalPalette.java` still work unchanged. Use the corresponding class name for whichever file you downloaded.
 
-[Desktop screenshot](../assets/afterglow-interface-desktop.webp) · [Phone-width screenshot](../assets/afterglow-interface-mobile.webp)
+[Desktop screenshot](../assets/afterglow-studio-desktop.webp) · [Phone-width screenshot](../assets/afterglow-interface-mobile.webp)
