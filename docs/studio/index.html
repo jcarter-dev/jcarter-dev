@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111719">
+<title>JXSH Studio | A room with a view</title>
+<meta name="description" content="Explore an interactive 3D creative workspace. Boot the vintage computer and discover the JXSH portfolio.">
+<link rel="stylesheet" href="style.css?v=1"><link rel="stylesheet" href="immersive.css?v=1">
+</head>
+<body>
+<header class="topbar"><a class="skip" href="#roomToolsToggle">Skip to controls</a><div class="identity"><div class="eyebrow"><span class="brandmark">JXSH</span><span>Interactive portfolio</span></div><h1>STUDIO<span> / 01</span></h1></div><p class="top-tag">NIGHT SHIFT / 2089<br><span>JXSH CITY STUDIO</span></p><div class="hud-actions"><button id="hintsToggle" class="hud-button" aria-pressed="false">Hints</button><button id="roomToolsToggle" class="hud-button" aria-expanded="false" aria-controls="controls">Room</button><button id="projectsToggle" class="hud-button" aria-expanded="false" aria-controls="projectsPanel">Projects ↗</button><a class="outline" href="https://github.com/jcarter-dev">GitHub ↗</a></div></header>
+<main>
+<section class="scene-shell" aria-label="Interactive virtual studio">
+<div class="scene-head"><div><p class="eyebrow section-label">A ROOM WITH A VIEW</p><h2>Make yourself <br><em>at home.</em></h2><p>Take a look around. The computer is yours to explore.</p></div><div class="scene-label"><span class="dot"></span><span id="renderStatus" role="status">LOADING ROOM</span></div></div>
+<div id="stage" class="stage">
+<img id="fallback" src="room.svg" alt="Illustrated studio with a vintage computer, desk lamp, stereo and art wall">
+<canvas id="room" tabindex="0" aria-label="Futuristic 3D studio. Drag to look around or use arrow keys. Plus and minus zoom, Home resets. Click objects to interact."></canvas>
+<div class="scene-grain" aria-hidden="true"></div>
+<div id="hotspots" class="hotspots" aria-label="Interactive room objects">
+<button class="pin" id="pin-computer" aria-label="01 Boot computer" data-action="computer"><span>01</span><b>Boot computer</b></button>
+<button class="pin" id="pin-lamp" aria-label="02 Desk light" data-action="lamp"><span>02</span><b>Desk light</b></button>
+<button class="pin" id="pin-radio" aria-label="03 Ambient radio" data-action="radio"><span>03</span><b>Ambient radio</b></button>
+<button class="pin" id="pin-art" aria-label="04 AUREL display" data-action="gallery"><span>04</span><b>AUREL display</b></button>
+<button class="pin" id="pin-synth" aria-label="05 SYNTH" data-app="synth"><span>05</span><b>SYNTH</b></button>
+<button class="pin" id="pin-greg" aria-label="06 Greg the Oracle" data-app="greg"><span>06</span><b>Greg</b></button>
+<button class="pin" id="pin-orbital" aria-label="07 ORBITAL" data-app="orbital"><span>07</span><b>ORBITAL</b></button>
+<button class="pin" id="pin-odysseus" aria-label="08 Project ODYSSEUS" data-action="odysseus"><span>08</span><b>ODYSSEUS</b></button>
+</div>
+<div class="stage-corner"><span class="corner-cross">+</span><span>DRAG TO EXPLORE</span></div>
+<div class="camera-tools" aria-label="Camera controls"><button id="zoomOut" aria-label="Zoom out">−</button><button id="zoomIn" aria-label="Zoom in">+</button><button id="reset" aria-label="Reset camera">↺</button></div>
+</div>
+<div class="immersive-boot"><button class="primary" data-action="computer"><span class="power-symbol">⏻</span> Boot terminal</button><p class="boot-hint">Drag to explore · Tap objects</p></div><div id="controls" class="controlbar" inert><button class="primary" data-action="computer"><span class="power-symbol">⏻</span> Boot the computer</button><button class="utility" data-action="lamp" id="lampButton" aria-pressed="true"><span class="icon">✺</span> Light <span class="small-state" id="lampState">ON</span></button><button class="utility" data-action="radio" id="radioButton" aria-pressed="false"><span class="icon">♫</span> Radio <span class="small-state" id="radioState">OFF</span></button><button class="utility" data-action="gallery"><span class="icon">◇</span> Gallery</button><button class="utility" id="viewButton" aria-pressed="false">⌖ Desk view</button><button class="utility" id="motionButton" aria-pressed="true">Motion on</button><label class="quality-control">Quality <select id="quality"><option value="auto">Auto</option><option value="eco">Eco</option><option value="high">High</option></select></label><label class="volume-control">Room light <input id="roomLight" type="range" min="30" max="130" value="100" aria-label="Room light level"></label><label class="volume-control">Radio volume <input id="volume" type="range" min="0" max="100" value="35" aria-label="Ambient radio volume"></label></div>
+<div id="holoPanel" class="holo-panel" hidden><div><strong>AUREL miniature</strong><span>Pick a form and a surface.</span></div><label>Form <select id="holoForm"><option value="entangle">Entangle</option><option value="threshold">Threshold</option><option value="resonance">Resonance</option></select></label><label>Material <select id="holoMaterial"><option value="chrome">Chrome</option><option value="copper" selected>Copper</option><option value="violet">Violet</option><option value="obsidian">Obsidian</option></select></label><button class="utility" data-app="aurel">Full exhibition ↗</button><button class="utility" id="closeHolo" aria-label="Close miniature controls">✕</button></div><p class="stage-note" id="message" role="status">2089 / NIGHT SHIFT</p>
+</section>
+<section id="projectsPanel" class="project-strip" aria-label="Explore projects" inert><div class="strip-head"><span>THE WORK</span><span>07 / PROJECTS + EASTER EGG</span></div><div class="cards"><button data-app="afterglow"><span class="app-glyph purple">✳</span><span><strong>Afterglow</strong><small>Palette studio</small></span><span class="arrow">↗</span></button><button data-app="aurel"><span class="app-glyph gold">◇</span><span><strong>AUREL</strong><small>3D exhibition</small></span><span class="arrow">↗</span></button><button data-app="java"><span class="app-glyph ivory">{ }</span><span><strong>Java Workbench</strong><small>Compiler diagnostics</small></span><span class="arrow">↗</span></button><button data-app="linux"><span class="app-glyph green">$_</span><span><strong>Linux Lab</strong><small>Command practice</small></span><span class="arrow">↗</span></button><button data-app="orbital"><span class="app-glyph blue">◎</span><span><strong>ORBITAL</strong><small>Explore the solar system</small></span><span class="arrow">↗</span></button><button data-app="synth"><span class="app-glyph amber">♫</span><span><strong>SYNTH</strong><small>Play the synthesizer</small></span><span class="arrow">↗</span></button><button data-app="greg"><span class="app-glyph amber">±</span><span><strong>Greg the Oracle</strong><small>Collaborative project</small></span><span class="arrow">↗</span></button><button data-action="odysseus"><span class="app-glyph green">◈</span><span><strong>ODYSSEUS</strong><small>Under development</small></span><span class="arrow">↗</span></button></div></section>
+</main>
+<footer><span>JXSH · 2026</span><span>Built with HTML, CSS, JavaScript &amp; WebGL. No trackers.</span></footer>
+<dialog id="desktopDialog" aria-label="JXSH studio desktop">
+<div class="crt-cabinet">
+<div class="crt-top"><span><span class="crt-led"></span> JXSH / PERSONAL COMPUTER</span><button id="closeDesktop" aria-label="Return to room">✕</button></div>
+<div class="crt-screen">
+<div id="boot" class="boot" role="status"><p>JXSH SYSTEMS<span class="blink">_</span></p><pre id="bootText">INITIALIZING ...</pre><button id="skipBoot">Continue to desktop →</button></div>
+<div id="desktop" class="desktop" hidden>
+<div class="desktop-title"><span>JXSH<span class="muted-crt"> / STUDIO OS</span></span><span id="deskClock"></span></div>
+<div class="desk-content">
+<div id="homeDesktop" class="home-desktop">
+<div class="desk-brand"><p>WORKSTATION 01</p><h2>Welcome <br>to the studio.</h2><p>Open a project, run the terminal, or return to the room.</p></div>
+<div class="desk-apps" aria-label="Applications">
+<button data-app="afterglow"><span class="app-glyph purple">✳</span><strong>Afterglow</strong><small>Theme generator</small></button>
+<button data-app="aurel"><span class="app-glyph gold">◇</span><strong>AUREL</strong><small>3D exhibition</small></button>
+<button data-app="java"><span class="app-glyph ivory">{ }</span><strong>Java Workbench</strong><small>Compiler diagnostics</small></button>
+<button data-app="linux"><span class="app-glyph green">$_</span><strong>Linux Lab</strong><small>Command practice</small></button>
+<button data-app="orbital"><span class="app-glyph blue">◎</span><strong>ORBITAL</strong><small>Planetarium</small></button>
+<button data-app="synth"><span class="app-glyph amber">♫</span><strong>SYNTH</strong><small>Virtual instrument</small></button>
+<button data-app="greg"><span class="app-glyph amber">±</span><strong>Greg the Oracle</strong><small>Collaborative history</small></button>
+<button id="terminalButton"><span class="app-glyph green"> &gt;_ </span><strong>Terminal</strong><small>Local commands</small></button>
+<a href="https://github.com/jcarter-dev" target="_blank" rel="noopener noreferrer"><span class="app-glyph ivory">↗</span><strong>Portfolio</strong><small>GitHub profile</small></a>
+</div>
+</div>
+<section id="appWindow" class="app-window" hidden aria-label="Opened application">
+<div class="window-title"><strong id="appTitle"></strong><div><a id="externalApp" target="_blank" rel="noopener noreferrer">Open full page ↗</a><button id="closeApp" aria-label="Close application">✕</button></div></div>
+<div id="appFrameWrap" class="frame-wrap"></div><p class="app-notice">Live public application · Opens only after selection. If embedding is unavailable, use Open full page.</p>
+</section>
+<section id="terminalWindow" class="terminal-window" hidden aria-label="Studio terminal"><div class="window-title"><strong>JXSH Terminal</strong><button id="closeTerminal" aria-label="Close terminal">✕</button></div><div id="terminalLog" class="terminal-log" role="log" aria-live="polite"></div><form id="terminalForm"><label for="terminalInput">jxsh:~$</label><input id="terminalInput" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80" aria-label="Terminal command"><button type="submit">Run</button></form><p>Simulated local terminal. No operating-system access.</p></section>
+<section id="settingsWindow" class="terminal-window" hidden aria-label="Desktop appearance"><div class="window-title"><strong>Studio appearance</strong><button id="closeSettings" aria-label="Close settings">✕</button></div><div class="settings-content"><h3>CRT display</h3><label>Scanlines <input type="range" id="scanlines" min="0" max="100" value="18"></label><label>Phosphor glow <input type="range" id="phosphor" min="0" max="100" value="35"></label><label>Screen curvature <input type="range" id="curvature" min="0" max="100" value="40"></label><h3>Afterglow palettes</h3><p>Import a local Afterglow palette backup to change this desktop only. No data leaves your browser.</p><input type="file" id="paletteFile" accept="application/json,.json"><label>Palette <select id="paletteSelect" disabled><option value="">Select imported palette</option></select></label><p id="paletteStatus" role="status"></p><button id="resetAppearance">Restore default appearance</button></div></section></div><div class="taskbar"><button id="startButton">▣ Studio</button><button id="settingsButton">⚙ Appearance</button><button data-app="screensaver">◎ Screen saver</button><button id="powerOff">⏻ Room</button><span>LOCAL SESSION</span></div>
+</div></div>
+<div class="crt-bottom"><span>STUDIO / 01</span><span class="vents">▰ ▰ ▰ ▰</span><span>POWER <i></i></span></div>
+</div>
+</dialog>
+<noscript><p>JavaScript is required for the interactive room. Visit the portfolio at <a href="https://github.com/jcarter-dev">GitHub</a>.</p></noscript>
+<script src="extra/palette.js"></script><script src="aurel-geometry.js"></script><script src="city.js"></script><script src="scene.js?v=2"></script><script src="app.js?v=2"></script>
+</body></html>

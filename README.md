@@ -16,6 +16,16 @@ I study Computer Science at Fayetteville State University and earned my A.A.S. i
 
 **Project ODYSSEUS** (in development, private repo) is my local-first AI and computing project. I’m exploring how to run AI locally, save memory, coordinate tasks across devices, and share work across the hardware I already have, with privacy in mind.
 
+## Interactive portfolio
+
+### JXSH Studio / 01 — 2089
+
+**[Enter the studio](https://jcarter-dev.github.io/jcarter-dev/studio/)** · [Source](docs/studio/) · [Screenshot](docs/studio/screenshots/studio-2089-desktop.webp) · [Testing](docs/studio/TESTING.md)
+
+Explore a futuristic 3D workstation, boot its interactive CRT desktop, play a synthesizer, and discover the portfolio through its objects. The scene, skyline and hologram render in real time with WebGL.
+
+[![JXSH Studio 2089 workstation](docs/studio/screenshots/studio-2089-desktop.webp)](https://jcarter-dev.github.io/jcarter-dev/studio/)
+
 ## Live projects
 
 ### Afterglow

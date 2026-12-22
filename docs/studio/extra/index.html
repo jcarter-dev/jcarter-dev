@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#29251b">
+<title>Greg the Oracle | JXSH Studio</title>
+<link rel="stylesheet" href="greg.css">
+</head>
+<body>
+<header class="page-head">
+ <div class="eyebrow"><span class="brandmark">JXSH</span><span>Studio Archives / 01</span></div>
+ <a href="https://github.com/jcarter-dev" target="_blank" rel="noopener noreferrer">Portfolio ↗</a>
+</header>
+<main>
+ <section class="archive-intro">
+ <p class="eyebrow stamp">FROM THE ARCHIVE · CLASSROOM COLLABORATION</p>
+ <h1>Meet the<br><em>Oracle.</em></h1>
+ <p class="lede">A little yellow calculator, a first collaboration, and a love of making old technology feel new.</p>
+ <div class="archive-note">
+  <span class="eyebrow">Greg the Oracle</span>
+  <p>My first collaborative software project and first substantial frontend design project. Max and I built a math practice app for class. I designed and built its calculator interface, drawing inspiration from the chunky keys and green display of the vintage Dataman electronic calculator.</p>
+  <p class="credits">Frontend: Josh Carter · Collaboration: Max Cayton</p>
+  <div class="links"><a href="https://github.com/MaxCaytonFTCC/Dataman" target="_blank" rel="noopener noreferrer">Original repository ↗</a><a href="https://github.com/jcarter-dev#greg-the-oracle" target="_blank" rel="noopener noreferrer">Original screenshot ↗</a></div>
+ </div>
+ <p class="disclosure">The calculator here is a new, independently built browser tribute, not the original application's backend. The history and repository remain the original collaborators' work.</p>
+ </section>
+ <section class="workbench" aria-label="Interactive math practice calculator">
+  <div class="calculator">
+   <div class="fastener top-left"></div><div class="fastener top-right"></div>
+   <div class="calculator-label"><span>GREG</span><span class="oracle">ORACLE</span><span class="model">STUDIO EDITION</span></div>
+   <div class="screen-housing">
+    <div class="screen"><span class="screen-eyebrow"><span id="modeLabel">MIXED PRACTICE</span><span id="counter">00 ✓ / 00</span></span>
+     <div class="problem" id="problem" role="status" aria-live="polite"></div>
+     <div class="answer-line" aria-label="Current answer"><span>ANS &gt;</span><strong id="answer">_</strong></div>
+     <p id="feedback" class="feedback" role="status" aria-live="polite">Enter your answer, then CHECK.</p>
+    </div>
+   </div>
+   <div class="controls"><div class="mode-control"><label for="mode">MODE</label><select id="mode"><option value="mixed">Mixed</option><option value="add">Addition</option><option value="subtract">Subtraction</option><option value="multiply">Multiplication</option></select></div><button type="button" class="function" id="newProblem" title="New question">NEW</button></div>
+   <div class="keys" role="group" aria-label="Calculator keys">
+    <button type="button" data-digit="7">7</button><button type="button" data-digit="8">8</button><button type="button" data-digit="9">9</button>
+    <button type="button" data-digit="4">4</button><button type="button" data-digit="5">5</button><button type="button" data-digit="6">6</button>
+    <button type="button" data-digit="1">1</button><button type="button" data-digit="2">2</button><button type="button" data-digit="3">3</button>
+    <button type="button" class="function" id="backspace" aria-label="Erase last digit">⌫</button><button type="button" data-digit="0">0</button><button type="button" class="function clear" id="clear">CLR</button>
+    <button type="button" id="check" class="check" aria-label="Check answer">CHECK / ENTER <span>↵</span></button>
+   </div>
+   <div class="bottom-label"><span>● POWER ON</span><span>WEB / LOCAL</span></div>
+   <div class="fastener bottom-left"></div><div class="fastener bottom-right"></div>
+  </div>
+  <p class="keyboard-hint">Touch the keys, or type digits on your keyboard. Enter checks; Backspace erases; Esc clears.</p>
+ </section>
+</main>
+<footer><span>JXSH · Studio Archives</span><span>Local math practice · No data collected</span></footer>
+<script src="greg.js"></script>
+</body></html>

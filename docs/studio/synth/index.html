@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#242723">
+<title>SYNTH / 01 | JXSH sound instrument</title>
+<meta name="description" content="An analog-inspired, playable browser synthesizer with a sixteen-step sequencer.">
+<link rel="stylesheet" href="style.css">
+<script src="logic.js" defer></script><script src="audio.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<header class="top">
+ <div class="brand"><div class="eyebrow"><span class="brandmark">JXSH</span><span>Sound instrument</span></div><h1>SYNTH <span>/ 01</span></h1></div>
+ <div class="serial"><span>ANALOG INSPIRED</span><span>POLYPHONIC · 16 STEP</span></div>
+ <a class="back" href="../">← Studio</a>
+</header>
+<main>
+<section class="instrument" aria-label="Synthesizer control panel">
+ <div class="screw tl"></div><div class="screw tr"></div><div class="screw bl"></div><div class="screw br"></div>
+ <div class="topplate">
+  <div class="intro"><p class="overline">SOUND LAB / MODEL 01</p><h2>Make <br><em>some noise.</em></h2><p>Two oscillators. Your imagination.</p></div>
+  <div class="display"><div class="screenTop"><span><i id="led"></i> <strong id="audioStatus">POWER OFF</strong></span><span id="noteDisplay">READY</span></div><canvas id="scope" width="720" height="150" aria-label="Audio waveform visualization"></canvas><div class="screenBottom"><span id="waveDisplay">SAWTOOTH / TRIANGLE</span><span id="voiceDisplay">00 VOICES</span></div></div>
+  <div class="power"><button id="power" class="power-switch" type="button" aria-pressed="false"><span aria-hidden="true">⏻</span> <strong id="powerLabel">Power on</strong></button><button id="panic" class="panic" type="button">■ Panic / stop</button><span class="tiny">Sound starts only after power on.</span></div>
+ </div>
+ <div class="divider"><span>01 / SIGNAL</span><span>OSC → FILTER → AMP → FX</span></div>
+ <div class="modules">
+  <section class="module osc"><div class="module-title"><span>01</span><h3>Oscillators</h3></div>
+   <div class="wave-controls"><label>OSC A<select id="waveA"><option value="sawtooth">Sawtooth</option><option value="triangle">Triangle</option><option value="square">Square</option><option value="sine">Sine</option></select></label><label>OSC B<select id="waveB"><option value="triangle">Triangle</option><option value="sawtooth">Sawtooth</option><option value="square">Square</option><option value="sine">Sine</option></select></label></div>
+   <div class="knobs"><div class="knob" data-knob="mix"><span class="dial"></span><label for="mix">OSC B mix</label><output id="mixValue"></output><input type="range" id="mix" min="0" max="100" value="25"></div><div class="knob" data-knob="tune"><span class="dial"></span><label for="tune">OSC B tune</label><output id="tuneValue"></output><input type="range" id="tune" min="-12" max="12" value="-12"></div></div>
+  </section>
+  <section class="module filter"><div class="module-title"><span>02</span><h3>Low-pass filter</h3></div><div class="knobs"><div class="knob" data-knob="cutoff"><span class="dial"></span><label for="cutoff">Cutoff</label><output id="cutoffValue"></output><input type="range" id="cutoff" min="0" max="100" value="64"></div><div class="knob" data-knob="resonance"><span class="dial"></span><label for="resonance">Resonance</label><output id="resonanceValue"></output><input type="range" id="resonance" min="0" max="100" value="17"></div></div><p class="module-note">Sculpt the tone from warm and soft to bright and sharp.</p></section>
+  <section class="module envelope"><div class="module-title"><span>03</span><h3>Amplitude</h3></div><div class="knobs four"><div class="knob" data-knob="attack"><span class="dial"></span><label for="attack">Attack</label><output id="attackValue"></output><input type="range" id="attack" min="0" max="100" value="6"></div><div class="knob" data-knob="decay"><span class="dial"></span><label for="decay">Decay</label><output id="decayValue"></output><input type="range" id="decay" min="0" max="100" value="35"></div><div class="knob" data-knob="sustain"><span class="dial"></span><label for="sustain">Sustain</label><output id="sustainValue"></output><input type="range" id="sustain" min="0" max="100" value="65"></div><div class="knob" data-knob="release"><span class="dial"></span><label for="release">Release</label><output id="releaseValue"></output><input type="range" id="release" min="0" max="100" value="38"></div></div></section>
+  <section class="module fx"><div class="module-title"><span>04</span><h3>Space / level</h3></div><div class="knobs"><div class="knob" data-knob="delay"><span class="dial"></span><label for="delay">Echo mix</label><output id="delayValue"></output><input type="range" id="delay" min="0" max="100" value="15"></div><div class="knob" data-knob="volume"><span class="dial"></span><label for="volume">Volume</label><output id="volumeValue"></output><input type="range" id="volume" min="0" max="100" value="42"></div></div><p class="module-note">Start low. Control your device volume too.</p></section>
+ </div>
+ <div class="divider keyboard-head"><span>02 / KEYBED <b id="octaveDisplay">C4—C6</b></span><span><button id="octaveDown" type="button" aria-label="Transpose down an octave">− OCT</button><button id="octaveUp" type="button" aria-label="Transpose up an octave">+ OCT</button></span></div>
+ <div class="keyboard-wrap"><div id="keyboard" class="keyboard" aria-label="Two octave piano keyboard"></div></div>
+ <div class="key-caption"><span><kbd>A</kbd>–<kbd>K</kbd> / first octave · white &amp; black keys · click, touch, or computer keyboard</span><span>Release keys to stop playing.</span></div>
+</section>
+<section class="sequencer" aria-label="Sixteen step sequencer">
+ <div class="seq-header"><div><p class="overline">PATTERN ENGINE / 16 STEPS</p><h2>Sequence <em>01</em></h2></div><div class="transport"><button id="play" type="button"><span aria-hidden="true">▶</span> Play</button><button id="stop" type="button"><span aria-hidden="true">■</span> Stop</button><label for="tempo">Tempo <output id="tempoValue">112 BPM</output><input id="tempo" type="range" min="55" max="180" value="112"></label></div></div>
+ <p class="seq-help">Light a step to play it. Pick its pitch with the selector. Tap Preset to restore the original pattern.</p>
+ <div id="steps" class="steps"></div>
+ <div class="seq-footer"><span id="seqStatus" role="status">STOPPED · 4 BEATS / 16 NOTES</span><div><button id="preset" type="button">Preset</button><button id="clear" type="button">Clear</button><button id="mutate" type="button">New pattern</button></div></div>
+</section>
+</main>
+<footer><span>JXSH / SOUND INSTRUMENT 01</span><span>Original synthesis · Runs locally in your browser · No recordings or sample downloads.</span></footer>
+<noscript>JavaScript is required for sound synthesis. Return to <a href="../">Studio</a>.</noscript>
+</body>
+</html>
