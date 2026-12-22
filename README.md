@@ -24,7 +24,7 @@ I study Computer Science at Fayetteville State University and earned my A.A.S. i
 
 Try a color palette on an interactive Settings window, then export a runnable Swing example or a palette helper for an existing app. No account needed. [Download the offline release](https://github.com/jcarter-dev/jcarter-dev/releases/tag/afterglow-v1.2.0).
 
-[![Afterglow’s Vaporwave color editor and interactive Settings preview](assets/afterglow-studio-profile.webp)](assets/afterglow-studio-desktop.webp)
+<a href="assets/afterglow-studio-desktop.webp"><img src="assets/afterglow-studio-desktop.webp" alt="Afterglow’s full desktop palette studio and interactive Settings window" width="720"></a>
 
 ### AUREL | Form in Motion
 
