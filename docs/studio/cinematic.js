@@ -34,7 +34,7 @@ function enhanceFragment(src){
    .replace("float key=max(dot(n,normalize(vec3(.25,1.5,1.0))),0.);float rim",
     "float key=max(dot(n,"+g(LIGHT)+"),0.);float shadow=visibility(n);key*=mix(.24,1.,shadow);float rim")
    .replace("vec3 color=vC*(.12+.44*key+.14*rim)*uRoom;","vec3 color=vC*(.075+.63*key+.12*rim)*uRoom;")
-   .replace("color=vC*(.22+.24*key)*columns*floors+win*(reflection+light*tint*interior*blinds*mullion*.86)+halo*light*tint*.065;",`float wet=.018*pow(max(0.,sin(h*6.2+building*3.)),10.)*(.4+.6*hash(vec2(floor(h*3.),floor(vP.z))));color=vC*(.22+.24*key)*columns*floors+win*(reflection*1.16+light*tint*interior*blinds*mullion*.9)+halo*light*tint*.10+vec3(.19,.28,.48)*wet;`)
+   .replace("color=vC*(.22+.24*key)*columns*floors+win*(reflection+light*tint*interior*blinds*mullion*.86)+halo*light*tint*.065;",`float wet=.007*pow(max(0.,sin(h*6.2+building*3.)),10.)*(.4+.6*hash(vec2(floor(h*3.),floor(vP.z))));color=vC*(.22+.24*key)*columns*floors+win*(reflection*1.16+light*tint*interior*blinds*mullion*.9)+halo*light*tint*.10+vec3(.19,.28,.48)*wet;`)
    .replace("color=mix(color,haze,fog*.88);", "float air=exp(-pow((vP.y-2.)/7.5,2.))*fog*.22;color=mix(color,haze,fog*.88+air);")
    .replace("color=color*brush+vec3(.32,.38,.50)*spec*.80+vec3(.11,.30,.66)*blue*.70+vec3(.62,.32,.10)*amber*.52;",
     `float floorMat=(1.-step(.08,vP.y))*step(.65,n.y);
@@ -43,7 +43,7 @@ function enhanceFragment(src){
     color+=vec3(.03,.05,.08)*spec*.20+vec3(.09,.22,.42)*blue*.50+vec3(.30,.13,.045)*amber*.44;`)
    .replace("color*=.90+.10*smoothstep(0.,1.2,vP.y);",`
     if(uMirror<.5&&vM>15.5&&vM<16.5&&n.y>.75&&vP.y>1.145&&vP.y<1.185){
-      vec2 coord=gl_FragCoord.xy/uViewport;vec2 warp=vec2(sin(vP.z*190.),sin(vP.x*160.))*.0008;
+      vec2 coord=gl_FragCoord.xy/uViewport;vec2 warp=vec2(sin(vP.z*190.),sin(vP.x*160.))*.00020;
       vec3 reflected=texture2D(uReflection,clamp(coord+warp,vec2(.001),vec2(.999))).rgb;
       float fr=.10+.38*pow(1.-max(dot(n,v),0.),2.);float darkMat=1.-smoothstep(.08,.17,length(vC));
       color=mix(color,reflected*reflected*.85,fr*(1.-.55*darkMat));
@@ -61,8 +61,8 @@ const COMPOSITE=`precision mediump float;varying vec2 uv;uniform sampler2D uImag
 float luma(vec3 c){return dot(c,vec3(.299,.587,.114));}
 void main(){vec4 orig=texture2D(uImage,uv);
 vec3 l=texture2D(uImage,uv-vec2(uScenePixel.x,0.)).rgb,r=texture2D(uImage,uv+vec2(uScenePixel.x,0.)).rgb,b=texture2D(uImage,uv-vec2(0.,uScenePixel.y)).rgb,t=texture2D(uImage,uv+vec2(0.,uScenePixel.y)).rgb;float gx=abs(luma(l)-luma(r)),gy=abs(luma(b)-luma(t));float edge=smoothstep(.1,.6,max(gx,gy));
-orig.rgb=mix(orig.rgb,gx>gy?(l+r)*.5:(b+t)*.5,edge*.24);vec3 bloom=texture2D(uGlow,uv).rgb*.24;for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++){if(x!=0||y!=0)bloom+=texture2D(uGlow,uv+vec2(float(x),float(y))*uPixel*1.6).rgb*.095;}
-vec3 c=orig.rgb+bloom*.48;float vignette=1.-.22*smoothstep(.23,.72,length(uv-.5));c=pow(clamp(c*vignette,0.,1.),vec3(1.025));gl_FragColor=vec4(c,max(orig.a,max(bloom.r,max(bloom.g,bloom.b))*.20));}`;
+orig.rgb=mix(orig.rgb,gx>gy?(l+r)*.5:(b+t)*.5,edge*.12);vec3 bloom=texture2D(uGlow,uv).rgb*.24;for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++){if(x!=0||y!=0)bloom+=texture2D(uGlow,uv+vec2(float(x),float(y))*uPixel*1.6).rgb*.095;}
+vec3 average=(l+r+b+t)*.25;vec3 sharpen=clamp(orig.rgb-average,vec3(-.06),vec3(.06))*.12*(1.-edge);vec3 c=orig.rgb+sharpen+bloom*.38;float vignette=1.-.22*smoothstep(.23,.72,length(uv-.5));c=pow(clamp(c*vignette,0.,1.),vec3(1.025));gl_FragColor=vec4(c,max(orig.a,max(bloom.r,max(bloom.g,bloom.b))*.20));}`;
 function create(gl,compile,staticBuffer,count){
  const programs=[],targets=[],buffers=[];let shadow,main,mirror,glow,quad,depthProgram,brightProgram,compositeProgram;
  function link(v,f){const p=gl.createProgram(),a=compile(gl.VERTEX_SHADER,v),b=compile(gl.FRAGMENT_SHADER,f);programs.push(p);gl.attachShader(p,a);gl.attachShader(p,b);gl.linkProgram(p);gl.deleteShader(a);gl.deleteShader(b);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));return p;}

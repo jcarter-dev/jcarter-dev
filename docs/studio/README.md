@@ -4,7 +4,7 @@
 
 ![Live-rendered Studio 2089 desktop scene](screenshots/studio-2089-desktop.webp)
 
-A retro-futurist developer workstation above a rainy fictional metropolis. SYNTH sits on an inward-facing left side workstation, leaving the seated position and PC keyboard unobstructed. Version 0.3.1 includes an optional cinematic renderer and a visually faithful Greg the Oracle tribute. Explore from a seated viewpoint, interact with the objects, or boot the CRT into a browser-based project launcher.
+A retro-futurist developer workstation above a rainy fictional metropolis. SYNTH sits on an inward-facing left side workstation, leaving the seated position and PC keyboard unobstructed. Version 0.4.0 includes an optional cinematic renderer, cleaner high-density rendering and a visually faithful Greg the Oracle tribute. Explore from a seated viewpoint, interact with the objects, or boot the CRT into a browser-based project launcher.
 
 ## Explore
 
@@ -47,7 +47,7 @@ studio.test.cjs     Room and application-state tests
 
 Select Room → Quality → Cinematic, or open the [cinematic preview](https://jcarter-dev.github.io/jcarter-dev/studio/?quality=cinematic). It uses a static, filtered shadow map built from actual room geometry, a reduced-resolution planar reflection rendered from mirrored scene geometry, GGX microfacet specular highlights, a procedural animated sky, wet facade approximations, and a reduced-resolution glow/edge-smoothing composite. The reflection refreshes when the camera or relevant object state changes, and periodically during motion. The color buffer is RGBA8; this is not HDR path tracing, a full PBR asset pipeline or a simulation of light transport.
 
-Cinematic is opt-in and more expensive. Automatic downscaling and capped frame pacing protect interactivity; use Motion off for still exploration, or switch to Auto, Eco or High for the original renderer. If the necessary shader precision or render targets cannot be initialized, Auto is restored. `?quality=cinematic&motion=off` starts a still cinematic scene. Native hardware performance and thermal behavior have not been measured.
+Cinematic is opt-in and more expensive. Auto now favors a sharper render buffer and slows animation cadence before heavily reducing resolution. Motion off raises the bounded render resolution for clean still views; dragging temporarily returns to the moving budget and releasing restores clarity. Eco, Auto and High retain the single-pass renderer. Film-grain overlay is disabled during live 3D, and filtered procedural materials, mipmapped CRT/key textures and rounded equipment geometry reduce shimmer and aliasing. CRT scanlines are separate from the room textures. If the necessary shader precision or render targets cannot be initialized, Auto is restored. `?quality=cinematic&motion=off` starts a still cinematic scene. Native hardware performance and thermal behavior have not been measured; the scene remains stylized real-time 3D, not a photographic or path-traced environment.
 
 ![Cinematic mode desktop](screenshots/studio-2089-cinematic.webp)
 

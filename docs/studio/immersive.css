@@ -780,3 +780,7 @@ noscript > p {
 .pin.nearby{opacity:1;pointer-events:auto;visibility:visible}.pin.nearby b{display:block;opacity:1;visibility:visible}
 
 .scene-shell .stage{background:radial-gradient(ellipse at 65% 45%,#a4779a 0%,#6d6691 15%,#354a74 37%,transparent 69%),linear-gradient(180deg,#152840 0%,#39577c 30%,#8d6590 56%,#1b3049 84%,#0a1423)}
+
+/* Clean scene: no film-grain overlay or pixelated scaling. CRT scanlines remain independently adjustable. */
+.stage.live .scene-grain{display:none}
+.stage canvas{image-rendering:auto}

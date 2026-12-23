@@ -8,6 +8,12 @@
 node --test studio.test.cjs orbital/orbital.test.cjs extra/*.test.cjs synth/tests/synth.test.cjs
 ```
 
+## December 23 — 0.4.0 clarity pass
+
+46 Node tests pass. New tests cover bounded resolution on high-density phones/desktops, still-to-drag resolution changes, optional derivative filtering, mipmapped textures, and a geometry budget below 100,000 vertices. Actual static room mesh: 72,438 vertices. Chrome rendered Cinematic still mode at 1869 × 1283 on a 1363 × 936 viewport (1.88× the viewport pixel count), and Auto switched between 1363 × 936 animated and 1703 × 1170 still. At an embedded 412 × 760 viewport, actual still buffers were 515 × 950 Auto and 597 × 1102 Cinematic. The model predicts 576 × 1218 Auto and 824 × 1740 Cinematic still for 412 × 870 at DPR 2.625 before adaptation; not a physical-device measurement.
+
+Verified mode changes, instrument view and the relocated SYNTH hotspot on phone-sized Chromium, opening the instrument and returning to the room. No page errors observed in the final browser pass. A screenshot exposed unstable facade variation from interpolated colors; quantizing the building palette before computing its variation removed that defect. Removed the film-grain overlay, reduced high-frequency sparkle, added distance-sensitive window filtering, refined rounded housings, and applied atlas mipmaps. The cinematic pass remains heavier than Auto, especially in software rendering.
+
 ## December 23 — 0.3.1 cinematic and Greg update
 
 43 Node tests pass, including render-target bounds, reflection-plane math, light-space depth ordering, shader injection, and two additional Greg tests (division and power/score interactions). Chromium on desktop (1363 × 936) rendered the optional cinematic mode, switched to Auto and back to Cinematic, and opened the relocated and visually restored Greg. At 412 × 760, Cinematic rendered and the original-style calculator's whole keypad and question screen fit within the CRT. Greg's OFF/ON, division prompt, correct answer and MB score were exercised in the desktop browser; no personal data was collected. The slower cloud renderer motivated a capped animation cadence, adaptive pixel cap and cached reflection pass; no measured native FPS or battery/thermal claim.

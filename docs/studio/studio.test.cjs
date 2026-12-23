@@ -55,3 +55,28 @@ test('window frame has continuous mullions and no isolated diagonal brace; power
  assert.doesNotMatch(scene,/beam\(\[-7,1\.13/);
  assert.equal((html.match(/<svg class="power-symbol"/g)||[]).length,3);assert.ok(!html.includes("⏻"));
 });
+test('high-density phone uses sharper Auto and still targets within pixel budgets',()=>{
+ const phone={width:412,height:870,dpr:2.625};
+ const auto=Room.resolution(phone),still=Room.resolution({...phone,quality:"cinematic",motion:false}),eco=Room.resolution({...phone,quality:"eco"});
+ assert.equal(auto.width,576);assert.equal(auto.height,1218);
+ assert.equal(still.width,824);assert.equal(still.height,1740);
+ assert.ok(eco.width<auto.width&&still.width>auto.width);
+ assert.ok(still.width*still.height<=2400000);
+});
+test('stationary supersampling is bounded on large displays and returns to moving resolution during drag',()=>{
+ for(const q of ["eco","auto","high","cinematic"])for(const [width,height,dpr]of [[1363,936,1],[3840,2160,2],[320,640,3],[0,0,1]]){
+  const r=Room.resolution({width,height,dpr,quality:q,motion:false});
+  assert.ok(r.width>=1&&r.height>=1&&r.width*r.height<=(q==="cinematic"?2400000:3200000));
+  assert.ok(Math.max(r.width,r.height)<=(q==="cinematic"?2048:3072));
+ }
+ const opts={width:412,height:870,dpr:3,quality:"cinematic",motion:false};
+ assert.ok(Room.resolution(opts).width>Room.resolution({...opts,interacting:true}).width);
+});
+test('only an available derivative extension enables footprint filtering; mipmapped atlas is local',()=>{
+ const code=fs.readFileSync(path.join(__dirname,'scene.js'),'utf8');
+ assert.match(code,/getExtension\("OES_standard_derivatives"\)/);
+ assert.match(code,/#ifdef STUDIO_AA/);
+ assert.match(code,/return max\(fwidth\(p\),vec2\(\.005\)\)/);
+ assert.match(code,/gl.generateMipmap\(gl.TEXTURE_2D\)/);
+ assert.ok(Room.mesh().length/12<100000);
+});
