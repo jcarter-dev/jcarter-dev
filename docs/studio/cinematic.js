@@ -10,6 +10,7 @@ function reflectPoint(p){return [p[0],2*PLANE-p[1],p[2]]}
 function sizes(w,h,max=2048){w=Math.max(1,Math.min(max,Math.round(w)));h=Math.max(1,Math.min(max,Math.round(h)));const reflection=Math.min(.6,1024/Math.max(w,h));return {main:[w,h],mirror:[Math.max(1,Math.round(w*reflection)),Math.max(1,Math.round(h*reflection))],bloom:[Math.max(1,Math.round(w*.28)),Math.max(1,Math.round(h*.28))],shadow:[Math.min(1024,max),Math.min(1024,max)]}}
 function enhanceVertex(src){
  return src.replace("precision mediump float;","precision highp float;uniform float uMirror;varying vec3 vShadow;"+lightGLSL)
+   .replace("void main(){vec3 pos",`void main(){if(aM>17.5&&aM<18.5){vec2 d=aUV*2.-1.;gl_Position=vec4(d,.9999,1.);vP=uEye+uForward*90.+uRight*(d.x*90.*uAspect/uF)+uUp*(d.y*90./uF);if(uMirror>.5)vP.y=${f(2*PLANE)}-vP.y;vShadow=vec3(.5);vN=aN;vC=aC;vM=aM;vUV=aUV;return;}vec3 pos`)
    .replace("vec3 p=pos-uEye;","vShadow=lightSpace(pos);vec3 reflected=pos;if(uMirror>.5)reflected.y="+f(2*PLANE)+"-pos.y;vec3 p=reflected-uEye;");
 }
 function enhanceFragment(src){
@@ -29,7 +30,7 @@ function enhanceFragment(src){
  `;
  return src.replace("precision mediump float;","precision highp float;")
    .replace("float hash(vec2 p)",declarations+sky+"float hash(vec2 p)")
-   .replace("void main(){if(vM>17.5&&vM<18.5)discard;", "void main(){if(uMirror>.5&&vP.y<"+f(PLANE+.004)+")discard;if(vM>17.5&&vM<18.5){gl_FragColor=vec4(nightSky(),1.);return;}")
+   .replace("void main(){if(vM>17.5&&vM<18.5)discard;", "void main(){if(vM>17.5&&vM<18.5){gl_FragColor=vec4(nightSky(),1.);return;}if(uMirror>.5&&vP.y<"+f(PLANE+.004)+")discard;")
    .replace("float key=max(dot(n,normalize(vec3(.25,1.5,1.0))),0.);float rim",
     "float key=max(dot(n,"+g(LIGHT)+"),0.);float shadow=visibility(n);key*=mix(.24,1.,shadow);float rim")
    .replace("vec3 color=vC*(.12+.44*key+.14*rim)*uRoom;","vec3 color=vC*(.075+.63*key+.12*rim)*uRoom;")

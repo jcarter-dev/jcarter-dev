@@ -46,10 +46,9 @@ function emit(arr){arr.forEach(([p,n,uv])=>vertex(p,n,c,4,uv))}
 for(let i=0;i<n;i++)for(let j=0;j<n;j++){let a=p(i,j),b=p(i+1,j),c=p(i+1,j+1),d=p(i,j+1);emit([a,b,c,a,c,d])}}
 // Vast panoramic glass, structural mullions and overhead lighting.
 front(0,4.7,-3.16,14.8,9.7,14);
-for(let x of [-6.9,-2.85,2.85,6.9]){beam([x-.42,-.30,-3.02],[x+.45,9.56,-3.02],.12,.19,"333e4a",6);beam([x-.36,-.30,-2.9],[x+.51,9.56,-2.9],.024,.04,"72a2c4",3)}
+for(let x of [-6.9,-2.85,2.85,6.9]){beam([x-.36,.38,-3.02],[x+.33,8.25,-3.02],.12,.19,"333e4a",6);beam([x-.30,.50,-2.90],[x+.39,8.12,-2.90],.024,.04,"72a2c4",3)}
 box(0,.37,-3.00,14.9,.24,.24,"303a46",6);box(0,.52,-2.85,14.8,.055,.10,"789dc0",3);box(0,8.25,-3.03,15.2,.22,.30,"262e38",6);box(0,8.11,-2.83,15.2,.05,.065,"b5ceef",3);
-beam([-7,1.13,-2.80],[-3.90,5.50,-2.80],.18,.28,"303946",6);
-beam([-6.9,1.36,-2.66],[-3.8,5.57,-2.66],.027,.06,"a9c7e3",3);
+// No unsupported diagonal brace: every mullion meets the sill and header.
 // Ceiling and side graphite frame. Rear wall omitted for camera.
 box(0,9.85,-1.0,14.8,.25,4.0,"252d37",6);box(-7.4,4.7,0,.36,9.7,6.5,"262f3a",6);box(7.4,4.7,0,.36,9.7,6.5,"262f3a",6);
 // Room sidewalls get inset titanium panels and recessed light rails.

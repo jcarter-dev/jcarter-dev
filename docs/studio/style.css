@@ -35,3 +35,7 @@ dialog{width:min(1100px,96vw);max-width:none;height:min(900px,95dvh);max-height:
 /* Preserve the original colors and maximize usable space for bundled apps. */
 .app-window.local-app .app-notice{display:none}
 @media(max-width:520px){.app-window.local-app .window-title{gap:6px}.app-window.local-app .window-title a{white-space:nowrap}.app-window.local-app .window-title>div{flex-shrink:0}.app-window.local-app .window-title>span{min-width:0}.app-window.local-app{margin:3px}}
+
+/* Font-independent power glyph for Android and desktop browsers. */
+svg.power-symbol{width:1em;height:1em;flex-shrink:0;vertical-align:-.14em;display:inline-block}
+.taskbar svg.power-symbol{font-size:.95em}

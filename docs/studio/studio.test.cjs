@@ -44,8 +44,14 @@ test('cinematic shaders inject mirror, PCF shadow and optical passes, not into t
  const text=fs.readFileSync(path.join(__dirname,'scene.js'),'utf8');
  const v=text.match(/const VERT=`([\s\S]*?)`;/)[1],f=text.match(/const FRAG=`([\s\S]*?)`;/)[1];
  const cv=Cinema.enhanceVertex(v),cf=Cinema.enhanceFragment(f);
- assert.ok(cv.includes('vShadow=lightSpace(pos)')&&cv.includes('reflected.y='));
+ assert.ok(cv.includes('vShadow=lightSpace(pos)')&&cv.includes('reflected.y=')&&cv.includes('gl_Position=vec4(d,.9999,1.)'));
  for(const marker of ['visibility(n)','compareShadow','microfacet(n,v','texture2D(uReflection','nightSky()','if(uMirror>.5&&vP.y<'])assert.ok(cf.includes(marker),marker);
  assert.ok(cf.includes('gl_FragColor=vec4(nightSky(),1.)'));
  assert.ok(!v.includes('uMirror')&&!f.includes('uShadow'));
+});
+test('window frame has continuous mullions and no isolated diagonal brace; power icon is vector',()=>{
+ const scene=fs.readFileSync(path.join(__dirname,'scene.js'),'utf8'),html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
+ assert.match(scene,/beam\(\[x-\.36,\.38,-3\.02\],\[x\+\.33,8\.25,-3\.02\]/);
+ assert.doesNotMatch(scene,/beam\(\[-7,1\.13/);
+ assert.equal((html.match(/<svg class="power-symbol"/g)||[]).length,3);assert.ok(!html.includes("⏻"));
 });

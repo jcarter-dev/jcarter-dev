@@ -8,9 +8,11 @@
 node --test studio.test.cjs orbital/orbital.test.cjs extra/*.test.cjs synth/tests/synth.test.cjs
 ```
 
-## December 23 — 0.3.0 cinematic and Greg update
+## December 23 — 0.3.1 cinematic and Greg update
 
-42 Node tests pass, including render-target bounds, reflection-plane math, light-space depth ordering, shader injection, and two additional Greg tests (division and power/score interactions). Chromium on desktop (1363 × 936) rendered the optional cinematic mode, switched to Auto and back to Cinematic, and opened the relocated and visually restored Greg. At 412 × 760, Cinematic rendered and the original-style calculator's whole keypad and question screen fit within the CRT. Greg's OFF/ON, division prompt, correct answer and MB score were exercised in the desktop browser; no personal data was collected. The slower cloud renderer motivated a capped animation cadence, adaptive pixel cap and cached reflection pass; no measured native FPS or battery/thermal claim.
+43 Node tests pass, including render-target bounds, reflection-plane math, light-space depth ordering, shader injection, and two additional Greg tests (division and power/score interactions). Chromium on desktop (1363 × 936) rendered the optional cinematic mode, switched to Auto and back to Cinematic, and opened the relocated and visually restored Greg. At 412 × 760, Cinematic rendered and the original-style calculator's whole keypad and question screen fit within the CRT. Greg's OFF/ON, division prompt, correct answer and MB score were exercised in the desktop browser; no personal data was collected. The slower cloud renderer motivated a capped animation cadence, adaptive pixel cap and cached reflection pass; no measured native FPS or battery/thermal claim.
+
+A follow-up removes the disconnected diagonal window brace and uses an inline vector power symbol, independent of installed fonts.
 
 The cinematic pipeline uses actual scene depth for a static directional shadow map, mirrored geometry for the desk reflection, and local glow compositing. Its reflection is planar and approximate (not a ray-traced or HDR renderer), dynamic objects do not cast changing shadows, and the reflection refreshes periodically in motion. Auto remains the default and does not use multipass rendering.
 

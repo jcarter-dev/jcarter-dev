@@ -4,7 +4,7 @@
 
 ![Live-rendered Studio 2089 desktop scene](screenshots/studio-2089-desktop.webp)
 
-A retro-futurist developer workstation above a rainy fictional metropolis. SYNTH sits on an inward-facing left side workstation, leaving the seated position and PC keyboard unobstructed. Version 0.3.0 introduces an optional cinematic renderer and a visually faithful Greg the Oracle tribute. Explore from a seated viewpoint, interact with the objects, or boot the CRT into a browser-based project launcher.
+A retro-futurist developer workstation above a rainy fictional metropolis. SYNTH sits on an inward-facing left side workstation, leaving the seated position and PC keyboard unobstructed. Version 0.3.1 includes an optional cinematic renderer and a visually faithful Greg the Oracle tribute. Explore from a seated viewpoint, interact with the objects, or boot the CRT into a browser-based project launcher.
 
 ## Explore
 
