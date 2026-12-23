@@ -4,11 +4,12 @@
 
 ![Live-rendered Studio 2089 desktop scene](screenshots/studio-2089-desktop.webp)
 
-A retro-futurist developer workstation above a rainy fictional metropolis. SYNTH sits on an inward-facing left side workstation, leaving the seated position and PC keyboard unobstructed. Version 0.4.0 includes an optional cinematic renderer, cleaner high-density rendering and a visually faithful Greg the Oracle tribute. Explore from a seated viewpoint, interact with the objects, or boot the CRT into a browser-based project launcher.
+A retro-futurist developer workstation above a rainy fictional metropolis. SYNTH sits on an inward-facing left side workstation, leaving the seated position and PC keyboard unobstructed. Version 0.5.0 adds an optional guided tour for first-time visitors and retains an optional cinematic renderer, cleaner high-density rendering and a visually faithful Greg the Oracle tribute. Explore from a seated viewpoint, interact with the objects, or boot the CRT into a browser-based project launcher.
 
 ## Explore
 
-- Drag to look around, or focus the canvas and use the arrow keys. Plus/minus zoom; Home resets the camera. Tap an object, enable Hints, or use the Projects menu.
+- First time here? Start the **Guide** for five interactive stops: the CRT, SYNTH, Greg the Oracle, AUREL miniature and ORBITAL, ending with the complete project drawer. Each stop highlights its visible object and provides a shortcut; return to the room to continue. Skip any stop or end the tour at any time. The browser remembers whether the introduction was accepted or dismissed; Guide reopens it. No visitor data is sent. [Desktop guide](screenshots/studio-2089-guide-desktop.webp) · [Mobile guide](screenshots/studio-2089-guide-mobile.webp).
+- Drag to look around, or focus the canvas and use the arrow keys. Plus/minus zoom; Home resets the camera. Tap an object, enable Object hints under Room, or use the Projects menu.
 - **Boot terminal** opens the CRT desktop. The boot can be skipped. Access the existing Afterglow, AUREL, Java and Linux demos, or the local experiments. The CRT is a browser interface, not a native operating system or shell.
 - **ORBITAL** is a procedural solar-system explorer with eight selectable planets, approximate astronomical facts, controls for orbital motion and artistic atmosphere appearance, and a compact screensaver mode.
 - **SYNTH** is a real Web Audio instrument with oscillator blending, polyphony, envelope, filter, echo, keyboard, and 16-step sequencer. Sound is opt-in. Stop/Panic silences playback.
@@ -37,6 +38,7 @@ aurel-geometry.js   Reused original AUREL mesh generator
 style.css           Core application and desktop styling
 immersive.css       Full-viewport 2089 presentation layer
 app.js              Desktop state, allowlisted app launcher, audio and input
+guide.js            Optional first-visit tour and local dismissal preference
 orbital/            Standalone solar system and screensaver
 synth/              Standalone instrument and sequencer
 extra/              Greg tribute and safe palette import

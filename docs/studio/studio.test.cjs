@@ -80,3 +80,39 @@ test('only an available derivative extension enables footprint filtering; mipmap
  assert.match(code,/gl.generateMipmap\(gl.TEXTURE_2D\)/);
  assert.ok(Room.mesh().length/12<100000);
 });
+
+const Guide=require('./guide.js');
+function guideFixture(override=null,seen=false){
+ let storageValue=seen?"seen":null;
+ const storage={getItem:k=>storageValue,setItem:(k,v)=>{assert.equal(k,Guide.KEY);storageValue=v}};
+ function node(id){const listeners={},classes=new Set();return {id,hidden:false,textContent:"",attrs:{},classes,focused:false,classList:{add:k=>classes.add(k),remove:k=>classes.delete(k)},setAttribute(k,v){this.attrs[k]=v},addEventListener(k,v){listeners[k]=v},click(){listeners.click?.()},focus(){this.focused=true},getClientRects(){return this.hidden||this.concealed?[]:[{}]}}}
+ const ids=["guideCard","guideToggle","guidePrimary","guideSkip","guideBack","guideNext","guideTitle","guideText","guideProgress",...Guide.STEPS.filter(s=>s.pin).map(s=>s.pin)];
+ const nodes=Object.fromEntries(ids.map(id=>[id,node(id)]));
+ const doc={getElementById:id=>nodes[id],querySelectorAll:()=>Object.values(nodes).filter(n=>n.classes.has("guide-target"))};
+ const calls=[];let guide;const actions={projects:()=>calls.push("projects"),reveal:()=>{nodes.guideCard.concealed=false}};
+ for(const s of Guide.STEPS.filter(s=>s.pin))actions[s.id]=()=>{calls.push(s.id);guide.visit(s.id)};
+ guide=Guide.create(doc,actions,storage,override);return {guide,nodes,calls,storage};
+}
+test('visitor guide is offered only before a local choice and can be forced or disabled',()=>{
+ let f=guideFixture();assert.equal(f.guide.active,true);assert.equal(f.guide.step,"welcome");
+ f.nodes.guideSkip.click();assert.equal(f.guide.active,false);assert.equal(f.storage.getItem(Guide.KEY),"seen");
+ assert.equal(guideFixture(null,true).guide.active,false);
+ assert.equal(guideFixture("1",true).guide.active,true);
+ assert.equal(guideFixture("0",false).guide.active,false);
+ assert.equal(Guide.shouldOffer({getItem(){throw Error("disabled")}},null),true);
+ assert.doesNotThrow(()=>Guide.remember({setItem(){throw Error("disabled")}}));
+});
+test('tour visits five real entry points, marks one object at a time, then opens projects',()=>{
+ const {guide,nodes,calls}=guideFixture();nodes.guidePrimary.click();assert.equal(guide.step,"computer");
+ assert.equal(nodes["pin-computer"].classes.has("guide-target"),true);
+ guide.visit("greg");assert.equal(guide.step,"computer");
+ for(const id of ["computer","synth","greg","gallery","orbital"]){assert.equal(guide.step,id);nodes.guidePrimary.click()}
+ assert.equal(guide.step,"projects");assert.ok(Object.values(nodes).every(n=>!n.classes.has("guide-target")));
+ nodes.guidePrimary.click();assert.equal(guide.active,false);assert.deepEqual(calls,["computer","synth","greg","gallery","orbital","projects"]);
+});
+test('guide skip/back and manual object interaction work; concealed guide resumes from menu',()=>{
+ const {guide,nodes,calls}=guideFixture();nodes.guidePrimary.click();nodes.guideNext.click();assert.equal(guide.step,"synth");nodes.guideBack.click();assert.equal(guide.step,"computer");
+ guide.visit("computer");assert.equal(guide.step,"synth");assert.equal(calls.length,0);
+ nodes.guideCard.concealed=true;nodes.guideToggle.click();assert.equal(guide.active,true);assert.equal(guide.step,"synth");
+ nodes.guideToggle.click();assert.equal(guide.active,false);nodes.guideToggle.click();assert.equal(guide.step,"welcome");
+});

@@ -784,3 +784,52 @@ noscript > p {
 /* Clean scene: no film-grain overlay or pixelated scaling. CRT scanlines remain independently adjustable. */
 .stage.live .scene-grain{display:none}
 .stage canvas{image-rendering:auto}
+
+/* A non-modal, first-visit tour. The room remains interactive throughout. */
+#guideToggle[aria-expanded=true]{color:var(--hud-cyan);border-color:var(--hud-cyan);background:#142a37ed}
+.guide-card {
+ position:absolute;z-index:12;left:var(--hud-left);bottom:calc(var(--hud-bottom) + 36px);
+ width:min(310px,calc(100% - 2 * var(--hud-left)));max-height:calc(100dvh - 112px);overflow:auto;
+ padding:16px 16px 13px;background:linear-gradient(145deg,#182638f7,#0d1521f7 78%);
+ border:1px solid #86b8cd9c;border-left:3px solid #9cdae7;border-radius:5px;
+ box-shadow:0 8px 30px #000b;color:var(--hud-ink);font:14px/1.45 system-ui,sans-serif;
+}
+.guide-card[hidden],.guide-card button[hidden]{display:none!important}
+body.projects-open .guide-card,body.tools-open .guide-card,.scene-shell:has(#holoPanel:not([hidden])) .guide-card{display:none}
+.guide-kicker{display:flex;align-items:center;gap:8px;font:600 10px/1.4 var(--mono);letter-spacing:.14em;color:var(--hud-cyan)}
+.guide-light{width:7px;height:7px;background:#9cdae7;box-shadow:0 0 8px #9cdae7;border-radius:50%}
+.guide-card h2{margin:8px 0 5px;font-size:19px;line-height:1.2;letter-spacing:0;color:#fff}
+.guide-card p{margin:0 0 12px;color:#d3e1eb;font-size:13px}
+.guide-actions,.guide-nav{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.guide-nav{justify-content:space-between}
+.guide-card button{font:600 12px/1.3 system-ui,sans-serif;min-height:44px;padding:8px 11px;border:1px solid transparent;border-radius:4px;text-align:center;cursor:pointer;white-space:normal}
+.guide-card .guide-primary{background:#c2e8ed;color:#12232d;border-color:#e8fcff}
+.guide-card .guide-primary:hover{background:#e5faff}
+.guide-card .guide-quiet,.guide-nav button{background:transparent;color:#dce9f2}
+.guide-card .guide-quiet:hover,.guide-nav button:hover{background:#2b4055}
+.guide-card button:focus-visible{outline:2px solid var(--hud-focus);outline-offset:2px}
+.stage #hotspots .pin.guide-target{border:2px solid #b4e6ee!important;background:#163e5066;box-shadow:0 0 15px #75c0de88}
+.stage #hotspots .pin.guide-target::before,.stage #hotspots .pin.guide-target::after{opacity:1}
+.stage #hotspots .pin.guide-target > b{display:block}
+body.tools-open .stage #hotspots .pin.guide-target,body.projects-open .stage #hotspots .pin.guide-target{box-shadow:none;border-color:transparent!important;background:transparent}
+body.tools-open .stage #hotspots .pin.guide-target>b,body.projects-open .stage #hotspots .pin.guide-target>b{display:none}
+#closeDesktop{width:auto;min-width:fit-content;padding:6px 10px;font-size:11px}
+@media(max-width:850px){
+ .guide-card{top:calc(var(--hud-top) + 105px);bottom:auto;max-height:calc(100dvh - 220px)}
+}
+@media(max-width:580px){
+ .guide-card{width:auto;right:var(--hud-right);padding:12px 13px 8px}
+ .guide-card h2{font-size:17px;margin:5px 0}
+ .guide-card p{font-size:12px;margin-bottom:6px}
+ .guide-card button{font-size:12px;min-height:44px}
+ .guide-nav button{min-height:34px;padding:5px 10px}
+ .guide-nav:has(button:not([hidden])){margin-top:2px}
+}
+@media(max-height:420px) and (orientation:landscape){
+ .guide-card{top:calc(var(--hud-top) + 60px);bottom:auto;max-height:calc(100dvh - 90px);width:min(295px,44vw)}
+}
+@media(forced-colors:active){
+ .guide-card,.guide-card button{background:Canvas;color:CanvasText;border:1px solid ButtonText;box-shadow:none}
+ .guide-card *{color:CanvasText}
+ .stage #hotspots .pin.guide-target{border-color:Highlight!important}
+}

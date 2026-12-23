@@ -8,6 +8,10 @@
 node --test studio.test.cjs orbital/orbital.test.cjs extra/*.test.cjs synth/tests/synth.test.cjs
 ```
 
+## December 23 — 0.5.0 visitor guide
+
+49 Node tests passed, including three new guide-state checks for first-visit preference, skip/reopen, bounded navigation, direct and manual object visits, and recovery from a temporarily hidden guide. Real Chromium on desktop followed all five guide stops into the actual CRT, SYNTH, Greg, hologram controls and ORBITAL; the final button opened Projects. Dismissal survived a reload, and Guide reopened the introduction. At 412 × 760 embedded viewport, the introductory card left the CRT and boot control visible, the CRT booted, the labeled Return to room button returned to the next stop, and opening Guide over Room settings closed settings and resumed the tour. Screenshots are actual browser captures. This is a viewport test, not native phone touch or an independent visitor usability study.
+
 ## December 23 — 0.4.0 clarity pass
 
 46 Node tests pass. New tests cover bounded resolution on high-density phones/desktops, still-to-drag resolution changes, optional derivative filtering, mipmapped textures, and a geometry budget below 100,000 vertices. Actual static room mesh: 72,438 vertices. Chrome rendered Cinematic still mode at 1869 × 1283 on a 1363 × 936 viewport (1.88× the viewport pixel count), and Auto switched between 1363 × 936 animated and 1703 × 1170 still. At an embedded 412 × 760 viewport, actual still buffers were 515 × 950 Auto and 597 × 1102 Cinematic. The model predicts 576 × 1218 Auto and 824 × 1740 Cinematic still for 412 × 870 at DPR 2.625 before adaptation; not a physical-device measurement.
