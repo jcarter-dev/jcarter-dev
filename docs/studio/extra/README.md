@@ -4,14 +4,14 @@
 
 Open `index.html` in a browser or embed `extra/index.html` in Studio.
 This is a new, self-contained arithmetic practice tribute inspired by the
-historical Dataman project. It is **not** a port of its backend or original
+historical Dataman project. The tribute recreates its charcoal shell, teal keypad, yellow circular/hexagonal/rectangular controls and green-on-black display from the original interface preview. It is **not** a port of its backend or original
 source. The historical project links are visible in the archive panel. The
 original public GitHub repository's README was checked; it identifies Dataman
 and a Flask startup procedure. No files or artwork from that repository are
 redistributed here.
 
 * Touch or click digits, choose a practice mode, and check your answer.
-* When the answer has been checked, CHECK changes to NEXT QUESTION.
+* Choose a mode with the hexagonal operator keys or ???; CHECK / = checks your answer, and CHECK changes to NEXT afterward. GO or the lightning key advances. The MB key displays the current session score, and OFF / ON-clear controls power and clearing. Division uses exact integer answers.
 * Keyboard digits and Backspace also work when not editing a form field.
   Enter checks when not focused on another button; standard button keyboard
   focus and activation remain intact.
@@ -56,6 +56,6 @@ or send data through the network.
 node --test extra/*.test.cjs
 ```
 
-All ten tests passed: malformed/oversized import rejection, canonical
+All twelve tests passed: malformed/oversized import rejection, canonical
 v1/v2, scoped CSS, reset, low contrast, forged data, arithmetic bounds and
 answer validation, and mounted interaction handlers using a fake DOM. Real-device/browser verification is separate.

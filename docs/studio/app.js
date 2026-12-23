@@ -8,7 +8,7 @@ const APPS=Object.freeze({
  orbital:{title:"ORBITAL | Planetarium",url:"orbital/index.html"},
  screensaver:{title:"ORBITAL | Screen saver",url:"orbital/index.html?screensaver=1"},
  synth:{title:"SYNTH | Virtual instrument",url:"synth/index.html"},
- greg:{title:"Greg the Oracle | A collaborative retrospective",url:"extra/index.html"}
+ greg:{title:"Greg the Oracle",url:"extra/index.html"}
 });
 function command(input,now=new Date()){
  const q=String(input||"").trim().toLowerCase();if(!q)return "";
@@ -22,9 +22,9 @@ function command(input,now=new Date()){
 }
 function init(){
 const $=id=>document.getElementById(id),reduce=matchMedia("(prefers-reduced-motion: reduce)"),dialog=$("desktopDialog"),status=$("message"),stage=$("stage");
-let powered=false,booting=false,bootTimer=null,opened=null,previousFocus=null,lamp=true,radio=false,desk=false,motion=!reduce.matches,clockTimer=null,palettes=[],radioCtx=null,radioTimer=null,radioGain=null;
+let powered=false,booting=false,bootTimer=null,opened=null,previousFocus=null,lamp=true,radio=false,desk=false,motion=!reduce.matches&&new URLSearchParams(location.search).get("motion")!=="off",clockTimer=null,palettes=[],radioCtx=null,radioTimer=null,radioGain=null;
 const scoped=$("desktop"),log=$("terminalLog");
-const scene=window.StudioRoom.create($("room"),stage,{pins:{computer:$("pin-computer"),lamp:$("pin-lamp"),radio:$("pin-radio"),gallery:$("pin-art"),synth:$("pin-synth"),greg:$("pin-greg"),orbital:$("pin-orbital"),odysseus:$("pin-odysseus")},onFallback:()=>fallback(),onRestore:()=>restore(),onObject:key=>{if(["synth","greg","orbital"].includes(key))showDesktop(key);else actions[key]?.()}});
+const scene=window.StudioRoom.create($("room"),stage,{pins:{computer:$("pin-computer"),lamp:$("pin-lamp"),radio:$("pin-radio"),gallery:$("pin-art"),synth:$("pin-synth"),greg:$("pin-greg"),orbital:$("pin-orbital"),odysseus:$("pin-odysseus")},onFallback:()=>fallback(),onRestore:()=>restore(),onQualityFallback:()=>{$("quality").value="auto";status.textContent="Cinematic graphics unavailable; Auto restored.";},onObject:key=>{if(["synth","greg","orbital"].includes(key))showDesktop(key);else actions[key]?.()}});
 function fallback(){$("renderStatus").textContent="STATIC VIEW";["zoomIn","zoomOut","reset","viewButton","instrumentView","motionButton","quality","roomLight","lampButton","holoForm","holoMaterial"].forEach(i=>$(i).disabled=true);status.textContent="3D graphics are unavailable. The controls and all projects still work."}
 function restore(){$("renderStatus").textContent="LIVE 3D / INTERACTIVE";["zoomIn","zoomOut","reset","viewButton","instrumentView","motionButton","quality","roomLight","lampButton","holoForm","holoMaterial"].forEach(i=>$(i).disabled=false)}
 if(scene.ready)restore();
@@ -50,9 +50,9 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden&&radio)halt
 $("roomLight").addEventListener("input",e=>scene.setRoom?.(Number(e.target.value)/100));$("volume").addEventListener("input",()=>{if(radioGain&&radioCtx)radioGain.gain.setTargetAtTime(Number($("volume").value)/100*.12,radioCtx.currentTime,.05)});
 function clock(){$("deskClock").textContent=new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}
 function showSection(name){for(const [key,id]of [["home","homeDesktop"],["app","appWindow"],["terminal","terminalWindow"],["settings","settingsWindow"]])$(id).hidden=key!==name}
-function clearFrame(){const f=$("appFrameWrap");f.replaceChildren();opened=null}
+function clearFrame(){const f=$("appFrameWrap");f.replaceChildren();$("appWindow").classList.remove("local-app");opened=null}
 function home(){clearFrame();showSection("home");$("startButton").focus()}
-function loadApplication(key){const app=APPS[key];if(!app)return;clearFrame();opened=key;showSection("app");$("appTitle").textContent=app.title;const url=new URL(app.url,location.href);$("externalApp").href=url.href;const iframe=document.createElement("iframe");iframe.title=app.title;iframe.src=url.href;
+function loadApplication(key){const app=APPS[key];if(!app)return;clearFrame();opened=key;showSection("app");$("appTitle").textContent=app.title;const url=new URL(app.url,location.href);$("appWindow").classList.toggle("local-app",!app.url.startsWith("https:"));$("externalApp").href=url.href;const iframe=document.createElement("iframe");iframe.title=app.title;iframe.src=url.href;
  // Only project-owned, allowlisted pages are navigable. Local audio modules need audio permission.
  iframe.referrerPolicy="no-referrer";iframe.loading="eager";iframe.setAttribute("allow","autoplay 'self'");$("appFrameWrap").append(iframe);
  if(key==="screensaver"||key==="orbital")scene.setOrbital(true);
@@ -81,7 +81,8 @@ $("resetAppearance").onclick=()=>{window.StudioPalette?.apply(scoped,null);$("pa
 const actions={computer:()=>showDesktop(),lamp:()=>setLamp(!lamp),radio:toggleRadio,gallery:()=>{const p=$("holoPanel");p.hidden=!p.hidden;if(!p.hidden){notice(scene.ready?"AUREL miniature: select a form and material.":"3D is unavailable here. Open the full exhibition for its static fallback.");$("holoForm").focus()}},odysseus:()=>notice("PROJECT ODYSSEUS — UNDER DEVELOPMENT. Visual Easter egg only; no private system connected.")};
 document.querySelectorAll("[data-action]").forEach(b=>b.addEventListener("click",()=>actions[b.dataset.action]?.()));document.querySelectorAll("[data-app]").forEach(b=>b.addEventListener("click",()=>{const key=b.dataset.app;if(dialog.open&&!booting)loadApplication(key);else showDesktop(key)}));
 $("closeHolo").onclick=()=>{$("holoPanel").hidden=true;notice("Gallery controls closed.")};$("holoForm").onchange=e=>scene.setHoloForm?.(e.target.value);$("holoMaterial").onchange=e=>scene.setHoloMaterial?.(e.target.value);
-$("quality").onchange=e=>scene.setQuality?.(e.target.value);$("zoomIn").onclick=()=>scene.zoomBy(.12);$("zoomOut").onclick=()=>scene.zoomBy(-.12);$("reset").onclick=()=>{scene.reset();desk=false;$("viewButton").setAttribute("aria-pressed","false");$("viewButton").textContent="⌖ Desk view";notice("2089 / NIGHT SHIFT")};$("viewButton").onclick=()=>setDesk(!desk);$("instrumentView").onclick=()=>{desk=false;$("viewButton").setAttribute("aria-pressed","false");$("viewButton").textContent="⌖ Desk view";scene.focusInstrument();panel("tools",false);notice("Instrument workstation. Tap SYNTH to play.");};$("motionButton").onclick=()=>{motion=!motion;scene.setMotion?.(motion);$("motionButton").setAttribute("aria-pressed",String(motion));$("motionButton").textContent=motion?"Motion on":"Motion off"};
+$("quality").onchange=e=>{const chosen=e.target.value;const actual=scene.setQuality?.(chosen);if(actual)e.target.value=actual;if(chosen==="cinematic"&&actual==="cinematic")notice("Cinematic quality · real shadows and desk reflections.")};
+if(scene.ready&&new URLSearchParams(location.search).get("quality")==="cinematic"){$("quality").value=scene.setQuality("cinematic");}$("zoomIn").onclick=()=>scene.zoomBy(.12);$("zoomOut").onclick=()=>scene.zoomBy(-.12);$("reset").onclick=()=>{scene.reset();desk=false;$("viewButton").setAttribute("aria-pressed","false");$("viewButton").textContent="⌖ Desk view";notice("2089 / NIGHT SHIFT")};$("viewButton").onclick=()=>setDesk(!desk);$("instrumentView").onclick=()=>{desk=false;$("viewButton").setAttribute("aria-pressed","false");$("viewButton").textContent="⌖ Desk view";scene.focusInstrument();panel("tools",false);notice("Instrument workstation. Tap SYNTH to play.");};$("motionButton").onclick=()=>{motion=!motion;scene.setMotion?.(motion);$("motionButton").setAttribute("aria-pressed",String(motion));$("motionButton").textContent=motion?"Motion on":"Motion off"};
 if(reduce.addEventListener)reduce.addEventListener("change",e=>{motion=!e.matches;scene.setMotion?.(motion);$("motionButton").setAttribute("aria-pressed",String(motion));$("motionButton").textContent=motion?"Motion on":"Motion off"});
 window.addEventListener("pagehide",()=>{haltRadio();clearFrame()});
 }

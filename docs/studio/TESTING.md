@@ -8,6 +8,12 @@
 node --test studio.test.cjs orbital/orbital.test.cjs extra/*.test.cjs synth/tests/synth.test.cjs
 ```
 
+## December 23 — 0.3.0 cinematic and Greg update
+
+42 Node tests pass, including render-target bounds, reflection-plane math, light-space depth ordering, shader injection, and two additional Greg tests (division and power/score interactions). Chromium on desktop (1363 × 936) rendered the optional cinematic mode, switched to Auto and back to Cinematic, and opened the relocated and visually restored Greg. At 412 × 760, Cinematic rendered and the original-style calculator's whole keypad and question screen fit within the CRT. Greg's OFF/ON, division prompt, correct answer and MB score were exercised in the desktop browser; no personal data was collected. The slower cloud renderer motivated a capped animation cadence, adaptive pixel cap and cached reflection pass; no measured native FPS or battery/thermal claim.
+
+The cinematic pipeline uses actual scene depth for a static directional shadow map, mirrored geometry for the desk reflection, and local glow compositing. Its reflection is planar and approximate (not a ray-traced or HDR renderer), dynamic objects do not cast changing shadows, and the reflection refreshes periodically in motion. Auto remains the default and does not use multipass rendering.
+
 ## December 23 — 0.2.0 scene update
 
 36 Node tests pass, including two new checks: the synthesizer footprint is wholly on the left wing of the desk and outside the PC seating bay, its target projects into the instrument view at desktop and phone aspect ratios, and the mechanical key legend UVs are contained inside their dedicated atlas quadrant.
@@ -29,7 +35,7 @@ Chromium displayed the actual WebGL 2089 workstation with fullscreen HUD, curved
 
 ## Limitations and next checks
 
-This is a procedural, cinematic stylized 3D prototype, not a photorealistic renderer. Material reflections, glass, fog and shadows are approximations; there is no ray tracing, real traffic simulation, native window manager or OS access. App frames load only on selection and are removed on close. Native physical-device browser, sound, sustained FPS and battery tests remain open; The embedded existing demos were verified in the local integration browser; real-device playback and native graphics performance remain open. No private ODYSSEUS functionality exists.
+This is a procedural, cinematic stylized 3D prototype, not a photorealistic renderer. Base-mode material reflections, glass, fog and shadows are approximations; Cinematic adds real planar reflections and static mapped shadows; there is no ray tracing, real traffic simulation, native window manager or OS access. App frames load only on selection and are removed on close. Native physical-device browser, sound, sustained FPS and battery tests remain open; The embedded existing demos were verified in the local integration browser; real-device playback and native graphics performance remain open. No private ODYSSEUS functionality exists.
 
 ## Security and privacy
 

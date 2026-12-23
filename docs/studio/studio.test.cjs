@@ -27,3 +27,25 @@ test('physical key legend UVs stay inside their dedicated atlas quadrant',()=>{
  for(let i=0;i<m.length;i+=12)if(m[i+9]===17){assert.ok(m[i+10]>=0&&m[i+10]<=.5);assert.ok(m[i+11]>=.5&&m[i+11]<=1);count++;}
  assert.equal(count,4*15*6);
 });
+const Cinema=require('./cinematic.js');
+test('cinematic render targets are bounded, nonzero and preserve reflection aspect',()=>{
+ for(const [w,h] of [[1363,936],[412,870],[4096,2160],[1,1]]){const s=Cinema.sizes(w,h);for(const [x,y] of Object.values(s))assert.ok(x>=1&&y>=1&&x<=2048&&y<=2048);assert.ok(Math.max(...s.mirror)<=1024);assert.ok(s.bloom[0]<=s.main[0]&&s.bloom[1]<=s.main[1]);}
+ assert.deepEqual(Cinema.sizes(800,600).mirror,[480,360]);
+});
+test('planar mirror is involutive and fixes the desktop plane',()=>{
+ for(const p of [[0,Cinema.PLANE,0],[2,2.5,-3],[-4,-.1,1]])assert.ok(Cinema.reflectPoint(Cinema.reflectPoint(p)).every((v,i)=>Math.abs(v-p[i])<1e-10));
+ assert.deepEqual(Cinema.reflectPoint([2,Cinema.PLANE,4]),[2,Cinema.PLANE,4]);
+});
+test('light-space comparison puts overhead objects nearer the shadow camera',()=>{
+ const p=Cinema.lightSpace([0,1.2,-.1]);assert.deepEqual(p,[.5,.5,.5]);
+ const above=Cinema.lightSpace([0,2.2,-.1]);assert.ok(above[2]<p[2]);
+});
+test('cinematic shaders inject mirror, PCF shadow and optical passes, not into the base renderer',()=>{
+ const text=fs.readFileSync(path.join(__dirname,'scene.js'),'utf8');
+ const v=text.match(/const VERT=`([\s\S]*?)`;/)[1],f=text.match(/const FRAG=`([\s\S]*?)`;/)[1];
+ const cv=Cinema.enhanceVertex(v),cf=Cinema.enhanceFragment(f);
+ assert.ok(cv.includes('vShadow=lightSpace(pos)')&&cv.includes('reflected.y='));
+ for(const marker of ['visibility(n)','compareShadow','microfacet(n,v','texture2D(uReflection','nightSky()','if(uMirror>.5&&vP.y<'])assert.ok(cf.includes(marker),marker);
+ assert.ok(cf.includes('gl_FragColor=vec4(nightSky(),1.)'));
+ assert.ok(!v.includes('uMirror')&&!f.includes('uShadow'));
+});

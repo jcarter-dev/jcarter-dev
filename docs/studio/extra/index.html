@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#29251b">
+<meta name="theme-color" content="#293c4b">
 <title>Greg the Oracle | JXSH Studio</title>
-<link rel="stylesheet" href="greg.css">
+<link rel="stylesheet" href="greg.css?v=2">
 </head>
 <body>
 <header class="page-head">
@@ -14,41 +14,51 @@
 <main>
  <section class="archive-intro">
  <p class="eyebrow stamp">FROM THE ARCHIVE · CLASSROOM COLLABORATION</p>
- <h1>Meet the<br><em>Oracle.</em></h1>
- <p class="lede">A little yellow calculator, a first collaboration, and a love of making old technology feel new.</p>
+ <h1>Meet the <em>Oracle.</em></h1>
+ <p class="lede">A little calculator, a first collaboration, and a love of making old technology feel new.</p>
  <div class="archive-note">
   <span class="eyebrow">Greg the Oracle</span>
-  <p>My first collaborative software project and first substantial frontend design project. Max and I built a math practice app for class. I designed and built its calculator interface, drawing inspiration from the chunky keys and green display of the vintage Dataman electronic calculator.</p>
+  <p>My first collaborative software project and first substantial frontend design project. Max and I built a math practice app for class. I designed and built its calculator interface, drawing inspiration from the vintage Dataman electronic calculator.</p>
   <p class="credits">Frontend: Josh Carter · Collaboration: Max Cayton</p>
   <div class="links"><a href="https://github.com/MaxCaytonFTCC/Dataman" target="_blank" rel="noopener noreferrer">Original repository ↗</a><a href="https://github.com/jcarter-dev#greg-the-oracle" target="_blank" rel="noopener noreferrer">Original screenshot ↗</a></div>
  </div>
- <p class="disclosure">The calculator here is a new, independently built browser tribute, not the original application's backend. The history and repository remain the original collaborators' work.</p>
+ <p class="disclosure">This independent, offline browser tribute recreates the original visual design with new code. The original application's backend and historical repository remain unchanged.</p>
  </section>
  <section class="workbench" aria-label="Interactive math practice calculator">
+  <div class="greg-logo" aria-label="Greg the Oracle"><svg class="pixel-title" viewBox="-1 -1 33 9" aria-hidden="true"><path fill="#ffcb00" d="M1 0h6v1h-6zM0 1h2v1h-2zM0 2h2v1h-2zM0 3h2v1h-2zM3 3h4v1h-4zM0 4h2v1h-2zM5 4h2v1h-2zM0 5h2v1h-2zM5 5h2v1h-2zM1 6h6v1h-6zM8 0h6v1h-6zM8 1h2v1h-2zM13 1h2v1h-2zM8 2h2v1h-2zM13 2h2v1h-2zM8 3h6v1h-6zM8 4h2v1h-2zM11 4h2v1h-2zM8 5h2v1h-2zM12 5h2v1h-2zM8 6h2v1h-2zM13 6h2v1h-2zM16 0h7v1h-7zM16 1h2v1h-2zM16 2h2v1h-2zM16 3h6v1h-6zM16 4h2v1h-2zM16 5h2v1h-2zM16 6h7v1h-7zM25 0h6v1h-6zM24 1h2v1h-2zM24 2h2v1h-2zM24 3h2v1h-2zM27 3h4v1h-4zM24 4h2v1h-2zM29 4h2v1h-2zM24 5h2v1h-2zM29 5h2v1h-2zM25 6h6v1h-6z"/></svg><span aria-hidden="true">the Oracle</span></div>
   <div class="calculator">
-   <div class="fastener top-left"></div><div class="fastener top-right"></div>
-   <div class="calculator-label"><span>GREG</span><span class="oracle">ORACLE</span><span class="model">STUDIO EDITION</span></div>
    <div class="screen-housing">
-    <div class="screen"><span class="screen-eyebrow"><span id="modeLabel">MIXED PRACTICE</span><span id="counter">00 ✓ / 00</span></span>
+    <div class="screen" id="screen"><span class="screen-eyebrow"><span id="modeLabel">MIXED PRACTICE</span><span id="counter">00 ✓ / 00</span></span>
      <div class="problem" id="problem" role="status" aria-live="polite"></div>
      <div class="answer-line" aria-label="Current answer"><span>ANS &gt;</span><strong id="answer">_</strong></div>
      <p id="feedback" class="feedback" role="status" aria-live="polite">Enter your answer, then CHECK.</p>
     </div>
    </div>
-   <div class="controls"><div class="mode-control"><label for="mode">MODE</label><select id="mode"><option value="mixed">Mixed</option><option value="add">Addition</option><option value="subtract">Subtraction</option><option value="multiply">Multiplication</option></select></div><button type="button" class="function" id="newProblem" title="New question">NEW</button></div>
    <div class="keys" role="group" aria-label="Calculator keys">
+    <button class="round" type="button" id="newProblem" title="New question" aria-label="New question">ϟ</button>
+    <button class="round" type="button" id="memoryScore" title="Show practice score" aria-label="Show practice score">MB</button>
+    <button class="round" type="button" id="powerOff" title="Turn off">OFF</button>
+    <button class="hex" type="button" id="clear" aria-label="Power on or clear answer"><span>ON<small>(clear)</small></span></button>
+    <button class="round" type="button" id="backspace" aria-label="Erase last digit" title="Erase last digit">✹</button>
+    <button class="round" type="button" data-mode="mixed" aria-label="Mixed practice" title="Mixed practice">???</button>
+    <button class="round" type="button" id="skipProblem" aria-label="Skip question" title="Skip question">↗</button>
+    <button class="hex" type="button" data-mode="divide" title="Division" aria-label="Division">÷</button>
     <button type="button" data-digit="7">7</button><button type="button" data-digit="8">8</button><button type="button" data-digit="9">9</button>
+    <button class="hex" type="button" data-mode="multiply" title="Multiplication" aria-label="Multiplication">×</button>
     <button type="button" data-digit="4">4</button><button type="button" data-digit="5">5</button><button type="button" data-digit="6">6</button>
+    <button class="hex" type="button" data-mode="subtract" title="Subtraction" aria-label="Subtraction">−</button>
     <button type="button" data-digit="1">1</button><button type="button" data-digit="2">2</button><button type="button" data-digit="3">3</button>
-    <button type="button" class="function" id="backspace" aria-label="Erase last digit">⌫</button><button type="button" data-digit="0">0</button><button type="button" class="function clear" id="clear">CLR</button>
-    <button type="button" id="check" class="check" aria-label="Check answer">CHECK / ENTER <span>↵</span></button>
+    <button class="hex" type="button" data-mode="add" title="Addition" aria-label="Addition">+</button>
+    <button type="button" data-digit="0" class="bottom">0</button>
+    <button type="button" class="bottom command" id="go" title="New question">GO</button>
+    <button type="button" id="check" class="bottom command" aria-label="Check or next answer">CHECK</button>
+    <button type="button" class="bottom" id="equal" title="Check answer" aria-label="Check or next answer">=</button>
    </div>
-   <div class="bottom-label"><span>● POWER ON</span><span>WEB / LOCAL</span></div>
-   <div class="fastener bottom-left"></div><div class="fastener bottom-right"></div>
   </div>
-  <p class="keyboard-hint">Touch the keys, or type digits on your keyboard. Enter checks; Backspace erases; Esc clears.</p>
+  <div class="controls"><label for="mode">Practice mode</label><select id="mode"><option value="mixed">Mixed</option><option value="add">Addition</option><option value="subtract">Subtraction</option><option value="multiply">Multiplication</option><option value="divide">Division</option></select></div>
+  <p class="keyboard-hint">Choose an operator or ??? for mixed practice. Enter checks; Backspace erases; Esc clears. MB shows this session’s score.</p>
  </section>
 </main>
 <footer><span>JXSH · Studio Archives</span><span>Local math practice · No data collected</span></footer>
-<script src="greg.js"></script>
+<script src="greg.js?v=2"></script>
 </body></html>
