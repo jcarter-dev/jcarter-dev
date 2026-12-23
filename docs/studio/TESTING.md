@@ -8,6 +8,12 @@
 node --test studio.test.cjs orbital/orbital.test.cjs extra/*.test.cjs synth/tests/synth.test.cjs
 ```
 
+## December 23 — 0.2.0 scene update
+
+36 Node tests pass, including two new checks: the synthesizer footprint is wholly on the left wing of the desk and outside the PC seating bay, its target projects into the instrument view at desktop and phone aspect ratios, and the mechanical key legend UVs are contained inside their dedicated atlas quadrant.
+
+Chromium rendered the upgraded scene on a 1363 × 936 desktop and a 412 × 870 phone-sized embedded viewport. Verified the live renderer, High quality, motion-off, Instrument view, keyboard-visible seating clearance, reset, and the relocated SYNTH hotspot opening the existing working instrument. SYNTH reported one active voice and sequence step 02/16, then Panic was clicked. No native-device frame-rate or audio listening claims. Actual screenshots are in the screenshots folder. The material, lighting and atmosphere changes are procedural approximations, not ray-traced reflections or photorealism.
+
 ## Browser observations
 
 Chromium displayed the actual WebGL 2089 workstation with fullscreen HUD, curved screen, desk geometry, projected objects, skyline, rain and animated hologram. Desktop-width and 499-pixel phone-width screenshots were captured; a 412-pixel and a 320-pixel static fallback layout were also visually checked during development.

@@ -9,3 +9,21 @@ test('embedded application registry is fixed and local routes exist',()=>{assert
 test('terminal uses known commands, never executes arbitrary shell',()=>{assert.match(App.command('help'),/Available commands/);assert.match(App.command('odysseus'),/Visual Easter egg only/);assert.match(App.command('projects'),/SYNTH/);assert.equal(App.command('clear'),null);assert.match(App.command('rm -rf /'),/Unknown command/);assert.equal(App.command(' '),'')});
 test('miniature uses finite original AUREL geometric forms',()=>{for(const k of Object.keys(Aurel.models)){const m=Aurel.mesh(k,56,12);assert.ok(m.positions.every(Number.isFinite));assert.ok(m.normals.every(Number.isFinite));assert.ok(m.indices.every(i=>i<m.positions.length/3));}});
 test('all application and action buttons map to known controls',()=>{const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8'),ids=[...html.matchAll(/\[?\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size);for(const m of html.matchAll(/data-app="([^"]+)"/g))assert.ok(Object.hasOwn(App.APPS,m[1]));});
+test('instrument is seated on left wing without occupying PC seating bay',()=>{
+ for(const x of [-3.105,-.895])for(const z of [1.04,2.06]){
+   const p=Room.transformSynth(x,1.23,z);
+   assert.ok(p[0]<-2.7&&p[0]>-4.3);
+   assert.ok(p[2]>-1.70&&p[2]<1.37);
+   assert.equal(p[1],1.23);
+ }
+ assert.ok(Room.anchors.synth[0]<-2.7);
+ for(const a of [.35,.45,.8,1.45,2.1]){
+    const p=Room.project(Room.anchors.synth,Room.camera(-.62,-.10,1,a));
+    assert.ok(p&&p[0]>.05&&p[0]<.95&&p[1]>.05&&p[1]<.92);
+ }
+});
+test('physical key legend UVs stay inside their dedicated atlas quadrant',()=>{
+ const m=Room.mesh();let count=0;
+ for(let i=0;i<m.length;i+=12)if(m[i+9]===17){assert.ok(m[i+10]>=0&&m[i+10]<=.5);assert.ok(m[i+11]>=.5&&m[i+11]<=1);count++;}
+ assert.equal(count,4*15*6);
+});

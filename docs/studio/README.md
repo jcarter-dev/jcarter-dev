@@ -4,7 +4,7 @@
 
 ![Live-rendered Studio 2089 desktop scene](screenshots/studio-2089-desktop.webp)
 
-A retro-futurist developer workstation above a rainy fictional metropolis. Explore from a seated viewpoint, interact with the objects, or boot the CRT into a browser-based project launcher.
+A retro-futurist developer workstation above a rainy fictional metropolis. Version 0.2.0 moves SYNTH onto an inward-facing left side workstation, leaving the seated position and PC keyboard unobstructed. Explore from a seated viewpoint, interact with the objects, or boot the CRT into a browser-based project launcher.
 
 ## Explore
 
@@ -14,7 +14,7 @@ A retro-futurist developer workstation above a rainy fictional metropolis. Explo
 - **SYNTH** is a real Web Audio instrument with oscillator blending, polyphony, envelope, filter, echo, keyboard, and 16-step sequencer. Sound is opt-in. Stop/Panic silences playback.
 - **Greg the Oracle** is a newly made, yellow calculator-inspired math-practice tribute to the original collaborative coursework with Max. The original repository is linked; the original backend is not hosted or copied.
 - **AUREL miniature** reuses the original procedural geometry and supports three forms and four materials.
-- Use **Room** for lighting, camera, quality, motion, radio and volume. The radio generates an original ambient chord progression locally.
+- Use **Room** for lighting, camera, quality, motion, radio and volume. Choose **Instrument view** to turn toward the side workstation; Reset camera returns to the seated view. The radio generates an original ambient chord progression locally.
 - Open desktop **Appearance** to adjust CRT scanlines, glow and corner curvature, or import a local Afterglow shelf backup. Contrast corrections are applied to the Studio's imported palette only.
 - The fictional ODYSSEUS device is a visual Easter egg marked under development. It does not connect to any private code, agent, service or infrastructure.
 
@@ -42,13 +42,13 @@ extra/              Greg tribute and safe palette import
 studio.test.cjs     Room and application-state tests
 ```
 
-The city, CRT and desk are WebGL geometry with procedural facade shading, transparent rain, approximated atmospheric fog, material highlights and animated vehicle meshes. The lighting/reflections are artistically approximated, not ray-traced or photorealistic. The renderer adapts pixel density downward when frame delivery is slow, uses paced animation, supports reduced motion, pauses when hidden, and falls back to an original illustration if WebGL fails.
+The city, CRT and desk are WebGL geometry with procedural facade shading, transparent rain, approximated atmospheric fog, material highlights, separate procedural desk contact shadows and animated vehicle meshes. The improved city facade shader gives individual windows warm/cool interiors, mullions, blinds and varying light levels; metal surfaces use anisotropic brushed streaks and environment-light approximations. The modeled keycaps include texture-mapped legends, and the instrument view turns toward the relocated synthesizer. The lighting/reflections are artistically approximated, not ray-traced or photorealistic. The renderer adapts pixel density downward when frame delivery is slow, uses paced animation, supports reduced motion, pauses when hidden, and falls back to an original illustration if WebGL fails.
 
 Original code and geometry were created under my project direction through AI-assisted development with ATHENA. The AUREL miniature uses code from my separate [AUREL project](https://github.com/jcarter-dev/aurel-3d). Greg's collaborative history credits Max and [the original project](https://github.com/MaxCaytonFTCC/Dataman). No third-party artwork, commercial recordings, external fonts, analytics or remote model calls are bundled. Approximate ORBITAL facts cite NASA; its scale and atmosphere controls are illustrative.
 
 ## Verification
 
-See [testing notes](TESTING.md), the [mobile screenshot](screenshots/studio-2089-mobile.webp), [CRT desktop screenshot](screenshots/studio-2089-crt.webp), [SYNTH documentation](synth/README.md) and [extra modules](extra/README.md).
+See [testing notes](TESTING.md), the [mobile screenshot](screenshots/studio-2089-mobile.webp), [instrument view](screenshots/studio-2089-side.webp), [CRT desktop screenshot](screenshots/studio-2089-crt.webp), [SYNTH documentation](synth/README.md) and [extra modules](extra/README.md).
 
 ```sh
 node --test studio.test.cjs orbital/orbital.test.cjs extra/*.test.cjs synth/tests/synth.test.cjs

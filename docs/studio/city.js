@@ -51,6 +51,13 @@
         if(detail>1)box(x,top+.50,z,w*.52,.82,d*.54,"233742",6);
       }
       if(detail>1){
+        // Rooftop mechanical crown and differentiated facade strips.
+        const topW=w*.84,topD=d*.83;
+        for(let side of [-1,1]){
+          box(x+side*(w*.5-.045),GROUND+h*.50,z+d*.5+.02,.085,h*.92,.08,"475965",6);
+        }
+        if(variant===0||variant===2)belt(x,GROUND+h*.41,z,w,d,"385565");
+        if(variant===1)box(x,top+.30,z,topW,.18,topD,"435867",6);
         // Tall, thin side light and one rooftop navigation beacon.
         const sx=x+w*.5-.07,sy=GROUND+h*.68,sz=z+d*.5+.035;
         box(sx,sy,sz,.06,Math.min(h*.42,4.8),.07,pick(ACCENT),3);
