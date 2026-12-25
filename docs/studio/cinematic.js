@@ -52,7 +52,7 @@ function enhanceFragment(src){
     color*=.90+.10*smoothstep(0.,1.2,vP.y);`);
 }
 const SHADOW_VERT="precision highp float;attribute vec3 aP;attribute float aM;varying vec3 p;varying float m;"+lightGLSL+"void main(){p=aP;m=aM;vec3 q=lightSpace(aP);gl_Position=vec4(q*2.-1.,1.);}";
-const SHADOW_FRAG="precision highp float;varying vec3 p;varying float m;void main(){if(p.z< -3.35||(m>13.5&&m<15.5))discard;float d=gl_FragCoord.z;float hi=floor(d*255.)/255.;gl_FragColor=vec4(hi,fract(d*255.),0.,1.);}";
+const SHADOW_FRAG="precision highp float;varying vec3 p;varying float m;void main(){if(p.z< -3.35||(m>13.5&&m<15.5)||m>18.5)discard;float d=gl_FragCoord.z;float hi=floor(d*255.)/255.;gl_FragColor=vec4(hi,fract(d*255.),0.,1.);}";
 const QUAD="precision mediump float;attribute vec2 aQuad;varying vec2 uv;void main(){uv=aQuad*.5+.5;gl_Position=vec4(aQuad,0.,1.);}";
 const BRIGHT=`precision mediump float;varying vec2 uv;uniform sampler2D uImage;uniform vec2 uPixel;
 vec3 bright(vec2 at){vec3 c=texture2D(uImage,at).rgb;float y=max(c.r,max(c.g,c.b));return c*smoothstep(.53,.92,y);}

@@ -38,9 +38,9 @@
 </section>
 <section class="sequencer" aria-label="Sixteen step sequencer">
  <div class="seq-header"><div><p class="overline">PATTERN ENGINE / 16 STEPS</p><h2>Sequence <em>01</em></h2></div><div class="transport"><button id="play" type="button"><span aria-hidden="true">▶</span> Play</button><button id="stop" type="button"><span aria-hidden="true">■</span> Stop</button><label for="tempo">Tempo <output id="tempoValue">112 BPM</output><input id="tempo" type="range" min="55" max="180" value="112"></label></div></div>
- <p class="seq-help">Light a step to play it. Pick its pitch with the selector. Tap Preset to restore the original pattern.</p>
+ <p class="seq-help">Light a step to play it. Pick its pitch with the selector. Reset pitches returns all steps to a blank slate; only the pitches you choose are played.</p>
  <div id="steps" class="steps"></div>
- <div class="seq-footer"><span id="seqStatus" role="status">STOPPED · 4 BEATS / 16 NOTES</span><div><button id="preset" type="button">Preset</button><button id="clear" type="button">Clear</button><button id="mutate" type="button">New pattern</button></div></div>
+ <div class="seq-footer"><span id="seqStatus" role="status">STOPPED · 4 BEATS / 16 NOTES</span><div><button id="preset" type="button">Reset pitches</button><button id="clear" type="button">Clear</button></div></div>
 </section>
 </main>
 <footer><span>JXSH / SOUND INSTRUMENT 01</span><span>Original synthesis · Runs locally in your browser · No recordings or sample downloads.</span></footer>

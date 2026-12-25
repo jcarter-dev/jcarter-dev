@@ -5,7 +5,7 @@ test('camera axes remain normalized and perpendicular across views',()=>{for(con
 test('first-person camera puts the CRT and orbital anchor on screen at all tested aspect ratios',()=>{for(const aspect of [.35,.45,.8,1.2,2.1]){const cam=Room.camera(0,0,1,aspect);for(const key of ["computer","orbital"]){const p=Room.project(Room.anchors[key],cam);assert.ok(p&&p[0]>0&&p[0]<1&&p[1]>0&&p[1]<1)}}});
 test('panorama generation is deterministic and remains modest in size',()=>{const City=require('./city.js');const generate=()=>{const a=[];City.build({box:(...v)=>a.push(['box',...v]),cylinder:(...v)=>a.push(['cylinder',...v]),front:(...v)=>a.push(['front',...v])});return a};const first=generate();assert.deepEqual(first,generate());assert.ok(first.length>100&&first.length<250);for(const v of first){assert.ok(v.slice(1,7).every(Number.isFinite));assert.ok(v[4]>0&&v[5]>0&&v[6]>0)}});
 test('objects behind camera cannot be picked',()=>{const c=Room.camera();assert.equal(Room.project(c.eye.map((v,i)=>v-c.forward[i]),c),null)});
-test('embedded application registry is fixed and local routes exist',()=>{assert.equal(Object.keys(App.APPS).length,8);for(const v of Object.values(App.APPS)){if(v.url.startsWith('https:'))assert.equal(new URL(v.url).origin,'https://jcarter-dev.github.io');else assert.ok(fs.existsSync(path.join(__dirname,v.url.split('?')[0]))) } assert.equal(App.APPS.screensaver.url,'orbital/index.html?screensaver=1')});
+test('embedded application registry is fixed and local routes exist',()=>{assert.equal(Object.keys(App.APPS).length,11);for(const v of Object.values(App.APPS)){if(v.url.startsWith('https:'))assert.equal(new URL(v.url).origin,'https://jcarter-dev.github.io');else if(!v.url.startsWith('../'))assert.ok(fs.existsSync(path.join(__dirname,v.url.split('?')[0]))) } assert.equal(App.APPS.screensaver.url,'orbital/index.html?screensaver=1');assert.deepEqual([App.APPS.globe.url,App.APPS.winterwindow.url,App.APPS.firehouse.url],['../seasonal/globe.html','../seasonal/window.html','../seasonal/firehouse.html'])});
 test('terminal uses known commands, never executes arbitrary shell',()=>{assert.match(App.command('help'),/Available commands/);assert.match(App.command('odysseus'),/Visual Easter egg only/);assert.match(App.command('projects'),/SYNTH/);assert.equal(App.command('clear'),null);assert.match(App.command('rm -rf /'),/Unknown command/);assert.equal(App.command(' '),'')});
 test('miniature uses finite original AUREL geometric forms',()=>{for(const k of Object.keys(Aurel.models)){const m=Aurel.mesh(k,56,12);assert.ok(m.positions.every(Number.isFinite));assert.ok(m.normals.every(Number.isFinite));assert.ok(m.indices.every(i=>i<m.positions.length/3));}});
 test('all application and action buttons map to known controls',()=>{const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8'),ids=[...html.matchAll(/\[?\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size);for(const m of html.matchAll(/data-app="([^"]+)"/g))assert.ok(Object.hasOwn(App.APPS,m[1]));});
@@ -116,3 +116,55 @@ test('guide skip/back and manual object interaction work; concealed guide resume
  nodes.guideCard.concealed=true;nodes.guideToggle.click();assert.equal(guide.active,true);assert.equal(guide.step,"synth");
  nodes.guideToggle.click();assert.equal(guide.active,false);nodes.guideToggle.click();assert.equal(guide.step,"welcome");
 });
+
+test('expansion exhibits map to fixed physical anchors and are visible in desktop default view',()=>{const keys=['globe','winterwindow','firehouse'];const c=Room.camera(0,0,1,1.5);for(const k of keys){const p=Room.project(Room.anchors[k],c);assert.ok(p&&p[0]>.045&&p[0]<.955&&p[1]>.055&&p[1]<.92)}assert.ok(Room.anchors.globe[1]>1.15);assert.ok(Room.anchors.firehouse[0]<-1.5);assert.ok(Room.anchors.winterwindow[2]>-3.16)});
+test('all new exhibits have keyboard-reachable spatial buttons and direct full page routes',()=>{const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');for(const k of ['globe','winterwindow','firehouse']){assert.match(html,new RegExp('id="pin-'+k+'"[^>]+data-app="'+k+'"'));assert.ok(html.includes('href="'+App.APPS[k].url+'"'));assert.ok((html.match(new RegExp('data-app="'+k+'"','g'))||[]).length>=3)}});
+test('glass and ice use bounded vertex geometry and translucent materials excluded from cinematic shadow pass',()=>{const mesh=Room.mesh();let glass=0,ice=0;for(let i=0;i<mesh.length;i+=12){if(mesh[i+9]===19)glass++;if(mesh[i+9]===20)ice++}assert.equal(glass,12*28*6);assert.equal(ice,6);const shader=fs.readFileSync(path.join(__dirname,'cinematic.js'),'utf8');assert.match(shader,/m>18\.5/)});
+test('radio is silent and instrument pattern does not compose or prepopulate active notes',()=>{const source=fs.readFileSync(path.join(__dirname,'app.js'),'utf8');assert.doesNotMatch(source,/createOscillator|radioTimer|const notes=/);const L=require('./synth/logic.js');assert.ok(L.preset().every(s=>!s.on));assert.ok(L.newPattern().every(s=>!s.on))});
+
+function pointerFixture(){
+ const handlers={},events=[],captures=[];
+ const canvas={addEventListener:(name,fn)=>handlers[name]=fn,setPointerCapture:id=>captures.push(id)};
+ Room.bindPointerControls(canvas,{
+  onMove:(dx,dy)=>events.push(['move',dx,dy]),onTap:e=>events.push(['tap',e.pointerId]),
+  onDragStart:()=>events.push(['start']),onDragEnd:()=>events.push(['end']),
+  onHover:e=>events.push(['hover',e.pointerId]),onLeave:()=>events.push(['leave'])
+ });
+ const emit=(type,x=0,y=0,other={})=>handlers[type]({pointerId:1,isPrimary:true,button:0,pointerType:"touch",clientX:x,clientY:y,...other});
+ return {emit,events,captures,canvas};
+}
+test('pointer jitter is a tap without camera drift',()=>{
+ const f=pointerFixture();
+ f.emit('pointerdown',100,100);f.emit('pointermove',104,103);f.emit('pointerup',98,100);
+ assert.deepEqual(f.events,[['tap',1]]);assert.deepEqual(f.captures,[1]);
+});
+test('a drag that returns to its starting point does not activate a hotspot',()=>{
+ const f=pointerFixture();
+ f.emit('pointerdown');f.emit('pointermove',15,0);f.emit('pointermove',0,0);f.emit('pointerup');
+ assert.deepEqual(f.events,[['start'],['move',15,0],['move',-15,0],['end']]);
+});
+test('unrelated fingers cannot replace, finish or cancel the captured pointer',()=>{
+ const f=pointerFixture(),extra={pointerId:2,isPrimary:false};
+ f.emit('pointerdown');f.emit('pointerdown',0,0,extra);f.emit('pointermove',100,0,extra);
+ f.emit('pointerup',0,0,extra);f.emit('pointercancel',0,0,extra);f.emit('lostpointercapture',0,0,extra);
+ f.emit('pointermove',20,0);f.emit('pointerup',20,0);
+ assert.deepEqual(f.events,[['start'],['move',20,0],['end']]);assert.deepEqual(f.captures,[1]);
+});
+test('cancel and lost capture end movement once and allow a later tap',()=>{
+ for(const kind of ['pointercancel','lostpointercapture']){
+  const f=pointerFixture();f.emit('pointerdown');f.emit('pointermove',7,0);f.emit(kind);f.emit('pointerup',7,0);
+  f.emit('pointerdown');f.emit('pointerup');
+  assert.deepEqual(f.events,[['start'],['move',7,0],['end'],['tap',1]]);
+ }
+});
+test('right clicks, secondary-only touches and uncaptured gestures cannot activate objects',()=>{
+ const f=pointerFixture();
+ f.emit('pointerdown',0,0,{pointerType:'mouse',button:2});f.emit('pointerup');
+ f.emit('pointerdown',0,0,{isPrimary:false});f.emit('pointerup');f.canvas.setPointerCapture=()=>{throw Error('no capture')};
+ f.emit('pointerdown');f.emit('pointerup');assert.deepEqual(f.events,[]);
+});
+test('pointer release far from the initial point is not a tap even if no moves were delivered',()=>{
+ const f=pointerFixture();f.emit('pointerdown');f.emit('pointerup',12,0);
+ assert.deepEqual(f.events,[]);
+});
+test('constellation is emitted behind room glass in depth order',()=>{const source=fs.readFileSync(path.join(__dirname,'scene.js'),'utf8');assert.ok(source.indexOf('const constellation=')<source.indexOf('front(0,4.7,-3.16'));});

@@ -8,6 +8,10 @@
 node --test studio.test.cjs orbital/orbital.test.cjs extra/*.test.cjs synth/tests/synth.test.cjs
 ```
 
+## December 25 — seasonal exhibits
+
+The release candidate adds three original, standalone seasonal interaction studies and their entry objects to the room and static fallback. The constellation is decorative; no competition entry source is deployed. Node checks passed (60 tests), including physical anchors, three interactive object buttons and direct routes, geometry and audio state; seasonal source checks passed (53) and 37 simulated interaction assertions passed. The prior integrated review used actual Chromium for desktop and narrow browser layouts, all object launches, globe shake, window reveal, puzzle completion and Projects navigation. The route-only publication refinements were checked using the same automated suites; native-device sensor and audio validation remain outstanding.
+
 ## December 23 — 0.5.0 visitor guide
 
 49 Node tests passed, including three new guide-state checks for first-visit preference, skip/reopen, bounded navigation, direct and manual object visits, and recovery from a temporarily hidden guide. Real Chromium on desktop followed all five guide stops into the actual CRT, SYNTH, Greg, hologram controls and ORBITAL; the final button opened Projects. Dismissal survived a reload, and Guide reopened the introduction. At 412 × 760 embedded viewport, the introductory card left the CRT and boot control visible, the CRT booted, the labeled Return to room button returned to the next stop, and opening Guide over Room settings closed settings and resumed the tour. Screenshots are actual browser captures. This is a viewport test, not native phone touch or an independent visitor usability study.

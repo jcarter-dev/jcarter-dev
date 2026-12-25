@@ -8,7 +8,7 @@ An original, retro hardware-inspired **JXSH Studio** browser instrument. All aud
 - Choose **Power on** to enable sound. Start at a comfortable device volume.
 - Play the two-octave keybed (one octave at a time on narrow screens for larger touch targets) using mouse, multi-touch, tab/Space/Enter, or computer keyboard (A W S E D F T G Y H U J K O L P ;).
 - Oscillators A and B have independent wave shape; B mix and tuning give layered voices. Use the low-pass filter, attack/decay/sustain/release, echo mix and master volume sliders to shape the sound. Visual dials follow the corresponding, keyboard-accessible sliders. Wave shape, tuning and envelope settings apply to new notes; cutoff, resonance and master effects also update ongoing notes.
-- A sixteen-step sequencer includes editable pitch for every step and an original default pattern. Play/Stop, tempo, clear, preset and randomized patterns work locally.
+- A sixteen-step sequencer includes editable pitch for every step and an initially blank pattern. Play/Stop, tempo, Clear and Reset pitches work locally.
 - **Panic / stop** immediately silences voices and stops the transport. Navigating away or hiding the page also stops playback. Power off closes the audio context.
 - Reduced-motion mode renders a static oscilloscope. Browsers without Web Audio allow silent pattern editing.
 
@@ -27,3 +27,5 @@ Use the self-contained route `synth/` (from Studio) or the entire `synth/index.h
 `node --test tests/synth.test.cjs` checks deterministic intervals, note labels, patterns and control bounds, and instrument graph construction/lifecycle against a small recording Web Audio mock. These tests do not establish audible quality or physical hardware performance. Browser, touch-device and audio playback behavior require separate verification. The implementation was generated and reviewed with AI assistance.
 
 No public release or external transmission is required to test this module.
+
+Private portfolio expansion: default and reset patterns are blank. The editor and transport accept only pitches and enabled steps selected by the user; there is no included melody or automatic pattern generation.

@@ -12,7 +12,7 @@ const STEPS=Object.freeze([
  {id:"greg",title:"Meet Greg the Oracle",text:"Try the retro calculator inspired by my first collaborative frontend project with Max.",button:"Open Greg",pin:"pin-greg"},
  {id:"gallery",title:"Discover the hologram",text:"The floating sculpture is a miniature of AUREL. Customize its shape and material, or open the full exhibition.",button:"Open hologram",pin:"pin-art"},
  {id:"orbital",title:"Explore the solar system",text:"From planets to atmospheres, ORBITAL puts a tiny universe inside the workstation.",button:"Open ORBITAL",pin:"pin-orbital"},
- {id:"projects",title:"Make yourself at home",text:"Find every application in Projects, change the lighting and graphics in Room, or use Guide again whenever you need it.",button:"Browse all projects"}
+ {id:"projects",title:"Make yourself at home",text:"Discover the snow globe, frosted pane and handheld game in the room. Projects has every application and direct links; use Room for lighting and graphics.",button:"Browse all projects"}
 ].map(Object.freeze));
 function shouldOffer(storage,override){
  if(override==="0")return false;

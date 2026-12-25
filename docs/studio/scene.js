@@ -4,7 +4,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),sub=(a,b)=>a.map((v,i)=>v-b[i]),d
 // Synth faces inward from the left desk wing; the center is a clear seating bay.
 const SYNTH={x:-3.30,y:1.23,z:.02,angle:Math.PI/2};
 const transformSynth=(x,y,z)=>[SYNTH.x+(x+2)*Math.cos(SYNTH.angle)+(z-1.55)*Math.sin(SYNTH.angle),y,SYNTH.z-(x+2)*Math.sin(SYNTH.angle)+(z-1.55)*Math.cos(SYNTH.angle)];
-const A={computer:[-.58,2.22,.16],lamp:[2.77,2.36,-.98],radio:[3.28,1.36,-.3],gallery:[1.67,1.84,-.14],synth:transformSynth(-2,1.39,1.79),greg:[-2.13,1.54,.43],orbital:[1.40,3.93,-3.08],odysseus:[2.76,.70,.74]};
+const A={computer:[-.58,2.22,.16],lamp:[2.77,2.36,-.98],radio:[3.28,1.36,-.3],gallery:[1.67,1.84,-.14],synth:transformSynth(-2,1.39,1.79),greg:[-2.13,1.54,.43],orbital:[1.40,3.93,-3.08],odysseus:[2.76,.70,.74],globe:[2.03,1.60,.70],firehouse:[-1.86,1.25,1.23],winterwindow:[-3.75,3.42,-2.77]};
 function camera(az=0,el=0,zoom=1,aspect=1.7,desk=false){
   const blend=typeof desk==="number"?clamp(desk,0,1):desk?1:0,eye=[.08+Math.sin(az)*.42,2.25-.05*blend,4.58-1.48*blend],target=[-.18+(aspect<1?.22:0)+Math.sin(az)*4.7,1.85+(aspect<1?.12:0)+el*4.3,-1.20];
   const forward=norm(sub(target,eye)),right=norm(cross(forward,[0,1,0])),up=cross(right,forward);
@@ -56,6 +56,18 @@ function beam(a,b,width,depth,color,mode=6){const d=norm(sub(b,a)),side=[-d[1]*w
 function glassScreen(x,y,z,w,h){const n=28,c=[1,1,1];function p(i,j){let u=i/n*2-1,v=j/n*2-1;let X=u*Math.sqrt(1-v*v*.13),Y=v*Math.sqrt(1-u*u*.13),b=.06*(1-X*X*.5-Y*Y*.5);return [[x+X*w/2,y+Y*h/2,z+b],norm([X*.18,Y*.21,1]),[i/n,j/n]]}
 function emit(arr){arr.forEach(([p,n,uv])=>vertex(p,n,c,4,uv))}
 for(let i=0;i<n;i++)for(let j=0;j<n;j++){let a=p(i,j),b=p(i+1,j),c=p(i+1,j+1),d=p(i,j+1);emit([a,b,c,a,c,d])}}
+// A quiet celestial map outside the panoramic glass, a visual doorway to
+// Decorative skyline constellation. Star positions are fictional and driven by original geometry.
+const constellation=[[-1.67,5.08],[-1.18,5.57],[-.66,5.40],[-.24,5.73],[.20,5.34],[-.02,4.93],[-.74,4.87],[-1.13,4.61]];
+const zStars=-7.8;
+for(const [i,j]of [[0,1],[1,2],[2,3],[2,4],[4,5],[5,6],[6,7],[6,2]])beam([...constellation[i],zStars],[...constellation[j],zStars],.014,.006,"72adc8",3);
+for(const [i,[x,y]]of constellation.entries()){
+ const size=i===2?.088:.044;
+ box(x,y,zStars,size,size,.014,i===2?"fff2c4":"c3e9ff",3,Math.PI/4);
+ if(i===2){box(x,y,zStars+.012,.22,.014,.008,"cee7f7",3);box(x,y,zStars+.012,.014,.22,.008,"cee7f7",3)}
+}
+
+
 // Vast panoramic glass, structural mullions and overhead lighting.
 front(0,4.7,-3.16,14.8,9.7,14);
 for(let x of [-6.9,-2.85,2.85,6.9]){beam([x-.36,.38,-3.02],[x+.33,8.25,-3.02],.12,.19,"333e4a",6);beam([x-.30,.50,-2.90],[x+.39,8.12,-2.90],.024,.04,"72a2c4",3)}
@@ -184,6 +196,49 @@ for(let i=0;i<11;i++){
  const point=(t,side)=>[-3.94+cs*len*t-sn*side*.105*Math.sin(t*Math.PI),1.55+ht*Math.sin(t*2.1),-1.37+sn*len*t+cs*side*.105*Math.sin(t*Math.PI)];
  for(let k=0;k<7;k++){const u=k/7,v=(k+1)/7,p=point(u,-1),q=point(v,-1),r=point(v,1),t=point(u,1),n=norm([-cs*.7,1,-sn*.7]);quad(p,q,r,t,n,col(i%2?"214641":"456b55"),0)}
 }
+// The seasonal exhibits are small physical objects, not new floating menus.
+// A handmade snow globe: brass collar, snow bed, model cottage and tiny firs.
+// Transparent shell is rendered after the opaque contents and uses Fresnel-like
+// highlights rather than pretending to simulate refraction.
+const G={x:2.03,z:.70,y:1.57,r:.285};
+cylinder(G.x,1.184,G.z,.30,.30,.085,"554331",6,"y",32);
+cylinder(G.x,1.235,G.z,.297,.255,.055,"af8b50",6,"y",32);
+cylinder(G.x,1.270,G.z,.253,.253,.021,"e3c88e",6,"y",32);
+cylinder(G.x,1.289,G.z,.23,.231,.018,"c1d8dc",0,"y",28);
+box(G.x-.075,1.36,G.z,.13,.14,.13,"8c6453",6);
+const cottage=G.x-.075;
+beam([cottage-.08,1.422,G.z],[cottage,1.487,G.z],.021,.16,"d8e0e0",0);
+beam([cottage,1.487,G.z],[cottage+.08,1.422,G.z],.021,.16,"c4d6da",0);
+box(cottage-.026,1.368,G.z+.066,.03,.043,.008,"ffd596",3);
+box(cottage+.033,1.385,G.z+.066,.028,.032,.008,"ffd596",3);
+box(cottage+.035,1.465,G.z-.032,.027,.055,.026,"67504c",6);
+for(const [dx,dz,scale]of [[.09,.005,.89],[.15,-.105,.72],[-.15,-.10,.68]]){
+ const x=G.x+dx,z=G.z+dz;
+ cylinder(x,1.32,z,.012,.012,.052,"714d39",0,"y",8);
+ for(let k=0;k<3;k++)cylinder(x,1.354+k*.034*scale,z,(.052-k*.012)*scale,.002,.069*scale,"436a64",0,"y",12);
+}
+for(let i=0;i<14;i++){const a=i*2.39996,r=.15+((i*7)%5)*.015,y=1.42+((i*13)%18)*.015;if(Math.hypot(r,y-G.y)<G.r*.86)box(G.x+Math.cos(a)*r,y,G.z+Math.sin(a)*r,.012,.012,.012,"e1f0f2",3);}
+
+// A compact hand-held console rests in front of Greg, on the left wing.
+// The tiny screen shows a stylized house and a warm status lamp; the real
+// keyboard/touch puzzle loads only when the physical device is selected.
+const handheldStart=data.length,H={x:-2.06,y:1.32,z:1.08};
+bevel(H.x,H.y,H.z,.69,.092,.36,.036,"454d51",6);
+bevel(H.x,H.y+.050,H.z,.65,.025,.31,.018,"202a30",16);
+bevel(H.x,H.y+.065,H.z,.37,.018,.265,.009,"152f32",6);
+box(H.x,H.y+.077,H.z,.33,.008,.225,"243c40",0);
+box(H.x,H.y+.083,H.z-.010,.152,.006,.12,"bf7b50",3);
+box(H.x,H.y+.087,H.z+.015,.065,.006,.06,"203839",0);
+for(const dx of [-.047,.047])box(H.x+dx,H.y+.087,H.z-.04,.025,.006,.035,"f2d094",3);
+box(H.x-.222,H.y+.075,H.z,.035,.025,.105,"8c989e",6);
+box(H.x-.222,H.y+.075,H.z,.105,.025,.035,"8c989e",6);
+for(const [dx,dz,c]of [[.223,-.027,"d3a966"],[.268,.031,"779eb4"]])cylinder(H.x+dx,H.y+.076,H.z+dz,.032,.032,.022,c,6,"y",12);
+box(H.x-.28,H.y+.067,H.z-.12,.020,.006,.026,"8be4cf",3);
+for(let i=handheldStart;i<data.length;i+=12){
+ const t=.55,cy=Math.cos(t),sy=Math.sin(t),yy=data[i+1]-H.y,zz=data[i+2]-H.z,ny=data[i+4],nz=data[i+5];
+ data[i+1]=H.y+yy*cy-zz*sy;data[i+2]=H.z+yy*sy+zz*cy;data[i+4]=ny*cy-nz*sy;data[i+5]=ny*sy+nz*cy;
+}
+
 // Flush metal fasteners, panel seams and cable guide. Physical shape is readable in close-up.
 for(let x of [-3.92,3.92])for(let z of [-1.53,1.18]){
  cylinder(x,1.157,z,.039,.039,.012,"83919d",6,"y",12);
@@ -191,6 +246,12 @@ for(let x of [-3.92,3.92])for(let z of [-1.53,1.18]){
 }
 box(-.58,1.168,-1.33,1.78,.012,.045,"0c1620",6);
 box(-.58,1.179,-1.33,1.67,.006,.008,"538092",3);
+// Small frosted patch in the actual glazing, and front-lit spherical glass.
+// Both are low-cost procedural transparency; no external texture is loaded.
+front(-3.75,3.42,-2.77,1.16,1.03,20);
+const glassColor=col("abc9da"),ring=12,segments=28;
+function globePoint(i,j){let phi=Math.PI*i/ring,theta=2*Math.PI*j/segments,n=[Math.sin(phi)*Math.cos(theta),Math.cos(phi),Math.sin(phi)*Math.sin(theta)];return [[G.x+G.r*n[0],G.y+G.r*n[1],G.z+G.r*n[2]],n,[j/segments,i/ring]]}
+for(let i=0;i<ring;i++)for(let j=0;j<segments;j++){let a=globePoint(i,j),b=globePoint(i+1,j),c=globePoint(i+1,j+1),d=globePoint(i,j+1);for(let [p,n,uv]of [a,b,c,a,c,d])vertex(p,n,glassColor,19,uv)}
 return new Float32Array(data)
 }
 const VERT=`precision mediump float;attribute vec3 aP,aN,aC;attribute float aM;attribute vec2 aUV;uniform vec3 uEye,uForward,uRight,uUp;uniform float uF,uAspect,uHolo,uSpin,uTime;varying vec3 vP,vN,vC;varying float vM;varying vec2 vUV;void main(){vec3 pos=aP,n=aN;if(uHolo>.5){float c=cos(uSpin),s=sin(uSpin);pos=vec3(aP.x*c+aP.z*s,aP.y,-aP.x*s+aP.z*c)+vec3(1.69,1.99,-.19);n=vec3(aN.x*c+aN.z*s,aN.y,-aN.x*s+aN.z*c);}if(aM>14.5&&aM<15.5)pos.x+=sin(uTime*.15+aP.z*.15)*7.;vec3 p=pos-uEye;float d=dot(p,uForward);gl_Position=vec4(dot(p,uRight)*uF/uAspect,dot(p,uUp)*uF,1.002002*d-.2002002,d);vP=pos;vN=n;vC=aC;vM=aM;vUV=aUV;}`;
@@ -208,6 +269,14 @@ float contact(vec2 p,vec2 center,vec2 halfSize){vec2 d=max(abs(p-center)-halfSiz
 void main(){if(vM>17.5&&vM<18.5)discard;if(vM>13.5&&vM<14.5){vec2 uv=vUV;vec2 rainUV=vec2(uv.x*156.+uv.y*.18,uv.y*24.+uTime*.95);vec2 cell=floor(rainUV);vec2 f=fract(rainUV);float r=hash(cell);vec2 rainFoot=footprint(rainUV);float fade=detailWeight(rainUV);
 float line=(1.-smoothstep(.017,.055+min(.08,rainFoot.x*.5),abs(f.x-.5)))*smoothstep(.16,.26,f.y)*(1.-smoothstep(.65,.91,f.y))*step(.67,r)*fade;float drops=(1.-smoothstep(.026,.075,length(vec2((f.x-.5)*.65,(f.y-.30)*1.4))))*step(.94,r)*fade;float reflection=pow(max(0.,1.-abs(uv.x-.14)*7.),2.)*.05+pow(max(0.,1.-abs(uv.x-.74)*9.),2.)*.045;float band=exp(-pow((uv.y-.30+.025*sin(uv.x*16.+uTime*.11))/.055,2.))*.09+exp(-pow((uv.y-.62+.03*sin(uv.x*9.-uTime*.08))/.045,2.))*.055;float glint=pow(max(0.,1.-abs(uv.x-.42)*22.),4.)*.024;
 gl_FragColor=vec4(mix(vec3(.36,.53,.77),vec3(.72,.86,1.),clamp(line+drops,0.,1.)),.014+line*.28+drops*.40+reflection+band*.72+glint);return;}
+// Seasonal exhibit materials: transparent glass and a feathered ice patch.
+if(vM>18.5&&vM<19.5){vec3 n=normalize(vN),v=normalize(uEye-vP);float f=dot(n,v);if(f<=0.)discard;
+ float rim=pow(1.-f,2.6);float shine=pow(max(dot(reflect(-normalize(vec3(-.62,.85,.65)),n),v),0.),40.);
+ gl_FragColor=vec4(vec3(.69,.86,.96)+shine*.22,.055+.78*rim+.36*shine);return;}
+if(vM>19.5&&vM<20.5){vec2 p=vUV*2.-1.;float edge=1.-smoothstep(.72,1.,max(abs(p.x),abs(p.y)));if(edge<.01)discard;
+ vec2 q=vUV*48.;vec2 f=fract(q)-.5;float grain=hash(floor(q));float veins=(1.-smoothstep(.025,.08,min(abs(f.x-f.y),abs(f.x+f.y))))*step(.52,grain)*detailWeight(q);
+ float inner=smoothstep(.0,.83,length(p));float alpha=edge*(.29+.35*inner+veins*.15);
+ gl_FragColor=vec4(vec3(.68,.85,.94)+veins*.05,alpha);return;}
 if(vP.z< -3.35){vec3 n=normalize(vN);float key=max(dot(n,normalize(vec3(.25,1.5,1.0))),0.);vec3 color=vC*(.48+.17*key);if(vM>11.5&&vM<12.5){
  float h=abs(n.x)>.5?vP.z:vP.x;
  float building=hash(vec2(floor(vP.z*.35),floor(h*.24)));
@@ -250,6 +319,8 @@ if(vM>15.5&&n.y>.65&&vP.y>1.08&&vP.y<1.23){float hot=exp(-pow((vP.x-1.68)/.27,2.
 deskShadow=max(deskShadow,contact(vP.xz,vec2(-3.30,.02),vec2(.52,1.12)));
 deskShadow=max(deskShadow,contact(vP.xz,vec2(-2.13,.43),vec2(.32,.42)));
 deskShadow=max(deskShadow,contact(vP.xz,vec2(1.69,-.19),vec2(.47,.43)));
+deskShadow=max(deskShadow,contact(vP.xz,vec2(2.03,.70),vec2(.25,.25)));
+deskShadow=max(deskShadow,contact(vP.xz,vec2(-2.06,1.08),vec2(.32,.17)));
 float strip=exp(-pow((vP.z-1.29)/.085,2.))*.13;
 color*=1.-deskShadow*.58;
 float warmPool=exp(-pow((vP.x-2.78)/.70,2.)-pow((vP.z+.98)/.78,2.))*uLamp;
@@ -277,6 +348,37 @@ x.fillStyle="#545b65";x.fillRect(512,512,512,512);x.fillStyle="#111c25";x.fillRe
 x.strokeStyle="#89949d";x.lineWidth=5;x.strokeRect(535,552,466,430);
 x.save();x.translate(558,590);x.scale(1,3.1);x.fillStyle="#bdd1d8";x.font="bold 39px monospace";x.fillText("JXSH  /  2089",0,53);x.fillStyle="#8eafbf";x.font="19px monospace";x.fillText("PHOSPHOR DISPLAY",0,96);x.restore();
 x.fillStyle="#394653";x.fillRect(0,0,512,512);x.fillStyle="#c9dae5";x.font="bold 35px monospace";x.textAlign="center";x.textBaseline="middle";[..."ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-+=<>[];'/#,.? \\"].forEach((ch,i)=>x.fillText(ch,(i%8)*64+32,Math.floor(i/8)*64+32));x.textAlign="start";x.textBaseline="alphabetic";x.fillStyle="#152821";x.fillRect(512,0,512,512);x.fillStyle="#c1d4aa";x.font="bold 48px monospace";x.fillText("PROJECT",540,210);x.fillText("ODYSSEUS",540,275);x.font="bold 28px monospace";x.fillText("UNDER DEVELOPMENT",540,360);return c;
+}
+// One captured pointer owns the gesture. Once the dead zone is crossed, it
+// remains a drag even if the pointer returns to its original position.
+function bindPointerControls(canvas,{onMove,onTap,onDragStart,onDragEnd,onHover,onLeave}){
+ let drag=null;
+ const distance=(e,d)=>Math.hypot(e.clientX-d.sx,e.clientY-d.sy);
+ canvas.addEventListener("pointerdown",e=>{
+  if(drag||e.isPrimary===false||(e.button!==0&&e.pointerType==="mouse"))return;
+  try{canvas.setPointerCapture(e.pointerId)}catch{return}
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,moved:false};
+ });
+ canvas.addEventListener("pointermove",e=>{
+  if(!drag){if(e.isPrimary!==false)onHover(e);return}
+  if(e.pointerId!==drag.id)return;
+  if(!drag.moved){if(distance(e,drag)<7)return;drag.moved=true;onDragStart()}
+  onMove(e.clientX-drag.x,e.clientY-drag.y);
+  drag.x=e.clientX;drag.y=e.clientY;
+ });
+ canvas.addEventListener("pointerup",e=>{
+  if(!drag||e.pointerId!==drag.id)return;
+  const completed=drag;drag=null;
+  if(completed.moved)onDragEnd();
+  else if(distance(e,completed)<7)onTap(e);
+ });
+ const cancel=e=>{
+  if(!drag||e.pointerId!==drag.id)return;
+  const moved=drag.moved;drag=null;if(moved)onDragEnd();
+ };
+ canvas.addEventListener("pointercancel",cancel);
+ canvas.addEventListener("lostpointercapture",cancel);
+ canvas.addEventListener("pointerleave",onLeave);
 }
 function create(canvas,stage,options={}){
 let gl=null,program=null,baseProgram=null,cinemaProgram=null,cinema=null,texture=null,raf=0,timer=0,alive=true,visible=true,dirty=true,az=0,el=0,zoom=1,desk=false,lamp=true,roomLevel=1,power=false,orbit=false;let lastCamera,staticBuf,holoBuf,holoCount=0,holoForm="entangle",holoMaterial="copper",quality="auto",motion=!matchMedia("(prefers-reduced-motion: reduce)").matches,suspended=false,blend=0,lastFrame=0,lastTexture=0,angle=.4,sceneTime=0,autoCap=stage.clientWidth<760?1.4:1.18,slowFrames=0,focusAz=null,cinemaCap=stage.clientWidth<760?1.3:1.4,cinemaSlow=0,autoDelay=58,cinemaDelay=115,lastMirror=-Infinity,mirrorKey="",aa=false,highp=false,interacting=false;const sizeData=mesh();const pins=options.pins||{};
@@ -333,18 +435,19 @@ function zoomBy(d){zoom=clamp(zoom+d,.80,1.35);invalidate()}
 function reset(){focusAz=null;az=0;el=0;zoom=1;desk=false;invalidate()}
 function setDesk(on){focusAz=null;desk=!!on;zoom=1;invalidate()}
 function focusInstrument(){desk=false;zoom=stage.clientWidth<760?1.24:1.08;el=-.12;focusAz=-.62;invalidate()}
-let drag=null;
-canvas.addEventListener("pointerdown",e=>{if(e.button!==0&&e.pointerType==="mouse")return;drag={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,id:e.pointerId};canvas.setPointerCapture(e.pointerId)});
 function hoverAt(e){if(!lastCamera)return;const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let key=null,best=50;for(const [k,p] of Object.entries({...A,computer:[-.58,2.17,.38]})){const q=project(p,lastCamera);if(!q)continue;let d=Math.hypot(q[0]*r.width-x,q[1]*r.height-y);if(d<best){best=d;key=k}}for(const [k,p]of Object.entries(pins))p.classList.toggle("nearby",k===key);canvas.style.cursor=key?"pointer":"grab"}
-canvas.addEventListener("pointermove",e=>{if(!drag||drag.id!==e.pointerId){hoverAt(e);return}const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!interacting&&Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>7){interacting=true;if(!motion)resize()}move(-dx*.006,dy*.005);drag.x=e.clientX;drag.y=e.clientY});
-canvas.addEventListener("pointerup",e=>{if(drag&&Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<7&&lastCamera){const rect=canvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;let nearest=null,best=55;const points={...A,computer:[-.58,2.17,.38],power:[.43,1.41,.28]};for(const [key,point]of Object.entries(points)){const q=project(point,lastCamera);if(!q)continue;const d=Math.hypot(q[0]*rect.width-x,q[1]*rect.height-y);if(d<best){best=d;nearest=key==="power"?"computer":key}}if(nearest)options.onObject?.(nearest)}drag=null;if(interacting){interacting=false;if(!motion)resize()}});
-canvas.addEventListener("pointerleave",()=>{Object.values(pins).forEach(p=>p.classList.remove("nearby"));canvas.style.cursor="grab"});
-for(const event of ["pointercancel","lostpointercapture"])canvas.addEventListener(event,()=>{drag=null;if(interacting){interacting=false;if(!motion)resize()}});
+function tapAt(e){if(!lastCamera)return;const rect=canvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;let nearest=null,best=55;const points={...A,computer:[-.58,2.17,.38],power:[.43,1.41,.28]};for(const [key,point]of Object.entries(points)){const q=project(point,lastCamera);if(!q)continue;const d=Math.hypot(q[0]*rect.width-x,q[1]*rect.height-y);if(d<best){best=d;nearest=key==="power"?"computer":key}}if(nearest)options.onObject?.(nearest)}
+bindPointerControls(canvas,{
+ onMove:(dx,dy)=>move(-dx*.006,dy*.005),onTap:tapAt,onHover:hoverAt,
+ onDragStart:()=>{interacting=true;if(!motion)resize()},
+ onDragEnd:()=>{interacting=false;if(!motion)resize()},
+ onLeave:()=>{Object.values(pins).forEach(p=>p.classList.remove("nearby"));canvas.style.cursor="grab"}
+});
 canvas.addEventListener("keydown",e=>{const fn={"ArrowLeft":()=>move(-.10),"ArrowRight":()=>move(.10),"ArrowUp":()=>move(0,.07),"ArrowDown":()=>move(0,-.07),"+":()=>zoomBy(.1),"=":()=>zoomBy(.1),"-":()=>zoomBy(-.1),"Home":reset}[e.key];if(fn){e.preventDefault();fn()}});
 const fail=()=>{alive=false;cinema=null;cinemaProgram=null;baseProgram=null;gl=null;stage.classList.remove("live");options.onFallback?.()};canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();fail()});canvas.addEventListener("webglcontextrestored",()=>{try{alive=true;make();options.onRestore?.()}catch{fail()}});
 if("ResizeObserver"in window)new ResizeObserver(resize).observe(stage);else window.addEventListener("resize",resize);if("IntersectionObserver"in window)new IntersectionObserver(e=>{visible=e[0].isIntersecting;invalidate()}).observe(stage);document.addEventListener("visibilitychange",invalidate);
 if(new URLSearchParams(location.search).get("static")==="1")fail();else try{make()}catch(e){console.warn("Studio static fallback:",e.message);fail()}
 return {get ready(){return !!gl},move,zoomBy,reset,setDesk,focusInstrument,setLamp:v=>{lamp=!!v;invalidate()},setRoom:v=>{roomLevel=clamp(Number(v)||1,.3,1.3);invalidate()},setPower:v=>{power=!!v;upload()},setOrbital:v=>{orbit=!!v;upload()},setQuality,setMotion:v=>{motion=!!v;lastFrame=0;resize()},setSuspended:v=>{suspended=!!v;if(v&&timer){clearTimeout(timer);timer=0}if(!v)invalidate()},setHoloForm:v=>{if(["entangle","threshold","resonance"].includes(v)){holoForm=v;uploadHolo()}},setHoloMaterial:v=>{if(["chrome","copper","violet","obsidian"].includes(v)){holoMaterial=v;uploadHolo()}},getProjection:()=>lastCamera};
 }
-return {mesh,camera,project,create,anchors:A,transformSynth,resolution};
+return {mesh,camera,project,create,anchors:A,transformSynth,resolution,bindPointerControls};
 });

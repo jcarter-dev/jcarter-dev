@@ -833,3 +833,14 @@ body.tools-open .stage #hotspots .pin.guide-target>b,body.projects-open .stage #
  .guide-card *{color:CanvasText}
  .stage #hotspots .pin.guide-target{border-color:Highlight!important}
 }
+
+/* Full-page links stay visible and usable without booting the CRT. */
+.project-strip .index-help{margin:0 0 10px;color:var(--hud-muted);font:11px/1.45 var(--mono)}
+.project-strip .project-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;align-items:stretch}
+.project-strip .project-direct{min-width:56px;min-height:44px;display:grid;place-items:center;padding:5px;border:1px solid #7c8aa144;border-radius:4px;background:#182737;color:var(--hud-cyan);font:600 10px var(--mono);text-align:center;white-space:nowrap;text-decoration:none}
+.project-strip .project-direct:is(:hover,:focus-visible){border-color:var(--hud-focus);background:#273c54}
+.project-strip .project-row button .arrow{display:none}
+.stage #hotspots .exhibit-pin::before,.stage #hotspots .exhibit-pin::after{border-color:#e3c591}
+
+.project-strip .portfolio-overview{display:flex;align-items:center;justify-content:center;min-height:44px;color:var(--hud-cyan);background:#17283a;border:1px solid #769bb377;border-radius:4px;font:600 12px var(--mono);text-decoration:none;margin:0 0 8px}
+.project-strip .portfolio-overview:is(:hover,:focus-visible){border-color:var(--hud-focus);background:#273c54}
