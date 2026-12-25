@@ -44,12 +44,12 @@ dialog .mark{color:#a47d35;font-size:1.8rem;line-height:1}
 @media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(orientation:landscape) and (max-height:500px){main{max-width:920px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8px}.stage{grid-column:1;grid-row:1/5;max-width:360px}.title{grid-column:2}.controls,.status,.hint,.footer{grid-column:2}.stage{margin:0}}
 
-.portfolio-home{display:inline-flex;gap:8px;align-items:center;text-decoration:none;color:inherit;opacity:.89;font:600 10px/1.4 system-ui,sans-serif;letter-spacing:.17em;text-transform:uppercase;margin:0 auto 15px}.portfolio-home strong{display:inline-block;padding:4px 6px;border:1px solid currentColor;letter-spacing:.18em;font-weight:750}.portfolio-home:hover{opacity:1;text-decoration:underline}.portfolio-home:focus-visible{outline:2px solid currentColor;outline-offset:4px}.portfolio-home span{opacity:.82}.demo-detail{font:12px/1.5 system-ui,sans-serif;opacity:.84;margin:10px auto;max-width:55ch}
+.portfolio-home{display:inline-flex;gap:8px;align-items:center;text-decoration:none;color:inherit;opacity:.89;font:600 10px/1.4 system-ui,sans-serif;letter-spacing:.17em;text-transform:uppercase;margin:0 auto 15px}.portfolio-home strong{display:inline-block;padding:4px 6px;border:1px solid currentColor;letter-spacing:.18em;font-weight:750}.portfolio-home:hover{opacity:1}.portfolio-home .season-back:hover{text-decoration:underline}.portfolio-home:focus-visible{outline:2px solid currentColor;outline-offset:4px}.portfolio-home span{opacity:.82}.demo-detail{font:12px/1.5 system-ui,sans-serif;opacity:.84;margin:10px auto;max-width:55ch}
 </style>
-</head>
+<style id="jxsh-brand-links">/* Keep the existing signature styling, only add link behavior. */a.jxsh-link,a.jxsh-link:hover,a.jxsh-link:visited{text-decoration:none !important;cursor:pointer}a.jxsh-inline,a.jxsh-inline:hover,a.jxsh-inline:visited{color:inherit;font:inherit;letter-spacing:inherit}a.jxsh-link:focus-visible{outline:2px solid currentColor;outline-offset:4px}</style><style>.portfolio-home .season-back{color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none}.portfolio-home .season-back:focus-visible{outline:2px solid currentColor;outline-offset:4px}</style></head>
 <body>
 <main>
-<header class="title"><a class="portfolio-home" href="index.html"><strong>JXSH</strong><span>← Seasonal experiments</span></a><p class="eyebrow">Interaction study · 01</p><h1 id="greeting">The Enchanted Snow Globe</h1><p class="dedication" id="subtitle">An interactive miniature winter scene.</p></header>
+<header class="title"><div class="portfolio-home"><a class="jxsh-link jxsh-inline" href="https://jcarter-dev.github.io/jcarter-dev/portfolio/" aria-label="JXSH portfolio home"><strong>JXSH</strong></a><a class="season-back" href="index.html"><span>← Seasonal experiments</span></a></div><p class="eyebrow">Interaction study · 01</p><h1 id="greeting">The Enchanted Snow Globe</h1><p class="dedication" id="subtitle">An interactive miniature winter scene.</p></header>
 <div class="stage" tabindex="0" role="button" aria-label="Shake the snow globe. Press Enter or Space to swirl the snow." id="stage">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 570" aria-hidden="true">
 <defs>
@@ -188,9 +188,9 @@ dialog .mark{color:#a47d35;font-size:1.8rem;line-height:1}
 </div>
 <p class="hint">Give the globe a little shake, or drag it to stir the snow.</p>
 <div class="controls"><button class="primary" id="shake">Shake globe</button><button id="motion" type="button">Enable motion</button><button id="reveal">How it works</button></div>
-<p class="status" id="status" role="status" aria-live="polite"></p><p class="footer">JXSH / Visual Development</p>
+<p class="status" id="status" role="status" aria-live="polite"></p><p class="footer"><a class="jxsh-link jxsh-inline" href="https://jcarter-dev.github.io/jcarter-dev/portfolio/" aria-label="JXSH portfolio home">JXSH / Visual Development</a></p>
 </main>
-<dialog id="letter" aria-labelledby="letter-title"><div class="letter-sheet"><div class="mark" aria-hidden="true">❄</div><h2 id="letter-title" tabindex="-1">A miniature world in motion</h2><p id="letter-message">A layered SVG scene sits behind a Canvas 2D snowfall simulation. Tap, drag or shake to stir the particles. Device motion requires supported hardware and permission; buttons and keyboard work without it.</p><p class="from" id="letter-from">JXSH · Interaction design</p><div class="letter-actions"><button id="close">Back to the globe</button></div></div></dialog>
+<dialog id="letter" aria-labelledby="letter-title"><div class="letter-sheet"><div class="mark" aria-hidden="true">❄</div><h2 id="letter-title" tabindex="-1">A miniature world in motion</h2><p id="letter-message">A layered SVG scene sits behind a Canvas 2D snowfall simulation. Tap, drag or shake to stir the particles. Device motion requires supported hardware and permission; buttons and keyboard work without it.</p><p class="from" id="letter-from"><a class="jxsh-link jxsh-inline" href="https://jcarter-dev.github.io/jcarter-dev/portfolio/" aria-label="JXSH portfolio home">JXSH · Interaction design</a></p><div class="letter-actions"><button id="close">Back to the globe</button></div></div></dialog>
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
