@@ -9,7 +9,7 @@ let checks=0;
 const check=(actual,expected)=>{assert.equal(actual,expected);checks++};
 const scripts=name=>Array.from(fs.readFileSync(path.join(root,name+'.html'),'utf8').matchAll(/<script>([\s\S]*?)<\/script>/g),m=>m[1]);
 class El{
- constructor(id){this.id=id;this.listeners={};this.style={};this.dataset={};this.classList={toggle(){},add(){},remove(){}};this.paused=true;this.currentTime=0;this.playedCalls=0;this.attrs={};this.width=this.height=400;}
+ constructor(id){this.id=id;this.listeners={};this.style={};this.dataset={};const classes=new Set();this.classList={toggle(c,on){if(on===undefined)on=!classes.has(c);on?classes.add(c):classes.delete(c);return on},add(c){classes.add(c)},remove(c){classes.delete(c)},contains(c){return classes.has(c)}};this.paused=true;this.currentTime=0;this.playedCalls=0;this.attrs={};this.width=this.height=400;}
  addEventListener(ev,cb){(this.listeners[ev]??=[]).push(cb)}
  removeEventListener(ev,cb){this.listeners[ev]=(this.listeners[ev]||[]).filter(x=>x!==cb)}
  emit(ev,e={}){for(const fn of this.listeners[ev]||[])fn(e);return this['on'+ev]?.(e)}
@@ -32,10 +32,10 @@ function setup(name, reduceMotion=true){
  doc.querySelectorAll=()=>[new El('r1'),new El('r2'),new El('r3')];doc.dispatchEvent=e=>doc.emit(e.type,e);
  const win=new El('window');
  const reduce={matches:reduceMotion,addEventListener(){}};
- const context=vm.createContext({document:doc,window:win,devicePixelRatio:1,matchMedia:()=>reduce,ResizeObserver:class{observe(){}},
-  requestAnimationFrame:()=>1,cancelAnimationFrame(){},setTimeout:()=>1,clearTimeout(){},Event:class{constructor(type){this.type=type}},console});
+ let timerId=0;const timers=new Map();const context=vm.createContext({document:doc,window:win,devicePixelRatio:1,matchMedia:()=>reduce,ResizeObserver:class{observe(){}},
+  requestAnimationFrame:()=>1,cancelAnimationFrame(){},setTimeout:(fn,ms)=>{timers.set(++timerId,{fn,ms});return timerId},clearTimeout:id=>timers.delete(id),Event:class{constructor(type){this.type=type}},console});
  for(const script of scripts(name))vm.runInContext(script,context,{filename:name+'.html'});
- return {get,doc,win,context};
+ return {get,doc,win,context,timers};
 }
 (async()=>{
  // Globe: no audio dependency; stars and scene initialize; button, key, drag,
@@ -77,7 +77,18 @@ function setup(name, reduceMotion=true){
  // Firehouse: reject wrong sequence; repeatedly play identified sound; hint,
  // completion dialogue, mute, reopening and reset without skipping states.
  {
- const {get}=setup('firehouse');
+ const {get,timers,win}=setup('firehouse');
+ const truck=get('truck'),scene=get('scene'),clip=get('sfx-truck');
+ const active=()=>scene.classList.contains('truck-active');
+ const tap=()=>truck.emit('click');
+ tap();check(active(),true);check(truck.attrs['aria-pressed'],'true');check(clip.paused,false);check(scene.dataset.step,0);
+ tap();check(active(),false);check(clip.paused,true);check(truck.attrs['aria-pressed'],'false');check(timers.size,0);
+ tap();check(clip.playedCalls,2);const timer=[...timers.values()].find(t=>t.ms===3300);check(!!timer,true);timer.fn();check(active(),false);check(clip.paused,true);
+ tap();get('sound').emit('click');check(active(),false);check(clip.paused,true);
+ tap();check(active(),true);check(clip.playedCalls,3);get('reset').emit('click');check(active(),false);check(scene.dataset.step,0);
+ get('sound').emit('click');tap();win.emit('pagehide');check(active(),false);check(clip.paused,true);
+ tap();get('bell').emit('click');check(active(),false);check(clip.paused,true);check(scene.dataset.step,0);
+ get('sfx-bell').playedCalls=0;
  get('bell').emit('click');check(get('scene').dataset.step,0);check(get('sfx-bell').playedCalls,1);
  get('hint').emit('click');check(get('feedback').textContent,'Look beside the left-hand door.');
  get('lantern').emit('click');get('lantern').emit('click');check(get('scene').dataset.step,1);check(get('sfx-lantern').playedCalls,2);
