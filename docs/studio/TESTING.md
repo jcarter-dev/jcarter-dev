@@ -56,3 +56,7 @@ This is a procedural, cinematic stylized 3D prototype, not a photorealistic rend
 ## Security and privacy
 
 No account, tracking, backend, data upload, or API key is required. The room uses original generated geometry and artwork. Import is limited to a user-selected bounded Afterglow JSON backup, parsed against a strict schema; imported values are scoped to the desktop. The simulated terminal only runs predefined commands. Existing public portfolio demos are allowlisted.
+
+## December 26 — palette replacement reliability
+
+A failed or superseded Afterglow backup import no longer leaves a previous backup selectable or overwrites a newer file's results. The current applied desktop appearance remains unchanged until a valid palette is explicitly chosen. Empty and oversized backups produce clear status messages; oversized inputs are rejected before reading. Two failure cases were reproduced with the actual Studio entry point using disposable DOM and file doubles, then corrected. All 63 Studio, ORBITAL, SYNTH, Greg and palette tests passed, including three new import lifecycle tests. Live browser launch timed out in the cloud browser during this review; no physical-device or file-chooser verification is claimed.

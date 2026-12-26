@@ -168,3 +168,62 @@ test('pointer release far from the initial point is not a tap even if no moves w
  assert.deepEqual(f.events,[]);
 });
 test('constellation is emitted behind room glass in depth order',()=>{const source=fs.readFileSync(path.join(__dirname,'scene.js'),'utf8');assert.ok(source.indexOf('const constellation=')<source.indexOf('front(0,4.7,-3.16'));});
+
+// Exercise the actual browser entry point with disposable file/DOM doubles.
+function paletteImportFixture(){
+ const vm=require('node:vm'),nodes=new Map();
+ const node=id=>{
+  if(!nodes.has(id)){
+   const handlers={},props=new Map();
+   nodes.set(id,{id,handlers,props,options:[],value:'',textContent:'',disabled:false,
+    style:{setProperty:(k,v)=>props.set(k,v),removeProperty:k=>props.delete(k)},
+    setAttribute(){},addEventListener(k,v){handlers[k]=v},
+    replaceChildren(...children){this.options=children;this.value=children[0]?.value||''},
+    add(option){this.options.push(option)},focus(){},classList:{toggle(){},contains(){return false},remove(){}}
+   });
+  }
+  return nodes.get(id);
+ };
+ const document={getElementById:node,querySelector:node,querySelectorAll:()=>[],addEventListener(){},body:node('body')};
+ const window={StudioRoom:{create:()=>({ready:false})},StudioPalette:require('./extra/palette.js'),addEventListener(){}};
+ vm.runInNewContext(fs.readFileSync(path.join(__dirname,'app.js'),'utf8'),{window,document,matchMedia:()=>({matches:false}),location:{search:''},URLSearchParams,Option:function(text,value){this.text=text;this.value=value}});
+ const select=node('paletteSelect'),status=node('paletteStatus'),desktop=node('desktop');
+ const importFile=(file)=>node('paletteFile').handlers.change({target:{files:file?[file]:[]}});
+ const backup=name=>JSON.stringify({version:1,palettes:[{name,theme:'#theme=1.111111.222222.ffeeaa.000'}]});
+ const file=name=>({size:100,text:async()=>backup(name)});
+ return {select,status,desktop,importFile,file,backup};
+}
+test('invalid replacement cannot leave an earlier palette selectable or change the applied appearance',async()=>{
+ const f=paletteImportFixture();
+ await f.importFile(f.file('First'));
+ f.select.value='0';f.select.handlers.change({target:f.select});
+ const applied=[...f.desktop.props];assert.ok(applied.length>0);
+ await f.importFile({size:10,text:async()=>'{bad json'});
+ assert.equal(f.select.disabled,true);assert.equal(f.select.options.length,1);
+ assert.match(f.status.textContent,/not a valid/i);
+ assert.deepEqual([...f.desktop.props],applied);
+});
+test('late completion of an older file cannot overwrite a newer palette selection or error',async()=>{
+ const f=paletteImportFixture();
+ let resolve;
+ const older=f.importFile({size:100,text:()=>new Promise(r=>resolve=r)});
+ await f.importFile(f.file('Newest'));
+ resolve(f.backup('Old'));await older;
+ assert.equal(f.select.options[1]?.text,'Newest');
+ let reject;
+ const pending=f.importFile({size:100,text:()=>new Promise((_,r)=>reject=r)});
+ await f.importFile(f.file('Keep'));
+ reject(Error('old failure'));await pending;
+ assert.equal(f.select.options[1]?.text,'Keep');
+ assert.match(f.status.textContent,/1 palette/);
+});
+test('palette selection stays disabled during a pending or empty read and oversized files never read',async()=>{
+ const f=paletteImportFixture();
+ await f.importFile(f.file('First'));
+ let resolve;const pending=f.importFile({size:50,text:()=>new Promise(r=>resolve=r)});
+ assert.equal(f.select.disabled,true);assert.equal(f.select.options.length,1);assert.match(f.status.textContent,/Reading/);
+ resolve(JSON.stringify({version:1,palettes:[]}));await pending;
+ assert.equal(f.select.disabled,true);assert.match(f.status.textContent,/No saved palettes/);
+ await f.importFile({size:16385,text:()=>{throw Error('must not call text')}});
+ assert.equal(f.select.disabled,true);assert.match(f.status.textContent,/exceeds 16 KB/);
+});

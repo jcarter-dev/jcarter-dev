@@ -25,7 +25,7 @@ function command(input,now=new Date()){
 }
 function init(){
 const $=id=>document.getElementById(id),reduce=matchMedia("(prefers-reduced-motion: reduce)"),dialog=$("desktopDialog"),status=$("message"),stage=$("stage");
-let guide=null,powered=false,booting=false,bootTimer=null,opened=null,previousFocus=null,lamp=true,desk=false,motion=!reduce.matches&&new URLSearchParams(location.search).get("motion")!=="off",clockTimer=null,palettes=[];
+let guide=null,powered=false,booting=false,bootTimer=null,opened=null,previousFocus=null,lamp=true,desk=false,motion=!reduce.matches&&new URLSearchParams(location.search).get("motion")!=="off",clockTimer=null,palettes=[],paletteReadId=0;
 const scoped=$("desktop"),log=$("terminalLog");
 const scene=window.StudioRoom.create($("room"),stage,{pins:{computer:$("pin-computer"),lamp:$("pin-lamp"),radio:$("pin-radio"),gallery:$("pin-art"),synth:$("pin-synth"),greg:$("pin-greg"),orbital:$("pin-orbital"),odysseus:$("pin-odysseus"),globe:$("pin-globe"),firehouse:$("pin-firehouse"),winterwindow:$("pin-winterwindow")},onFallback:()=>fallback(),onRestore:()=>restore(),onQualityFallback:()=>{$("quality").value="auto";status.textContent="Cinematic graphics unavailable; Auto restored.";},onObject:key=>{if(Object.hasOwn(APPS,key))showDesktop(key);else actions[key]?.()}});
 function fallback(){$("renderStatus").textContent="STATIC VIEW";["zoomIn","zoomOut","reset","viewButton","instrumentView","motionButton","quality","roomLight","lampButton","holoForm","holoMaterial"].forEach(i=>$(i).disabled=true);status.textContent="3D graphics are unavailable. The controls and all projects still work."}
@@ -70,7 +70,25 @@ $("closeTerminal").onclick=home;$("terminalForm").addEventListener("submit",e=>{
 $("settingsButton").onclick=()=>{clearFrame();showSection("settings")};$("closeSettings").onclick=home;
 function displaySettings(){const screen=document.querySelector(".crt-screen");screen.style.setProperty("--crt-scan",Number($("scanlines").value)/100);screen.style.setProperty("--crt-radius",(2+Number($("curvature").value)*.2)+"px");screen.style.boxShadow="inset 0 0 24px #000, 0 0 "+Math.round(Number($("phosphor").value)*.24)+"px #7ecb77"+Math.round(Number($("phosphor").value)*1.2).toString(16).padStart(2,"0")}
 for(const id of ["scanlines","phosphor","curvature"])$(id).addEventListener("input",displaySettings);displaySettings();
-$("paletteFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;$("paletteStatus").textContent="";try{if(!window.StudioPalette)throw Error("Importer unavailable");if(f.size>16384)throw Error("Backup exceeds 16 KB.");palettes=window.StudioPalette.parse(await f.text());const sel=$("paletteSelect");sel.replaceChildren(new Option("Choose palette",""));palettes.forEach((p,i)=>sel.add(new Option(p.name,String(i))));sel.disabled=!palettes.length;$("paletteStatus").textContent=palettes.length+" palette(s) available."}catch(err){$("paletteStatus").textContent=err.message}});
+$("paletteFile").addEventListener("change",async e=>{
+ const f=e.target.files[0];if(!f)return;
+ const readId=++paletteReadId,sel=$("paletteSelect"),feedback=$("paletteStatus");
+ // A new file selection replaces the list, not the already-applied appearance.
+ palettes=[];sel.replaceChildren(new Option("Choose palette",""));sel.disabled=true;
+ feedback.textContent="Reading palette backup…";
+ try{
+  if(!window.StudioPalette)throw Error("Importer unavailable");
+  if(f.size>16384)throw Error("Backup exceeds 16 KB.");
+  const raw=await f.text();
+  if(readId!==paletteReadId)return;
+  palettes=window.StudioPalette.parse(raw);
+  palettes.forEach((p,i)=>sel.add(new Option(p.name,String(i))));
+  sel.disabled=!palettes.length;
+  feedback.textContent=palettes.length?palettes.length+" palette(s) available. Choose one to apply.":"No saved palettes in this backup. Current appearance unchanged.";
+ }catch(err){
+  if(readId===paletteReadId)feedback.textContent=err.message+" Current appearance unchanged.";
+ }
+});
 $("paletteSelect").addEventListener("change",e=>{if(!e.target.value)return;try{const p=palettes[Number(e.target.value)];if(!p)throw Error("Select a palette");const result=window.StudioPalette.apply(scoped,p);$("scanlines").value=p.effects.crt?p.advanced.amounts[2]:0;$("phosphor").value=p.effects.neon?p.advanced.amounts[1]:0;displaySettings();$("paletteStatus").textContent="Applied "+p.name+(result.adjustments?.length?" with contrast corrections.":".")}catch(err){$("paletteStatus").textContent=err.message}});
 $("resetAppearance").onclick=()=>{window.StudioPalette?.apply(scoped,null);$("paletteSelect").value="";$("scanlines").value=18;$("phosphor").value=35;$("curvature").value=40;displaySettings();$("paletteStatus").textContent="Default appearance restored."};
 const actions={computer:()=>showDesktop(),lamp:()=>setLamp(!lamp),radio:radioExhibit,gallery:()=>{const p=$("holoPanel");p.hidden=!p.hidden;if(!p.hidden){guide?.visit("gallery");notice(scene.ready?"AUREL miniature: select a form and material.":"3D is unavailable here. Open the full exhibition for its static fallback.");$("holoForm").focus()}},odysseus:()=>notice("PROJECT ODYSSEUS — UNDER DEVELOPMENT. Visual Easter egg only; no private system connected.")};
