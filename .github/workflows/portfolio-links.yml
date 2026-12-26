@@ -23,6 +23,8 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - run: python3 -m unittest discover -s scripts
       - run: python3 scripts/check_portfolio_links.py
+      - run: python3 docs/seasonal/test_assets.py
+      - run: node --test docs/seasonal/test_interactions.cjs
 
   public-demos:
     if: github.event_name != 'pull_request'

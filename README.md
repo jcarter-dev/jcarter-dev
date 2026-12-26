@@ -1,8 +1,10 @@
+<a href="https://jcarter-dev.github.io/jcarter-dev/portfolio/">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jcarter-dev/jcarter-dev/main/assets/jxsh-portfolio-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/jcarter-dev/jcarter-dev/main/assets/jxsh-portfolio-light.svg">
   <img alt="JXSH developer portfolio" src="https://raw.githubusercontent.com/jcarter-dev/jcarter-dev/main/assets/jxsh-portfolio-dark.svg" width="900">
 </picture>
+</a>
 
 # Josh Carter
 
@@ -16,7 +18,7 @@ I study Computer Science at Fayetteville State University and earned my A.A.S. i
 
 ## Current development
 
-**Project ODYSSEUS** (in development, private repo) is my local-first AI and computing project. I'm building toward private, user-controlled tools that make better use of the devices I already own. The current isolated prototype supports saved conversations, user-reviewed context, local knowledge and offline recovery. Its latest candidate passed 284 automated checks and six offline recovery checks with test data; native hardware, live inference and physical-device validation are still in progress.
+**Project ODYSSEUS** (in development, private repo) is my local-first AI and computing project. I'm building toward private, user-controlled tools that make better use of the devices I already own. The current isolated prototype supports saved conversations, user-reviewed context, local knowledge and offline recovery. Automated testing and offline recovery checks are part of ongoing validation. The project is not publicly available yet.
 
 ## Featured work
 

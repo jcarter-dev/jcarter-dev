@@ -32,7 +32,7 @@ class Parser(HTMLParser):
   if tag in ("img", "a", "script", "audio", "iframe", "link"):
    for key in ("src", "href"):
     if key in attrs:
-     self.refs.append(attrs[key])
+     self.refs.append((tag, key, attrs[key], attrs.get("class", "").split()))
 
 checks = 0
 for name, audio in EXPECTED_AUDIO.items():
@@ -45,7 +45,12 @@ for name, audio in EXPECTED_AUDIO.items():
  assert not re.search(r"data:image/[^;,]+;base64", s), (name, "embedded raster")
  assert "CARD_CONFIG" not in s and "safeLocal" not in s, (name, "old personalization config")
  checks += 2
- for u in p.refs:
+ for tag, key, u, classes in p.refs:
+  # The deliberate portfolio-home anchor is navigation, never a remote asset.
+  if tag == "a" and key == "href" and "jxsh-link" in classes:
+   assert u == "https://jcarter-dev.github.io/jcarter-dev/portfolio/", (name, "wrong JXSH home")
+   checks += 1
+   continue
   if u.startswith("data:audio/"):
    continue
   assert not re.match(r"^(https?:|//|javascript:)", u), (name, u)

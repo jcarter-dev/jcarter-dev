@@ -1,7 +1,7 @@
 import tempfile
 from pathlib import Path
 import unittest
-from check_portfolio_links import check_local
+from check_portfolio_links import check_local, check_portfolio_page
 
 
 class LinkChecks(unittest.TestCase):
@@ -37,6 +37,29 @@ class LinkChecks(unittest.TestCase):
             )
             self.assertEqual(check_local(root), (0, []))
 
+
+    def test_portfolio_page_references(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            page = root / "docs/portfolio"
+            page.mkdir(parents=True)
+            (page / "style.css").touch()
+            (page / "index.html").write_text(
+                '<a href="#tools">Tools</a><section id="tools"></section>'
+                '<link href="style.css"><img src="missing.png">'
+                '<a href="#about">About</a><a href="../../README.md">Outside</a>'
+                '<a href="https://example.org">External</a>', encoding="utf-8")
+            count, errors = check_portfolio_page(root)
+            self.assertEqual(count, 5)
+            self.assertEqual(len(errors), 3)
+            self.assertTrue(any("missing.png" in e for e in errors))
+            self.assertTrue(any("#about" in e for e in errors))
+            self.assertTrue(any("README.md" in e for e in errors))
+
+    def test_actual_portfolio_has_no_broken_local_references(self):
+        count, errors = check_portfolio_page(Path(__file__).resolve().parents[1])
+        self.assertGreater(count, 10)
+        self.assertEqual(errors, [])
 
 if __name__ == "__main__":
     unittest.main()
