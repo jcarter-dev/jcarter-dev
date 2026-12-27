@@ -227,3 +227,15 @@ test('palette selection stays disabled during a pending or empty read and oversi
  await f.importFile({size:16385,text:()=>{throw Error('must not call text')}});
  assert.equal(f.select.disabled,true);assert.match(f.status.textContent,/exceeds 16 KB/);
 });
+
+test('palette backup file picker has a specific accessible name and linked help',()=>{
+ const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
+ const input=html.match(/<input\b[^>]*\bid="paletteFile"[^>]*>/)?.[0];
+ assert.ok(input,'palette file input exists');
+ assert.match(input,/\btype="file"/);
+ assert.match(input,/\baria-label="Afterglow palette backup file"/);
+ assert.match(input,/\baria-describedby="paletteHelp"/);
+ assert.match(html,/<p id="paletteHelp">Import a local Afterglow palette backup[^<]+<\/p>/);
+ assert.doesNotMatch(input,/\b(?:tabindex|disabled|hidden)(?:=|\s|>)/);
+ assert.match(html,/<p id="paletteStatus" role="status"><\/p>/);
+});

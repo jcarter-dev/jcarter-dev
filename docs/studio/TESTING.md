@@ -60,3 +60,7 @@ No account, tracking, backend, data upload, or API key is required. The room use
 ## December 26 — palette replacement reliability
 
 A failed or superseded Afterglow backup import no longer leaves a previous backup selectable or overwrites a newer file's results. The current applied desktop appearance remains unchanged until a valid palette is explicitly chosen. Empty and oversized backups produce clear status messages; oversized inputs are rejected before reading. Two failure cases were reproduced with the actual Studio entry point using disposable DOM and file doubles, then corrected. All 63 Studio, ORBITAL, SYNTH, Greg and palette tests passed, including three new import lifecycle tests. Live browser launch timed out in the cloud browser during this review; no physical-device or file-chooser verification is claimed.
+
+## December 27 — palette picker accessibility
+
+The existing file picker now has a purpose-specific accessible name (“Afterglow palette backup file”) and an association with the visible local-import instructions. Its type, acceptance filter, native keyboard focus behavior, status feedback, appearance and import behavior are unchanged by the markup. The new source regression fails on the original markup and passes on the corrected markup; all 64 Node tests pass, including the existing invalid/replaced-backup interaction tests. Native screen-reader and file-chooser behavior are not established by the source and simulated tests.
