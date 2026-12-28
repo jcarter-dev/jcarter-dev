@@ -37,3 +37,9 @@ python project/tests/verify_studio.py --jdk-bin /path/to/jdk/bin --output /tmp/a
 ```
 
 Use `--browser` with a Chromium executable to reuse an existing installation. Omit `--legacy` if the old tag is unavailable; the current-format round-trip still runs. Without `--jdk-bin`, the browser tests run but compilation and Swing checks are skipped.
+
+## December 28 — saved palettes in multiple tabs
+
+On the live public Afterglow page, two disposable browser tabs started with an empty palette shelf. Saving A in one tab and B in the other replaced A. Reload confirmed only B survived. Both test palettes were removed. The shelf now rechecks persisted data before save, load, remove, backup and after reading a restore file; if the list changed, the action stops and prompts the user to review the refreshed list and try again. Unreadable storage is not overwritten. No schema, visual layout, export format or A/B mode change. This protects observed stale-tab actions; browser localStorage does not provide an atomic compare-and-swap across simultaneous writes.
+
+23 Node checks passed (six new shelf tests including stale save, remove/backup/load, delayed restore, corrupt storage and same-tab operations). Three generated Java variants ran the existing headless Settings check. The live baseline downloaded and ran a valid Vaporwave Java export, and changing the description disabled export/share until Generate. The tagged offline release is unchanged.

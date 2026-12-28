@@ -583,7 +583,7 @@ function initPaletteShelf(box){
    ||data.palettes.some(x=>!x||Object.keys(x).length!==2||!Object.hasOwn(x,"name")||!Object.hasOwn(x,"theme")||!validName(x.name)||!validateState(x.theme)))throw Error("Not a valid Afterglow backup.");
   return distinct(data.palettes);
  };
- let shelf=[], slots=null, showing="B";
+ let shelf=[], slots=null, showing="B", storedValue;
  const render=(selected=null)=>{
   items.replaceChildren();
   if(!shelf.length)items.add(new Option("No saved palettes yet",""));
@@ -597,14 +597,33 @@ function initPaletteShelf(box){
   button("switch").disabled=!slots;
   button("switch").textContent="Switch to "+(showing==="A"?"B":"A");
  };
+ // Read the same browser's current shelf before persistent actions. A stale
+ // selection must not overwrite, remove or export a different tab's work.
+ const readShelf=()=>{
+  try{
+   const raw=localStorage.getItem(key);
+   return {raw,palettes:raw===null?[]:decode(raw)};
+  }catch{throw Error("Saved palettes could not be read. No changes were saved. You can still compare themes.");}
+ };
+ const ensureShelfCurrent=()=>{
+  const latest=readShelf();
+  if(latest.raw===storedValue)return;
+  const prior=shelf[items.value===""?-1:Number(items.value)];
+  shelf=latest.palettes;storedValue=latest.raw;
+  const index=prior?shelf.findIndex(x=>x.name===prior.name&&x.theme===prior.theme):-1;
+  render(index>=0?index:null);
+  throw Error("Saved palettes changed in another tab. The list is updated; review it and try again.");
+ };
  const write=(next,selected)=>{
   if(next.length>maximum)throw Error("The shelf holds 32 palettes. Remove one first.");
-  if(new Blob([encode(next)]).size>bytes)throw Error("The backup is too large.");
-  try{localStorage.setItem(key,encode(next));}catch{throw Error("This browser could not save palettes. No changes were saved.");}
-  shelf=next;render(selected);
+  const raw=encode(next);
+  if(new Blob([raw]).size>bytes)throw Error("The backup is too large.");
+  ensureShelfCurrent();
+  try{localStorage.setItem(key,raw);}catch{throw Error("This browser could not save palettes. No changes were saved.");}
+  storedValue=raw;shelf=next;render(selected);
  };
- try{const stored=localStorage.getItem(key);if(stored!==null)shelf=decode(stored);}
- catch{tell("Saved palettes could not be read. You can still compare themes.");}
+ try{const stored=readShelf();storedValue=stored.raw;shelf=stored.palettes;}
+ catch(error){tell(error.message);}
  render();
  const current=()=>{
   if(draft)throw Error("Generate the draft first so edits aren't lost.");
@@ -613,6 +632,7 @@ function initPaletteShelf(box){
  box.addEventListener("click",e=>{
   const op=e.target.closest?.("button[data-shelf]")?.dataset.shelf;if(!op)return;
   try{
+   if(["save","load","remove","backup"].includes(op))ensureShelfCurrent();
    const index=items.value===""?-1:Number(items.value), selected=shelf[index];
    if(op==="save"){
     const theme=current(), label=name.value.trim();
@@ -641,6 +661,7 @@ function initPaletteShelf(box){
   try{
    if(f.size>bytes)throw Error("Backup is too large.");
    const restored=decode(await f.text());
+   ensureShelfCurrent();
    const next=distinct([...shelf,...restored]);
    const added=next.length-shelf.length;
    if(added)write(next);

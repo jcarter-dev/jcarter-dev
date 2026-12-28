@@ -1,18 +1,23 @@
 const {test}=require("node:test"), assert=require("node:assert/strict"), fs=require("node:fs"), vm=require("node:vm");
 const html=fs.readFileSync(require("node:path").join(__dirname,"../docs/index.html"),"utf8");
 const [engine, ui]=[...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
-function setup(hash=''){
+function setup(hash='', storage=null){
  const elements={}, files=[], copies=[], urls=[], examples=[{dataset:{example:"accent violet"}},{dataset:{example:"background #190d32, panel #39205c, accent #ff67d4",effects:"gradient neon"}}];
  function element(){
    const node={children:[],events:{},dataset:{},checked:false,style:{setProperty(k,v){this[k]=v;}},parentElement:{},textContent:"",value:"",
-    append(...x){this.children.push(...x);},replaceChildren(){this.children=[];},remove(){this.removed=true;},click(){this.clicked=true;},addEventListener(k,f){this.events[k]=f;}};
+    append(...x){this.children.push(...x);},add(x){this.children.push(x);if(this.children.length===1)this.value=x.value;},replaceChildren(){this.children=[];this.value='';},focus(){this.focused=true;},remove(){this.removed=true;},click(){this.clicked=true;},addEventListener(k,f){this.events[k]=f;}};
    return node;
  }
  const document={getElementById:id=>(elements[id]??=element()),createElement:()=>element(),createTextNode:x=>x,body:element(),querySelectorAll:()=>examples.map(x=>Object.assign(x,{addEventListener(k,f){this[k]=f;}}))};
+ const shelf=storage?element():null;
+ if(shelf){
+  shelf.querySelector=selector=>elements[selector.match(/data-shelf="([^"]+)"/)[1]]??=element();
+  document.querySelector=selector=>selector==="#palette-shelf"?shelf:null;
+ }
  const navigator={clipboard:{writeText:async txt=>{copies.push(txt);}}};
- const context=vm.createContext({document,navigator,location:{protocol:'https:',origin:'https://example.test',pathname:'/',hash}, Blob,URL:{createObjectURL:b=>{files.push(b);return "blob:test";},revokeObjectURL:url=>urls.push(url)},setTimeout:fn=>fn()});
+ const context=vm.createContext({document,navigator,localStorage:storage,Option:class{constructor(text,value){this.text=text;this.value=value;}},location:{protocol:'https:',origin:'https://example.test',pathname:'/',hash}, Blob,URL:{createObjectURL:b=>{files.push(b);return "blob:test";},revokeObjectURL:url=>urls.push(url)},setTimeout:fn=>fn()});
  vm.runInContext(engine+"\n"+ui,context);
- return {context,e:elements,files,copies,urls,document,navigator,examples,theme:s=>vm.runInContext("themeFrom("+JSON.stringify(s)+")",context)};
+ return {context,e:elements,files,copies,urls,document,navigator,examples,shelfClick:op=>shelf.events.click({target:{closest:()=>({dataset:{shelf:op}})}}),theme:s=>vm.runInContext("themeFrom("+JSON.stringify(s)+")",context)};
 }
 test("recognizes named colors in either order and maps exact distinct roles",()=>{
  const a=setup().theme("navy background, amber buttons, panels slate");
@@ -172,4 +177,63 @@ test("text picker updates the same value used in preview, export, and share link
  e["reset-advanced"].events.click();
  assert.equal(e["ink-panel"].value,"");
  assert.equal(e["pick-ink-panel"].value,e.preview.style["--panelInk"]);
+});
+
+const SHELF_KEY="afterglow.shelf.v1";
+function sharedShelf(initial=null){
+ let raw=initial;
+ return {getItem(key){assert.equal(key,SHELF_KEY);return raw;},setItem(key,value){assert.equal(key,SHELF_KEY);raw=value;},names(){return JSON.parse(raw).palettes.map(x=>x.name);}};
+}
+function savePalette(tab,name){tab.e["shelf-name"].value=name;tab.shelfClick("save");}
+test("a stale tab cannot erase a palette saved by another tab",()=>{
+ const storage=sharedShelf(), a=setup("",storage), b=setup("",storage);
+ savePalette(a,"A");savePalette(b,"B");
+ assert.deepEqual(storage.names(),["A"]);assert.match(b.e["shelf-status"].textContent,/changed in another tab/);
+ savePalette(b,"B");assert.deepEqual(storage.names(),["A","B"]);
+});
+test("a stale remove or backup refreshes without acting on the wrong selection",()=>{
+ const storage=sharedShelf(), a=setup("",storage);
+ savePalette(a,"A");savePalette(a,"B");
+ const b=setup("",storage);b.e["shelf-items"].value="1";
+ a.e["shelf-items"].value="0";a.shelfClick("remove");
+ b.shelfClick("remove");assert.deepEqual(storage.names(),["B"]);assert.match(b.e["shelf-status"].textContent,/changed in another tab/);
+ savePalette(a,"C");b.shelfClick("backup");assert.equal(b.files.length,0);assert.match(b.e["shelf-status"].textContent,/changed in another tab/);
+ b.shelfClick("backup");assert.equal(b.files.length,1);
+});
+test("a stale asynchronous import cannot resurrect a palette removed in another tab",async()=>{
+ const storage=sharedShelf(), a=setup("",storage);savePalette(a,"A");
+ const b=setup("",storage);const old=storage.getItem(SHELF_KEY);
+ let finish;const f={size:old.length,text:()=>new Promise(r=>{finish=r;})};
+ b.e["shelf-import"].files=[f];const pending=b.e["shelf-import"].events.change();
+ a.e["shelf-items"].value="0";a.shelfClick("remove");
+ finish(old.replace('"A"','"Imported"'));await pending;
+ assert.deepEqual(storage.names(),[]);assert.match(b.e["shelf-status"].textContent,/changed in another tab/);
+ b.e["shelf-import"].files=[{size:old.length,text:async()=>old.replace('"A"','"Imported"')}];
+ await b.e["shelf-import"].events.change();assert.deepEqual(storage.names(),["Imported"]);
+});
+test("unreadable current storage is not overwritten by a save",()=>{
+ const storage=sharedShelf("not JSON"), a=setup("",storage);
+ savePalette(a,"A");assert.equal(storage.getItem(SHELF_KEY),"not JSON");
+ assert.match(a.e["shelf-status"].textContent,/could not be read/);
+});
+test("ordinary same-tab save/load/compare/restore retains current behavior",async()=>{
+ const storage=sharedShelf(), a=setup("",storage);
+ savePalette(a,"A");a.shelfClick("pin");
+ a.examples[1].click();savePalette(a,"B");a.shelfClick("switch");
+ assert.notEqual(a.e.preview.style["--accent"],"#ff67d4");
+ a.shelfClick("switch");assert.equal(a.e.preview.style["--accent"],"#ff67d4");
+ a.e["shelf-items"].value="0";a.shelfClick("load");
+ assert.notEqual(a.e.preview.style["--accent"],"#ff67d4");
+ a.shelfClick("backup");const raw=await a.files[0].text();
+ a.e["shelf-import"].files=[{size:raw.length,text:async()=>raw}];await a.e["shelf-import"].events.change();
+ assert.deepEqual(storage.names(),["A","B"]);assert.match(a.e["shelf-status"].textContent,/already saved/);
+});
+test("stale load does not replace the current theme after another tab changes its selection",()=>{
+ const storage=sharedShelf(), a=setup("",storage);
+ a.examples[1].click();savePalette(a,"A");
+ const b=setup("",storage);const before=b.e.preview.style["--accent"];
+ a.e["shelf-items"].value="0";a.shelfClick("remove");a.examples[0].click();savePalette(a,"B");
+ b.shelfClick("load");
+ assert.equal(b.e.preview.style["--accent"],before);assert.match(b.e["shelf-status"].textContent,/changed in another tab/);
+ b.shelfClick("load");assert.equal(b.e.preview.style["--accent"],"#8b5cf6");
 });
