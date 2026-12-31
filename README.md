@@ -16,16 +16,7 @@ I'm moving beyond standalone interfaces into software architecture, automation, 
 
 [![Python](assets/badges/python.svg)](coursework/README.md#networktools) [![Java](assets/badges/java.svg)](project/README.md) [![HTML](assets/badges/html.svg)](#greg-the-oracle) [![JavaScript](assets/badges/javascript.svg)](project/CASE_STUDY.md) [![Linux](assets/badges/linux.svg)](https://jcarter-dev.github.io/linux-lab-tutor/)
 
-**[Explore my portfolio](https://jcarter-dev.github.io/jcarter-dev/portfolio/)** · [Current development](#current-development) · [Featured engineering projects](#featured-work) · [How I build](#how-i-work) · [JXSH Labs](#creative-experiments) · [Coursework](#selected-coursework)
-
-## Current development
-
-| Project | Purpose | Status |
-| --- | --- | --- |
-| **Project ITHACA** (powered by ODYSSEUS) | A local-first personal AI project focused on helping people make sense of everyday changes and find a practical way forward. | Private, in development |
-| **MOTORLOG** | An offline-first digital garage for keeping useful, user-owned vehicle and maintenance records. | Private, in development |
-
-These are research and development projects, not publicly released products. Private source, testing records and implementation details remain protected.
+**[Explore my portfolio](https://jcarter-dev.github.io/jcarter-dev/portfolio/)** · [Featured engineering projects](#featured-work) · [How I build](#how-i-work) · [Current development](#current-development) · [JXSH Labs](#creative-experiments) · [Coursework](#selected-coursework)
 
 ## Featured work
 
@@ -62,7 +53,16 @@ I set the product direction, define requirements, make design and technical deci
 
 For example, public improvements include preserving saved Afterglow palettes across stale browser tabs, clearing outdated compiler analysis in Java Workflow Assistant, and clearing stale answer feedback in Linux Lab Tutor. Each solves a specific observed problem instead of just adding another feature.
 
-AI-assisted implementation is disclosed. I don't claim that every line was written by me, that an automated test proves real-world reliability, or that unreleased prototypes are ready for production.
+I disclose AI-assisted implementation and distinguish automated checks from real-world validation.
+
+## Current development
+
+| Project | Purpose | Status |
+| --- | --- | --- |
+| **Project ITHACA** (powered by ODYSSEUS) | A local-first personal AI project focused on helping people make sense of everyday changes and find a practical way forward. | Private, in development |
+| **MOTORLOG** | An offline-first digital garage for keeping useful, user-owned vehicle and maintenance records. | Private, in development |
+
+These are research and development projects, not publicly released products. Private source, testing records and implementation details remain protected.
 
 ## Creative experiments
 
